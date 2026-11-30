@@ -27,21 +27,23 @@ What is exported
     test period, averaged over horizons and seeds: RMSE after permuting / RMSE before - 1.
 
 Usage:
-  python scripts/env_export_dashboard.py <project_root> [--out results/env/dashboard_export]
+  python scripts/env_export_dashboard.py <project_root> [--name env_main_tuned] [--out results/env/dashboard_export]
+(--name is the study's base config name; its runs are found by config name, see scripts/env_study.py)
 """
 import argparse
 import json
 from pathlib import Path
 
+import sys
+
 import numpy as np
 import pandas as pd
 
-FROZEN = "env_main_tuned_753eb46c"
-# Seed 43 and 44 runs of the frozen config (XGBoost and LSTM only); seed 42 is the frozen run itself.
-EXTRA_SEEDS = ("env_main_tuned_45ef3126", "env_main_tuned_707cf726")
-PFI_PREFIX = "env_main_tuned_pfi_"
-FEATURE_SETS = ("R", "E", "RE")
-TEST_START = pd.Period("2021-01", "M")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from env_study import FROZEN, run_name  # noqa: E402
+
+FEATURE_SETS = ("R", "E", "RE", "M", "EM", "RM", "REM")  # exported when present
+SEEDED = ["random_forest", "xgboost", "lstm"]
 CASE_GROUP = "case_history"          # PFI group name for the case-history inputs
 CASE_LABEL = "AR: recent log-change"  # dashboard label/kind for case history
 
@@ -50,24 +52,43 @@ def _rmse(e):
     return float(np.sqrt(np.mean(np.square(e)))) if len(e) else np.nan
 
 
-def load_predictions(env_dir):
-    frames = [pd.read_csv(env_dir / FROZEN / "predictions.csv")]
-    for name in EXTRA_SEEDS:
-        path = env_dir / name / "predictions.csv"
-        if path.exists():
-            p = pd.read_csv(path)
-            frames.append(p[p.model.isin(["xgboost", "lstm"])])
+def runs_named(env_dir, name, needed="predictions.csv"):
+    """(folder, config) of every finished run whose config name is exactly `name`."""
+    found = []
+    for folder in sorted(env_dir.glob(f"{name}_*")):
+        if (folder / "config.json").exists() and (folder / needed).exists():
+            config = json.loads((folder / "config.json").read_text())
+            if config["name"] == name:
+                found.append((folder, config))
+    return found
+
+
+def main_runs(env_dir, name):
+    """The first seed's full run (most models, then most counties) and the other seeds' runs."""
+    runs = runs_named(env_dir, name)
+    if not runs:
+        raise SystemExit(f"no runs named {name} under {env_dir}")
+    first = min(config["seed"] for _, config in runs)
+    primary = max((r for r in runs if r[1]["seed"] == first), key=lambda r: (len(r[1]["models"]), len(r[1]["counties"])))
+    return primary, [folder for folder, config in runs if config["seed"] != first]
+
+
+def load_predictions(primary, extra, test_start):
+    frames = [pd.read_csv(primary / "predictions.csv")]
+    for folder in extra:  # other seeds: only the seed-dependent models
+        p = pd.read_csv(folder / "predictions.csv")
+        frames.append(p[p.model.isin(SEEDED)])
     p = pd.concat(frames, ignore_index=True)
-    p = p[pd.PeriodIndex(p.target_month, freq="M") >= TEST_START]
+    p = p[pd.PeriodIndex(p.target_month, freq="M") >= test_start]
     keys = ["county", "model", "feature_set", "horizon", "forecast_origin", "target_month", "rate_info_cutoff"]
     return p.groupby(keys, as_index=False).agg(actual_rate=("actual_rate", "first"),
                                                pred_rate=("predicted_rate", "mean"),
                                                n_seeds=("seed", "nunique"))
 
 
-def no_change(preds, env_dir):
+def no_change(preds, primary):
     """Last case rate available at each origin (the month at rate_info_cutoff)."""
-    allp = pd.read_csv(env_dir / FROZEN / "predictions.csv", usecols=["county", "target_month", "actual_rate"])
+    allp = pd.read_csv(primary / "predictions.csv", usecols=["county", "target_month", "actual_rate"])
     rates = allp.drop_duplicates(["county", "target_month"]).set_index(["county", "target_month"])["actual_rate"]
     base = preds[preds.model == "seasonal_naive"].copy()
     idx = pd.MultiIndex.from_arrays([base.county, base.rate_info_cutoff])
@@ -100,8 +121,8 @@ def metrics_table(fc):
     return m.sort_values(["county", "horizon", "rmse"]).reset_index(drop=True)
 
 
-def importance_table(env_dir):
-    paths = sorted(env_dir.glob(f"{PFI_PREFIX}*/importance.csv"))
+def importance_table(pfi_runs):
+    paths = [folder / "importance.csv" for folder, _ in pfi_runs]
     cols = ["county", "feature_set", "model", "feature", "importance"]
     if not paths:
         return pd.DataFrame(columns=cols)
@@ -121,7 +142,7 @@ def importance_table(env_dir):
 
 README = """# Environmental results in dashboard format (not published)
 
-Written by `scripts/env_export_dashboard.py` from the frozen `env_main_tuned` test-period results.
+Written by `scripts/env_export_dashboard.py` from the frozen `{name}` test-period results.
 These files are NOT read by the live dashboard. To try them on the dashboard locally:
 
 1. Copy the `top10_*_env_*.csv` files into `results/media_env_walk_forward/`.
@@ -139,7 +160,7 @@ Differences from the dashboard's own runs, to settle with the team first:
   The dashboard's runs assume all data are available at the forecast month.
 - **Case history.** The dashboard's "Environment" set includes case history, so it corresponds to `env_RE`
   here, not `env_E`.
-- **Counties and period.** 8 counties, targets 2021-01 to 2024-12 (the dashboard starts at 2021-02).
+- **Counties and period.** {n_counties} counties, targets {test_start} to {last_target} (the dashboard starts at 2021-02).
 - **Feature importance** is permutation importance (relative increase in RMSE), not the
   models' built-in importances, so its values are on a different scale.
 
@@ -150,6 +171,7 @@ Source runs: {sources}
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("root", type=Path)
+    ap.add_argument("--name", default=FROZEN, help="base config name of the study (default: the frozen study)")
     ap.add_argument("--out", type=Path, default=None, help="default: <root>/results/env/dashboard_export")
     ap.add_argument("--prefix", default="top10", help="dashboard county group: top10 or other")
     args = ap.parse_args()
@@ -160,12 +182,20 @@ def main():
         raise SystemExit("Refusing to write into the media team's results folder; copy the files in by hand.")
     out.mkdir(parents=True, exist_ok=True)
 
-    preds = load_predictions(env_dir)
-    nc = no_change(preds, env_dir)
-    imp = importance_table(env_dir)
+    (primary, config), extra = main_runs(env_dir, args.name)
+    if config.get("test_start", config.get("confirmation_start")) is None:
+        raise SystemExit("the study has no test period (test_start is null)")
+    test_start = pd.Period(config.get("test_start", config.get("confirmation_start")), "M")
+    pfi_runs = runs_named(env_dir, run_name(args.name, "pfi"), needed="importance.csv")
+    preds = load_predictions(primary, extra, test_start)
+    if preds.empty:
+        raise SystemExit(f"no test-period forecasts in {primary.name}; run the study with --test first")
+    nc = no_change(preds, primary)
+    imp = importance_table(pfi_runs)
     fc_cols = ["county", "feature_set", "model", "horizon", "target", "actual_rate", "pred_rate"]
 
-    for fs in FEATURE_SETS:
+    feature_sets = [fs for fs in FEATURE_SETS if (preds.feature_set == fs).any()]
+    for fs in feature_sets:
         key = f"env_{fs}"
         fc = pd.concat([preds[preds.feature_set == fs], preds[preds.model == "seasonal_naive"], nc])
         fc = fc.assign(feature_set=key, target=fc.target_month)
@@ -173,13 +203,14 @@ def main():
         metrics_table(fc).to_csv(out / f"{args.prefix}_metrics_{key}.csv", index=False)
         imp[imp.feature_set == key].to_csv(out / f"{args.prefix}_feature_importance_{key}.csv", index=False)
 
-    sources = [FROZEN, *[n for n in EXTRA_SEEDS if (env_dir / n).exists()],
-               *sorted(p.parent.name for p in env_dir.glob(f"{PFI_PREFIX}*/importance.csv"))]
-    (out / "README.md").write_text(README.format(sources=", ".join(sources)), encoding="utf-8")
-    (out / "export_meta.json").write_text(json.dumps(dict(sources=sources, test_start=str(TEST_START),
-                                                          feature_sets=[f"env_{f}" for f in FEATURE_SETS]),
+    sources = [primary.name, *[folder.name for folder in extra], *[folder.name for folder, _ in pfi_runs]]
+    readme = README.format(sources=", ".join(sources), name=args.name, n_counties=preds.county.nunique(),
+                           test_start=test_start, last_target=preds.target_month.max())
+    (out / "README.md").write_text(readme, encoding="utf-8")
+    (out / "export_meta.json").write_text(json.dumps(dict(sources=sources, test_start=str(test_start),
+                                                          feature_sets=[f"env_{f}" for f in feature_sets]),
                                                      indent=2), encoding="utf-8")
-    print(f"Wrote {3 * len(FEATURE_SETS)} CSVs and a README to {out}")
+    print(f"Wrote {3 * len(feature_sets)} CSVs and a README to {out}")
 
 
 if __name__ == "__main__":

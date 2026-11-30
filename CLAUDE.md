@@ -58,6 +58,28 @@ UChicago DSI Valley Fever project. This repo holds two strands: the **media-sign
 
 Pesticide (fungicide/rodenticide, CDPR PUR) data is excluded from the main model. It is released 24–35 months late and adds nothing to RE; see `paper/pesticide_test_2026-10-26.md`.
 
+## Unified study with the media team (agreed 2026-11-29)
+
+- **Config:** `configs/env_unified.json` (name `env_unified`), extending the frozen config. This is a new study: nothing from `env_main_tuned` is reused, and it gets its own freeze record. The October results become the earlier "longer history" analysis.
+- **Data and window:**
+  - Every model uses data from 2011-01 only, when media data start.
+  - Training starts 2012-01, the first month with complete inputs; 2011 supplies lagged inputs only.
+  - Expanding window: each forecast trains on everything from 2012-01 to its information cutoff (48 rows at the first 6-month validation forecast, about 143 by 2024).
+- **Unchanged from the frozen study:**
+  - target `rate_per_100k`;
+  - case delay 1 month (sensitivity 0 and 3);
+  - environmental delays 1–2 months, the same features, rate lags 0–11 plus same month last year;
+  - validation 2017–2020, test 2021–2024 scored once after freezing;
+  - seeds 42–44, XGBoost with 300 trees, learning rate 0.05, depth 2.
+- **New in the unified study:**
+  - **Media:** 9 news and Twitter columns (`data/interim/Media_per_county.csv`), used at the forecast month (delay 0), lags 0–2. The signal is California-wide, the same for every county. Missing months are set to 0 for counts and carried forward for the other columns.
+  - **Feature sets:** R, E, RE, M, EM, RM, REM. Jules: EM and REM. Zion: M and RM.
+  - **Models:** seasonal naive, climatology, Ridge (`lr`: ridge with in-window CV; on R it is AR(12)), SARIMA, SARIMAX, random forest, XGBoost, LSTM.
+  - **Pesticide:** excluded from the main runs. The variant `configs/variants/pesticide_at_forecast_month.json` adds it at the forecast month; this is a "what if timely" check only.
+- **Counties:** the original 8 first; the other 11 only after those finish. Never San Mateo or Alameda.
+- **Significance:** pooled change with block bootstrap and Holm for headline claims; skill vs seasonal naive in tables; Diebold–Mariano per county as support.
+- **Still to tune on validation before any test run:** SARIMA/SARIMAX county orders, LSTM settings (a 24-month lookback is too long for data from 2011), and random-forest settings. See "Running".
+
 ## Terminology
 
 - Say **"environmental feature"**, not "covariate".
@@ -70,7 +92,7 @@ Pesticide (fungicide/rodenticide, CDPR PUR) data is excluded from the main model
 Use the `.venv313` environment.
 
 ```bash
-.venv313/Scripts/python.exe -m pytest tests -q                                                   # ~4 min, 69 tests
+.venv313/Scripts/python.exe -m pytest tests -q                                                   # ~2–8 min, 97 tests
 .venv313/Scripts/python.exe -m src.env_forecast.run --config configs/env_main_tuned.json --validation-only --n-jobs 8
 .venv313/Scripts/python.exe -m src.env_forecast.run --config <config> --seed 43 --case-lag 3 --n-jobs 8
 .venv313/Scripts/python.exe scripts/env_model_comparison.py . env_main_tuned --period test     # comparison tables
@@ -78,7 +100,26 @@ Use the `.venv313` environment.
 .venv313/Scripts/python.exe scripts/env_importance_analysis.py .                             # ablation, PFI, case delay; figs 4-6
 .venv313/Scripts/python.exe scripts/env_plots.py .                                           # figs 1-3
 .venv313/Scripts/python.exe scripts/env_weather_split_analysis.py .                          # weather subgroup ablation + PFI
+.venv313/Scripts/python.exe scripts/env_run_all.py --dry-run                                 # every run + analysis of a study, one command
+.venv313/Scripts/python.exe scripts/env_run_all.py --config configs/<new>.json --validation-only --n-jobs 8
 ```
+
+- **`env_run_all.py`** reruns a whole study from one base config: main runs (seeds 42–44), case delays 0 and 3, `configs/ablation/*`, `configs/importance/*`, then all analyses.
+  - Runs that already exist are skipped. For the frozen study all 39 runs map to the existing folders.
+  - For a new base config, use `--validation-only` until the team agrees on it. Then `--test` scores 2021–2024 once, after writing a freeze record.
+  - Run names and output folders are set in `scripts/env_study.py`. Other studies write to `results/env/studies/<name>/`.
+  - The `variants` stage (`configs/variants/*`, e.g. pesticide at the forecast month) runs for any study except the frozen one.
+
+- **Unified study workflow** (`configs/env_unified.json`, 8 counties; times from a 2026-11-29 benchmark, `--n-jobs 8`):
+  1. **Tune on validation** (~1 h). Copy the chosen values into the config:
+     - `env_tune_val.py sarima-orders` (~5 min);
+     - `lstm-grid --stage 1`, then `--stage 2` (~30–40 min);
+     - `rf-grid` (~15–20 min).
+     Always pass `--out results/env/studies/env_unified/tuning`.
+  2. **Validation runs:** `env_run_all.py --config configs/env_unified.json --validation-only --stages main analysis` (~35 min; all stages ~2.5–3 h).
+  3. **Freeze and test once:** commit, then `env_run_all.py --config configs/env_unified.json --test` (all stages, ~6 h). Two terminals with disjoint `--stages` roughly halve this; the laptop has 16 cores.
+  4. **Other 11 counties** (later): main and variants only, ~2.5–3 h with `--n-jobs 11`, after choosing their SARIMA orders.
+- **Per county, full period, all 7 feature sets:** LSTM ~7.4 min, XGBoost ~6.6, random forest ~5, Ridge ~2, SARIMAX ~1.1, SARIMA ~0.6. A main seed-42 run is ~25 min wall time.
 
 - Each run writes `results/env/<name>_<hash>/`, containing:
   - `predictions.csv`, `metrics.csv`, `contrasts.csv`, `config.json`, `provenance.json`;
@@ -101,7 +142,8 @@ Use the `.venv313` environment.
   - `results/env/importance/` (figs 4–6 and tables)
   - `results/env/importance/weather_split/` (weather subgroup tables and figures)
   - `results/env/pooled_significance/`
-- `paper/`: dated result notes. The latest are `test_results_2026-10-27.md`, `importance_and_case_delay_2026-10-27.md` and `weather_split_2026-11-10.md`.
+- `paper/`: dated result notes. The latest are `test_results_2026-10-27.md`, `importance_and_case_delay_2026-10-27.md`, `weather_split_2026-11-10.md` and `methods_comparison_2026-11-27.md`, which compares this pipeline with the dashboard pipeline and lists the decisions for unifying them.
+- `scripts/env_export_dashboard.py` writes the frozen results in the dashboard's CSV format to `results/env/dashboard_export/`. Never write into `results/media_env_walk_forward/`.
 
 ## Current findings (updated 2026-11-10)
 
@@ -114,7 +156,14 @@ Use the `.venv313` environment.
 
 ## Open follow-ups
 
+- Run the unified study (see "Unified study workflow"). Next step: tuning on validation. The config is agreed and the code is ready (media, random forest, expanding window). See `paper/methods_comparison_2026-11-27.md` §6.
+- Unified study, to confirm with the team:
+  - media lags 0–2 (mirrors the environmental features);
+  - `mean_body_sentiment` grouped under news (the dashboard code lists it with Twitter);
+  - REM has 70 inputs vs 48 training rows at the first validation forecast.
+- Paper: David/Mario will share an Overleaf template.
 - Confirm the definition of `windeventcount` with the PI.
 - Test a trend proxy and 24- and 36-month precipitation means to explain the pesticide effect (validation period only).
 - Run the LSTM in the case-delay analysis.
+- A one-county rerun, `results/env/env_main_tuned_56dede67` (Fresno, LR and XGBoost, seed 42), shares the frozen run's name. Its forecasts match the frozen run to 1e-15. The loaders now count each forecast once, so it no longer affects any table.
 - Reproducibility note: on 2026-10-27 the frozen run's `predictions.csv` was rewritten during a period relabel. About 17% of values changed by roughly 1e-15, from CSV rounding. Regenerate from the frozen config if byte-exact files are needed.

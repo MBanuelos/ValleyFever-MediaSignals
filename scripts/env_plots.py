@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-SEEDED = {"xgboost", "lstm"}
+SEEDED = {"random_forest", "xgboost", "lstm"}
 KEY = ["county", "horizon", "target_month"]
 INK, INK_2, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 # colour = model (same as fig 3), line style = feature set (solid RE, dashed E), so RE vs E is read within a model
@@ -46,14 +46,17 @@ plt.rcParams.update({
 
 def load(root: Path, name: str) -> pd.DataFrame:
     """Seed-averaged forecasts for every (model, feature_set, county, horizon, target) of runs named `name`."""
-    frames = []
+    runs = []
     for folder in (root / "results" / "env").glob(f"{name}_*"):
         config = json.loads((folder / "config.json").read_text())
         if config["name"] == name:
-            frames.append(pd.read_csv(folder / "predictions.csv").assign(seed=config["seed"]))
-    if not frames:
+            runs.append((len(config["models"]), len(config["counties"]), folder.name, folder, config["seed"]))
+    if not runs:
         raise SystemExit(f"no runs named {name} under results/env/")
-    p = pd.concat(frames, ignore_index=True)
+    # largest run first, so a partial rerun of the same seed (e.g. one county) never adds a duplicate forecast
+    frames = [pd.read_csv(folder / "predictions.csv").assign(seed=seed)
+              for *_, folder, seed in sorted(runs, key=lambda r: (-r[0], -r[1], r[2]))]
+    p = pd.concat(frames, ignore_index=True).drop_duplicates(["model", "feature_set", "seed", *KEY])
     p = p[p["model"].isin(SEEDED) | (p["seed"] == p["seed"].min())]
     return (p.groupby(["model", "feature_set", "period", *KEY])
              .agg(pred=("predicted_rate", "mean"), actual=("actual_rate", "first")).reset_index()
@@ -78,7 +81,10 @@ def skill_table(ens: pd.DataFrame) -> pd.DataFrame:
 def fig_forecasts(ens: pd.DataFrame, horizon: int, out: Path) -> None:
     sub = ens[ens.horizon == horizon]
     counties = sorted(sub.county.unique())
-    fig, axes = plt.subplots(4, 2, figsize=(12, 12), sharex=True)
+    rows = -(-len(counties) // 2)
+    fig, axes = plt.subplots(rows, 2, figsize=(12, 3 * rows), sharex=True, squeeze=False)
+    for ax in axes.flat[len(counties):]:
+        ax.set_visible(False)
     for ax, county in zip(axes.flat, counties):
         c = sub[sub.county == county]
         actual = c.drop_duplicates("target_month").set_index("target_month")["actual"].sort_index()
@@ -106,9 +112,11 @@ def fig_forecasts(ens: pd.DataFrame, horizon: int, out: Path) -> None:
     plt.close(fig)
 
 
-def fig_skill(skill: pd.DataFrame, out: Path) -> None:
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.6), sharey=True)
-    for ax, period in zip(axes, ("validation", "test")):
+def fig_skill(skill: pd.DataFrame, out: Path, n_counties: int = 8) -> None:
+    periods = [p for p in ("validation", "test") if (skill.period == p).any()]
+    fig, axes = plt.subplots(1, len(periods), figsize=(5.5 * len(periods), 4.6), sharey=True, squeeze=False)
+    axes = axes[0]
+    for ax, period in zip(axes, periods):
         ax.axhline(0, color=INK_2, lw=1, zorder=1)
         for (model, fs), (label, color, style) in SERIES.items():
             s = skill[(skill.model == model) & (skill.feature_set == fs) & (skill.period == period)].sort_values("horizon")
@@ -119,13 +127,15 @@ def fig_skill(skill: pd.DataFrame, out: Path) -> None:
     axes[0].set_ylabel("Median skill vs seasonal naive\n(1 − RMSE / RMSE$_{naive}$; >0 = better)")
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=len(labels), bbox_to_anchor=(0.5, 0.93), handlelength=4)
-    fig.suptitle("Forecast skill by horizon, median across 8 counties", color=INK, fontsize=12, x=0.01, ha="left")
+    fig.suptitle(f"Forecast skill by horizon, median across {n_counties} counties", color=INK, fontsize=12, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.88))
     fig.savefig(out / "fig2_skill_by_horizon.png", dpi=200)
     plt.close(fig)
 
 
 def fig_re_vs_e(ens: pd.DataFrame, out: Path, period: str = "test") -> None:
+    if not (ens.period == period).any():  # validation-only runs
+        period = "validation"
     sub = ens[ens.period == period]
     rows = []
     for model in CONTRAST_MODELS:
@@ -171,6 +181,6 @@ if __name__ == "__main__":
         fig_forecasts(ens, h, out)
     skill = skill_table(ens)
     skill.to_csv(out / "fig2_skill_by_horizon.csv", index=False)
-    fig_skill(skill, out)
+    fig_skill(skill, out, ens.county.nunique())
     fig_re_vs_e(ens, out)
     print("wrote", sorted(p.name for p in out.iterdir()))

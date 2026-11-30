@@ -15,11 +15,13 @@ The existing `notebooks/env_*.ipynb` files are untouched. They still run as befo
 For every county, horizon `h` and target month `m` in `[eval_start, eval_end]`:
 
 1. **Origin.** The forecast is made at `t = m - h`. Because evaluation is defined by target month, every horizon is scored on the same targets.
-2. **Mask** (`data.mask_history`). Keep only rows `<= t`. Blank the case rate after `t - case_lag`, and blank each environmental column after `t - availability_lag` of its family. Models only ever see this masked frame, or features built from it.
+2. **Mask** (`data.mask_history`). Keep only rows `<= t`. Blank the case rate after `t - case_lag`, and blank each environmental or media column after `t - availability_lag` of its group. Models only ever see this masked frame, or features built from it.
 3. **Design** (`features.build_design`). Each row is a *pseudo-origin* `s`.
    - Features read months `<= s - availability_lag`, so training rows obey the same publication delays as the forecast row.
    - The label is `y[s + h]`. Labels not yet published at `t` are NaN.
-4. **Window** (`harness.training_rows`). The training rows are the `window_months` most recent *published* labels, `s + h ∈ [t - case_lag - W + 1, t - case_lag]`.
+4. **Window** (`harness.training_rows`, `HarnessConfig.window_first`). By default the training rows are the `window_months` most recent *published* labels, `s + h ∈ [t - case_lag - W + 1, t - case_lag]`.
+   - With `expanding_window: true` the window has no length limit: every row up to the cutoff is used.
+   - With `train_start`, no row (pseudo-origin) before that month is used, and SARIMA/SARIMAX series start there; earlier months only supply lagged inputs.
    - Label availability is what limits the longer horizons. With W = 120 and a 1-month case lag, every horizon has 120 training rows, ending at the last published month.
    - A runtime guard raises if any label falls after the cutoff.
 5. **Task** (`tasks.ForecastTask`). The harness passes the model one object holding `history`, `X_train`, `y_train`, `X_forecast` (the row `s = t`), `label_months`, `origin`, `horizon`, `feature_set`, `config` and `seed`.
@@ -36,14 +38,14 @@ panel ──mask_history(t)──▶ history ──build_design(h)──▶ Desi
 
 | Module | Responsibility |
 |---|---|
-| `config.py` | `HarnessConfig`, `RateSpec`, `FeatureBlock` (an environmental family with its publication delay, lags and rolling means). Loaded from JSON; hashed into the experiment id. |
-| `data.py` | `load_panel` / `panel_from_frame` (validation, optional *causal* forward fill), `mask_history`. |
-| `features.py` | `build_design`: rate lags, same-month-last-year (only if published and not a duplicate lag), environmental lags and rolling means, target-month sin/cos. Defines feature sets `R`, `E`, `RE`. |
+| `config.py` | `HarnessConfig`, `RateSpec`, `FeatureBlock` (a group of environmental or media columns with its publication delay, lags and rolling means), `MediaSpec` (the media file, its groups and fill rules). Loaded from JSON; hashed into the experiment id. Settings added later (`expanding_window`, `train_start`, `media`) are left out of the hash at their defaults, so earlier experiment ids are unchanged. |
+| `data.py` | `load_panel` / `panel_from_frame` (validation, optional *causal* forward fill, media join with causal fills), `mask_history`. |
+| `features.py` | `build_design`: rate lags, same-month-last-year (only if published and not a duplicate lag), environmental and media lags and rolling means, target-month sin/cos. Defines feature sets `R`, `E`, `RE`, `M`, `EM`, `RM`, `REM`. |
 | `tasks.py` | `ForecastTask`: the only thing a model sees. |
-| `models.py` | `ForecastModel` protocol; baselines (`seasonal_naive`, `persistence`, `climatology`); `TabularModel`; `Sarima` / `Sarimax`; the `MODEL_BUILDERS` registry (`linear`, `ridge`, `lr`, `sarima`, `sarimax`, `xgboost`, `lstm`). |
+| `models.py` | `ForecastModel` protocol; baselines (`seasonal_naive`, `persistence`, `climatology`); `TabularModel`; `Sarima` / `Sarimax`; the `MODEL_BUILDERS` registry (`linear`, `ridge`, `lr`, `sarima`, `sarimax`, `random_forest`, `xgboost`, `lstm`). |
 | `lstm.py` | `LSTMModel`: a direct network for each horizon. Inputs are monthly rows, each variable shifted by its own publication delay; scaling comes from training data only; early stopping, then a refit on all training sequences. Torch is imported only when an LSTM is requested. |
 | `imputation.py` | Origin-consistent Holt–Winters forward fill for late-published families (`forecast_fill: "ets"`). |
-| `importance.py` | Permutation importance inside the loop (`importance_draws > 0`). After each fit, each group or variable in the forecast inputs is replaced by values from random *training* rows, and the model predicts again without refitting. Supported by the tabular models (LR, XGBoost) and the LSTM; forecasts are unchanged. |
+| `importance.py` | Permutation importance inside the loop (`importance_draws > 0`). After each fit, each group or variable in the forecast inputs is replaced by values from random *training* rows, and the model predicts again without refitting. Supported by the tabular models (LR, random forest, XGBoost) and the LSTM; forecasts are unchanged. |
 | `harness.py` | `run_county` / `run_panel`: the loop over county × horizon × target × model × feature set. `n_jobs` runs counties in parallel with results identical to a serial run. |
 | `metrics.py` | `summarize` (RMSE/MAE/bias, skill vs the reference on paired targets), `paired_contrasts` (feature set A vs B per model, Diebold–Mariano with HLN correction and Newey–West h−1 lags), `diebold_mariano`. |
 | `run.py` | CLI. Writes `results/env/<experiment_id>/`. |
@@ -53,8 +55,10 @@ panel ──mask_history(t)──▶ history ──build_design(h)──▶ Desi
 | Set | Contents |
 |---|---|
 | `R` | Rate history + calendar |
-| `E` | Environmental families + calendar |
+| `E` | Environmental groups + calendar |
 | `RE` | Both |
+| `M` | Media groups + calendar (needs a `media` section) |
+| `EM`, `RM`, `REM` | The combinations, e.g. `REM` = rate history + environment + media |
 
 Baselines run once with feature set `none`. SARIMA runs once and is labelled `R`, because it uses case history only. The default contrasts are `RE vs E` (primary) and `RE vs R`.
 
@@ -141,6 +145,24 @@ From the project root, in the project venv (`.venv313`):
 .venv313/Scripts/python.exe -m src.env_forecast.run --config configs/env_baseline.json --counties Fresno Kern
 ```
 
+### Rerunning a whole study
+
+`scripts/env_run_all.py` runs every harness run of a study (main runs with seeds 42–44, case delays 0 and 3, the ablations in `configs/ablation/`, the permutation-importance runs in `configs/importance/`) and then every analysis script. Runs that already exist are skipped.
+
+```bash
+# what would run, and what is already done (the frozen study: 39 runs, all done)
+.venv313/Scripts/python.exe scripts/env_run_all.py --dry-run
+
+# a new configuration: validation period first, then the test period once, after freezing
+.venv313/Scripts/python.exe scripts/env_run_all.py --config configs/<new>.json --validation-only --n-jobs 8
+.venv313/Scripts/python.exe scripts/env_run_all.py --config configs/<new>.json --test --n-jobs 8
+```
+
+- **Stage configs:** the files in `configs/ablation/` and `configs/importance/` extend `env_main_tuned.json`. For another base config, the script applies the same overrides to that base and skips any that don't fit it, for example a weather subgroup the base doesn't use.
+- **Names and folders:** set in `scripts/env_study.py`. The frozen study keeps its historical run names and output folders. Other studies get prefixed run names, and their analyses are written to `results/env/studies/<name>[_val]/`.
+- **Test period:** for a base other than `env_main_tuned`, test-period runs need `--test`. The first one writes `results/env/studies/<name>/test_freeze.json` and refuses to run with uncommitted changes. Later runs refuse if the base config has changed since.
+- **Choices to agree with the team first:** see `paper/methods_comparison_2026-11-27.md`.
+
 From a notebook:
 
 ```python
@@ -186,6 +208,11 @@ Analysis scripts (run after the matching harness runs; each writes under `result
 | `scripts/env_pooled_significance.py` | All-county significance: geometric-mean RMSE change with a moving-block bootstrap CI (same months for every county), Holm-adjusted p-values, sign test |
 | `scripts/env_importance_analysis.py` | Group ablation (`configs/ablation/`), permutation importance (`configs/importance/`) and case-delay sensitivity, pooled with bootstrap CIs; writes tables and figures to `results/env/importance/` |
 | `scripts/env_plots.py` | Figures from saved predictions (no refitting): forecasts vs actual per county, skill by horizon, RE vs E by county. `python scripts/env_plots.py . --name env_main_tuned` writes PNGs plus their data tables to `results/env/figures/` |
+| `scripts/env_weather_split_analysis.py` | Ablation and permutation importance for the weather subgroups (humidity, wind, wind events, soil temperature) |
+| `scripts/env_export_dashboard.py` | Test-period results in the dashboard's CSV format, written to a separate folder; never touches the media team's files |
+| `scripts/env_run_all.py` | Every run and analysis of a study in one command (see "Rerunning a whole study") |
+
+Loaders pick runs by config name. If several runs share a name and seed, for example a one-county rerun, each forecast is counted once, taken from the run with the most models.
 
 ## Known limitations
 

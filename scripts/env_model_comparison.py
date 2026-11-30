@@ -23,6 +23,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("root", type=Path)
 parser.add_argument("names", nargs="*", default=["env_main_val"])
 parser.add_argument("--period", choices=["validation", "test"])
+parser.add_argument("--out", type=Path, help="output folder (default: results/env/main_comparison_<names>[_<period>])")
 args = parser.parse_args()
 root, names = args.root, args.names
 sys.path.insert(0, str(root))
@@ -30,20 +31,24 @@ from src.env_forecast.metrics import diebold_mariano  # noqa: E402
 
 p = pd.DataFrame()
 for name in names:
-    frames = []
+    runs = []
     for folder in (root / "results" / "env").glob(f"{name}_*"):
         config = json.loads((folder / "config.json").read_text())
         if config["name"] == name:
-            frames.append(pd.read_csv(folder / "predictions.csv").assign(seed=config["seed"], source=name))
-    if not frames:
+            runs.append((len(config["models"]), len(config["counties"]), folder.name, folder, config["seed"]))
+    if not runs:
         sys.exit(f"no runs named {name}")
-    new = pd.concat(frames, ignore_index=True)
+    # largest run first, so a partial rerun of the same seed (e.g. one county) never adds a duplicate forecast
+    frames = [pd.read_csv(folder / "predictions.csv").assign(seed=seed, source=name)
+              for *_, folder, seed in sorted(runs, key=lambda r: (-r[0], -r[1], r[2]))]
+    new = pd.concat(frames, ignore_index=True).drop_duplicates(
+        ["model", "feature_set", "seed", "county", "horizon", "target_month"])
     p = pd.concat([p[~p["model"].isin(new["model"].unique())] if len(p) else p, new], ignore_index=True)
 if args.period:
     p = p[p["period"] == args.period]
 print("source per model:", p.groupby("model")["source"].first().to_dict(), "| period:", args.period or "all",
       "| targets:", p.target_month.min(), "..", p.target_month.max())
-SEEDED = {"xgboost", "lstm"}
+SEEDED = {"random_forest", "xgboost", "lstm"}
 p = p[p["model"].isin(SEEDED) | (p["seed"] == p["seed"].min())]
 print("seeds per model:", p.groupby("model")["seed"].unique().apply(sorted).to_dict())
 
@@ -97,6 +102,7 @@ def summarize(table):
 
 out = root / "results" / "env" / ("main_comparison" if names == ["env_main_val"] else "main_comparison_" + "+".join(names))
 out = out.with_name(out.name + f"_{args.period}") if args.period else out
+out = args.out or out
 out.mkdir(parents=True, exist_ok=True)
 pd.set_option("display.width", 220)
 
@@ -123,9 +129,19 @@ contrasts = [(("lr", "RE"), ("lr", "E"), "LR: RE vs E"), (("xgboost", "RE"), ("x
 versus = [((m, fs), ("lr", fs), f"{m.upper()}-{fs} vs LR-{fs}") for m in ("xgboost", "lstm") for fs in ("R", "E", "RE")]
 versus += [((m, "RE"), ("sarimax", "RE"), f"{m.upper()}-RE vs SARIMAX") for m in ("xgboost", "lstm")]
 versus += [((m, "RE"), ("lr", "R"), f"{m.upper()}-RE vs AR (LR-R)") for m in ("xgboost", "lstm")]
+# random forest and media sets (unified study); kept only when both series exist, so earlier studies are unchanged
+NAMES = {"lr": "LR", "random_forest": "RF", "xgboost": "XGB", "lstm": "LSTM"}
+contrasts += [(("random_forest", a), ("random_forest", b), f"RF: {a} vs {b}") for a, b in (("RE", "E"), ("RE", "R"))]
+contrasts += [((m, a), (m, b), f"{NAMES[m]}: {a} vs {b}") for m in NAMES
+              for a, b in (("REM", "RE"), ("EM", "E"), ("RM", "R"), ("M", "E"))]
+versus += [(("random_forest", fs), ("lr", fs), f"RANDOM_FOREST-{fs} vs LR-{fs}") for fs in ("R", "E", "RE")]
+versus += [(("random_forest", "RE"), ("sarimax", "RE"), "RANDOM_FOREST-RE vs SARIMAX"),
+           (("random_forest", "RE"), ("lr", "R"), "RANDOM_FOREST-RE vs AR (LR-R)")]
+contrasts = [c for c in contrasts if len(series(*c[0])) and len(series(*c[1]))]
+versus = [c for c in versus if len(series(*c[0])) and len(series(*c[1]))]
 for title, specs, file in (("(2) Within-family input contrasts", contrasts, "input_contrasts"),
                            ("(3) Nonlinear test models vs linear baselines, same inputs", versus, "model_contrasts")):
     table = pd.concat([compare(a, b, label) for a, b, label in specs], ignore_index=True)
     table.to_csv(out / f"{file}.csv", index=False)
-    print(f"\n{title} (negative change = first model/input set better; counts out of 8 counties)")
+    print(f"\n{title} (negative change = first model/input set better; counts out of {p.county.nunique()} counties)")
     print(summarize(table).round(3).unstack("horizon").to_string())

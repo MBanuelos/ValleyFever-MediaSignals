@@ -1,0 +1,11 @@
+{
+  "_comment": "Variant stage for scripts/env_run_all.py: pesticide use (CDPR PUR) included at the forecast month, i.e. as if it were published immediately. In reality it is released 24-35 months late, so this is a 'what if the data were timely' check, not a realistic forecast. Applied to whichever base config the rerun script uses (written against env_main_tuned, like the ablation configs). The 12 missing pesticide months are left missing (models impute within the training window).",
+  "extends": "../env_main_tuned.json",
+  "name": "pesticide_now",
+  "env_families": {
+    "ag_chemicals": {"columns": ["fungicide_lbs_prd_used", "rodent_lbs_prd_used"], "availability_lag": 0, "lags": [0, 1, 2]}
+  },
+  "models": ["seasonal_naive", "lr", "random_forest", "xgboost", "lstm"],
+  "feature_sets": ["E", "RE"],
+  "contrasts": [["RE", "E"]]
+}

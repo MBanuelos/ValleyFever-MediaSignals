@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 
-from .config import HarnessConfig
+from .config import FEATURE_SETS, HarnessConfig, feature_parts
 from .data import mask_history
 from .features import Design, build_design
 from .importance import importance_groups
@@ -35,13 +35,15 @@ def period_label(target: pd.Period, config: HarnessConfig) -> str:
 
 def training_rows(design: Design, origin: pd.Period, horizon: int, config: HarnessConfig) -> pd.PeriodIndex:
     """
-    Pseudo-origins whose labels are the `window_months` most recent rates published by `origin`.
+    Pseudo-origins whose labels are the most recent rates published by `origin`.
 
     Label month = pseudo-origin + horizon must satisfy label <= origin - case lag, so the last
-    usable pseudo-origin is origin - case lag - horizon. Rows with an unobserved label are dropped.
+    usable pseudo-origin is origin - case lag - horizon. The window holds the `window_months` most
+    recent pseudo-origins (rolling) or all of them (expanding), never before config.train_start.
+    Rows with an unobserved label are dropped.
     """
     last = origin - config.rate.availability_lag - horizon
-    first = last - config.window_months + 1
+    first = config.window_first(last)
     rows = design.y.loc[first:last].dropna().index
     if len(rows) and rows.max() + horizon > origin - config.rate.availability_lag:
         raise RuntimeError(f"Training label after the information cutoff at origin {origin}, h={horizon}.")
@@ -91,7 +93,7 @@ def _run_county(county: str, frame: pd.DataFrame, config: HarnessConfig, models:
             }
             for model in models:
                 for task in make_tasks(county, frame, origin, horizon, model, config, history, design, rows):
-                    uses_env = task.feature_set in ("E", "RE") and env_lag is not None
+                    uses_env = task.feature_set in FEATURE_SETS and "E" in feature_parts(task.feature_set) and env_lag is not None
                     if config.importance_draws and hasattr(model, "fit_predict_importance"):
                         groups = importance_groups(config, task.feature_set)
                         prediction, perturbed = model.fit_predict_importance(task, groups, config.importance_draws)
