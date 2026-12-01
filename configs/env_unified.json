@@ -1,0 +1,333 @@
+{
+  "_comment": "Unified study agreed with the media team (2026-11-29; paper/methods_comparison_2026-11-27.md). Every model uses data from 2011-01 only (when media data start). Training starts 2012-01, the first month with complete inputs (12 rate lags, 12-month precipitation mean); 2011 supplies lagged inputs only. Expanding window: each forecast trains on all rows from 2012-01 to its information cutoff. Media are used at the forecast month (delay 0). Pesticide excluded here; see configs/variants/pesticide_at_forecast_month.json. Tuned on the validation period on 2026-11-29 (scripts/env_tune_val.py, records in results/env/studies/env_unified/tuning): sarima/sarimax county_orders by mean AIC (sarima-orders); lstm lookback 24, hidden 32, dropout 0.3, learning rate 0.003 (lstm-grid stages 1-2; lookback 24 scored best despite fewer usable training rows); random_forest max_depth none, min_samples_leaf 2, max_features 0.33 (rf-grid). XGBoost: 300 trees, learning rate 0.05, depth 2, as agreed.",
+  "extends": "env_main_tuned.json",
+  "name": "env_unified",
+  "panel_start": "2011-01",
+  "train_start": "2012-01",
+  "expanding_window": true,
+  "min_train_rows": 36,
+  "models": [
+    "seasonal_naive",
+    "climatology",
+    "lr",
+    "sarima",
+    "sarimax",
+    "random_forest",
+    "xgboost",
+    "lstm"
+  ],
+  "feature_sets": [
+    "R",
+    "E",
+    "RE",
+    "M",
+    "EM",
+    "RM",
+    "REM"
+  ],
+  "contrasts": [
+    [
+      "RE",
+      "E"
+    ],
+    [
+      "RE",
+      "R"
+    ],
+    [
+      "REM",
+      "RE"
+    ],
+    [
+      "EM",
+      "E"
+    ],
+    [
+      "RM",
+      "R"
+    ],
+    [
+      "M",
+      "E"
+    ]
+  ],
+  "media": {
+    "path": "data/interim/Media_per_county.csv",
+    "county_col": "County",
+    "date_col": "year_month",
+    "start": "2011-01",
+    "families": {
+      "news": {
+        "columns": [
+          "article_count",
+          "mean_title_sentiment",
+          "mean_title_risk",
+          "mean_body_risk",
+          "mean_body_sentiment"
+        ],
+        "availability_lag": 0,
+        "lags": [
+          0,
+          1,
+          2
+        ]
+      },
+      "twitter": {
+        "columns": [
+          "avg_sentiment",
+          "avg_risk",
+          "tweet_count",
+          "avg_likes"
+        ],
+        "availability_lag": 0,
+        "lags": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "zero_fill": [
+      "article_count",
+      "tweet_count",
+      "avg_likes"
+    ],
+    "log1p": [
+      "article_count",
+      "tweet_count",
+      "avg_likes"
+    ]
+  },
+  "model_params": {
+    "sarima": {
+      "county_orders": {
+        "Fresno": {
+          "order": [
+            1,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            1,
+            12
+          ]
+        },
+        "Kern": {
+          "order": [
+            2,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            1,
+            12
+          ]
+        },
+        "Los Angeles": {
+          "order": [
+            1,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            1,
+            0,
+            0,
+            12
+          ]
+        },
+        "Orange": {
+          "order": [
+            2,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "San Diego": {
+          "order": [
+            1,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "San Luis Obispo": {
+          "order": [
+            2,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            1,
+            0,
+            0,
+            12
+          ]
+        },
+        "Tulare": {
+          "order": [
+            2,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            1,
+            0,
+            0,
+            12
+          ]
+        },
+        "Ventura": {
+          "order": [
+            1,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            1,
+            0,
+            0,
+            12
+          ]
+        }
+      }
+    },
+    "sarimax": {
+      "county_orders": {
+        "Fresno": {
+          "order": [
+            1,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            1,
+            12
+          ]
+        },
+        "Kern": {
+          "order": [
+            2,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            1,
+            12
+          ]
+        },
+        "Los Angeles": {
+          "order": [
+            1,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            1,
+            0,
+            0,
+            12
+          ]
+        },
+        "Orange": {
+          "order": [
+            2,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "San Diego": {
+          "order": [
+            1,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "San Luis Obispo": {
+          "order": [
+            2,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            1,
+            0,
+            0,
+            12
+          ]
+        },
+        "Tulare": {
+          "order": [
+            2,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            1,
+            0,
+            0,
+            12
+          ]
+        },
+        "Ventura": {
+          "order": [
+            1,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            1,
+            0,
+            0,
+            12
+          ]
+        }
+      }
+    },
+    "lstm": {
+      "lookback": 24,
+      "hidden_size": 32,
+      "dropout": 0.3,
+      "learning_rate": 0.003
+    },
+    "random_forest": {
+      "params": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "max_features": 0.33
+      }
+    }
+  }
+}

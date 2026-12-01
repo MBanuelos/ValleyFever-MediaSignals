@@ -11,6 +11,7 @@ import pandas as pd
 import torch
 from torch import nn
 
+from .config import feature_parts
 from .importance import RATE, ImportanceGroup, draw_rng
 from .tasks import ForecastTask
 
@@ -30,17 +31,22 @@ class _Network(nn.Module):
 
 def monthly_inputs(task: ForecastTask) -> pd.DataFrame:
     """
-    One row per month k holding what was published by the end of k: rate[k - case lag] (R, RE),
-    every environmental column x[k - its availability lag] (E, RE), and sin/cos of k's calendar month.
+    One row per month k holding what was published by the end of k: rate[k - case lag] (sets with R),
+    every environmental column x[k - its availability lag] (sets with E), every media column likewise
+    (sets with M), and sin/cos of k's calendar month.
 
     A sequence ending at pseudo-origin s therefore only contains values published by s.
     """
     config, history = task.config, task.history
+    parts = feature_parts(task.feature_set)
     columns = {}
-    if task.feature_set in ("R", "RE"):
+    if "R" in parts:
         columns["rate"] = history[config.target_col].shift(config.rate.availability_lag)
-    if task.feature_set in ("E", "RE"):
+    if "E" in parts:
         for col, lag in config.env_cutoffs.items():
+            columns[col] = history[col].shift(lag)
+    if "M" in parts:
+        for col, lag in config.media_cutoffs.items():
             columns[col] = history[col].shift(lag)
     month = history.index.month.to_numpy()
     columns["month_sin"] = pd.Series(np.sin(2 * np.pi * month / 12), index=history.index)

@@ -19,6 +19,7 @@ from typing import Any, Callable, Protocol, runtime_checkable
 import numpy as np
 import pandas as pd
 from sklearn.compose import TransformedTargetRegressor
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LinearRegression, Ridge, RidgeCV
 from sklearn.model_selection import TimeSeriesSplit
@@ -148,7 +149,8 @@ class Sarima:
     """
     Seasonal ARIMA on case-rate history only (no environmental inputs), reported as feature set "R".
 
-    Fitted on the `window_months` most recent published rates (ending at origin - case lag), then
+    Fitted on the published rates in the training window (ending at origin - case lag; see
+    HarnessConfig.window_first: the `window_months` most recent, or all since train_start), then
     forecast h + case lag steps ahead. One fit serves every horizon: forecast paths are cached by
     the exact training values, so a cached path can only be reused for identical inputs. Missing
     rates inside the window are handled by the Kalman filter. Failed fits return NaN and are counted.
@@ -171,9 +173,9 @@ class Sarima:
         return tuple(chosen.get("order", self.order)), tuple(chosen.get("seasonal_order", self.seasonal_order))
 
     def fit_predict(self, task: ForecastTask) -> float:
-        case_lag, window = task.config.rate.availability_lag, task.config.window_months
+        case_lag = task.config.rate.availability_lag
         end = task.origin - case_lag
-        values = task.history[task.target_col].loc[end - window + 1:end].to_numpy(float)
+        values = task.history[task.target_col].loc[task.config.window_first(end):end].to_numpy(float)
         steps = max(task.config.horizons) + case_lag
         orders = self.orders(task.county)
         key = (hashlib.sha256(values.tobytes()).hexdigest(), steps, orders)
@@ -237,9 +239,10 @@ class Sarimax(Sarima):
         return np.column_stack(columns)
 
     def fit_predict(self, task: ForecastTask) -> float:
-        case_lag, window = task.config.rate.availability_lag, task.config.window_months
+        case_lag = task.config.rate.availability_lag
         end = task.origin - case_lag
-        train_months = pd.period_range(end - window + 1, end, freq="M")
+        first = task.config.window_first(end)
+        train_months = pd.period_range(task.history.index[0] if first is None else first, end, freq="M")
         future_months = pd.period_range(end + 1, task.target_month, freq="M")
         values = task.history[task.target_col].reindex(train_months).to_numpy(float)
         exog, exog_future = self._regressors(task, train_months), self._regressors(task, future_months)
@@ -264,6 +267,16 @@ XGBOOST_DEFAULTS = {
 }
 
 
+RANDOM_FOREST_DEFAULTS = {"n_estimators": 300, "max_depth": None, "min_samples_leaf": 5, "max_features": 0.33}
+
+
+def random_forest_factory(params: dict[str, Any]) -> Callable[[int], Any]:
+    """Random forest after median imputation fitted on training rows; n_jobs=1 keeps fits deterministic."""
+    settings = {**RANDOM_FOREST_DEFAULTS, **params}
+    return lambda seed: make_pipeline(SimpleImputer(strategy="median", keep_empty_features=True),
+                                      RandomForestRegressor(random_state=seed, n_jobs=1, **settings))
+
+
 def xgboost_factory(params: dict[str, Any]) -> Callable[[int], Any]:
     """XGBoost handles missing values natively and needs no scaling; n_jobs=1 keeps fits deterministic."""
     settings = {**XGBOOST_DEFAULTS, **params}
@@ -286,6 +299,9 @@ MODEL_BUILDERS: dict[str, Callable[[dict[str, Any]], ForecastModel]] = {
     ),
     "xgboost": lambda params: TabularModel(
         "xgboost", xgboost_factory(params.get("params", {})), log_target=params.get("log_target", False)
+    ),
+    "random_forest": lambda params: TabularModel(
+        "random_forest", random_forest_factory(params.get("params", {})), log_target=params.get("log_target", False)
     ),
     "lr": lambda params: TabularModel(
         "lr", lr_factory(tuple(params.get("alphas", np.logspace(-2, 3, 11))), params.get("cv_splits", 5)),
