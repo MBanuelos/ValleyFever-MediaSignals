@@ -1,0 +1,865 @@
+County,Feature_Set,Horizon,Model,Seed,RMSE,MAE,N
+Orange,case_history_only,6,XGBoost,42,0.17421213752377057,0.14117542584530157,48
+Orange,case_history_only,6,XGBoost,43,0.17421213752377057,0.14117542584530157,48
+Orange,case_history_only,6,XGBoost,44,0.17421213752377057,0.14117542584530157,48
+Orange,articles_twitter_with_case_history,3,LSTM,43,0.174581197050156,0.14551295818482982,48
+Orange,case_history_only,3,LSTM,43,0.17588440104489028,0.14438721200909865,48
+Orange,case_history_only,3,LSTM,44,0.17596888844974937,0.1432292780136387,48
+Orange,case_history_only,3,LSTM,42,0.1761857731684697,0.14401336299550072,48
+Orange,articles_twitter_with_case_history,3,LSTM,42,0.1790216340905744,0.14936534710423977,48
+Orange,articles_twitter_with_case_history,3,LSTM,44,0.17948803347997022,0.14790874926798744,48
+Orange,case_history_only,6,LSTM,44,0.1821521940993172,0.14659162317004973,48
+Orange,case_history_only,6,RandomForest,43,0.18312906746113644,0.15063939522071843,48
+Orange,case_history_only,6,RandomForest,44,0.18350858615502597,0.15108749643968686,48
+Orange,case_history_only,6,RandomForest,42,0.18411864054236732,0.15112920030506602,48
+Orange,articles_twitter_with_case_history,6,RandomForest,44,0.18508685058540886,0.15101403379457945,48
+Orange,articles_twitter_with_case_history,6,RandomForest,42,0.1855383643109569,0.1520552620206439,48
+Orange,articles_twitter_with_case_history,6,RandomForest,43,0.18598786498511247,0.15146298152192192,48
+Orange,case_history_only,6,LSTM,42,0.18879175661864642,0.15247088520793717,48
+Orange,case_history_only,6,LSTM,43,0.18930918583296655,0.15411598626750025,48
+Orange,articles_twitter_with_case_history,6,LSTM,44,0.1897869984964888,0.15391855209049896,48
+Orange,articles_twitter_with_case_history,6,LSTM,43,0.19124414258875694,0.1545357068287194,48
+Orange,articles_twitter_with_case_history,6,LSTM,42,0.19323649877541127,0.15574903783222294,48
+Orange,articles_twitter_with_case_history,1,LSTM,44,0.19496117454504033,0.15761196264914382,48
+Orange,case_history_only,1,LSTM,44,0.19894300647337915,0.15853577974796776,48
+Orange,articles_twitter_with_case_history,6,XGBoost,42,0.1997581367650047,0.15733582874625493,48
+Orange,articles_twitter_with_case_history,6,XGBoost,43,0.1997581367650047,0.15733582874625493,48
+Orange,articles_twitter_with_case_history,6,XGBoost,44,0.1997581367650047,0.15733582874625493,48
+Orange,case_history_only,1,LSTM,43,0.20015403658476996,0.1604269822927129,48
+Orange,articles_twitter_with_case_history,1,LSTM,42,0.20153244293907022,0.1615606974497629,48
+Orange,case_history_only,3,Ridge,42,0.2031819244893861,0.16819444398862962,48
+Orange,case_history_only,3,Ridge,43,0.2031819244893861,0.16819444398862962,48
+Orange,case_history_only,3,Ridge,44,0.2031819244893861,0.16819444398862962,48
+Orange,case_history_only,6,Ridge,42,0.20417987471741314,0.1623634063855052,48
+Orange,case_history_only,6,Ridge,43,0.20417987471741314,0.1623634063855052,48
+Orange,case_history_only,6,Ridge,44,0.20417987471741314,0.1623634063855052,48
+Orange,articles_twitter_with_case_history,6,Ridge,42,0.2058005887647597,0.16755107972913996,48
+Orange,articles_twitter_with_case_history,6,Ridge,43,0.2058005887647597,0.16755107972913996,48
+Orange,articles_twitter_with_case_history,6,Ridge,44,0.2058005887647597,0.16755107972913996,48
+Orange,case_history_only,1,LSTM,42,0.2076460721115014,0.16718208456517472,48
+Orange,articles_twitter_with_case_history,3,XGBoost,42,0.20877828144983787,0.17738438750395877,48
+Orange,articles_twitter_with_case_history,3,XGBoost,43,0.20877828144983787,0.17738438750395877,48
+Orange,articles_twitter_with_case_history,3,XGBoost,44,0.20877828144983787,0.17738438750395877,48
+Orange,articles_twitter_with_case_history,3,RandomForest,42,0.2101206376343954,0.17468801660892574,48
+Orange,case_history_only,3,XGBoost,42,0.21062145635151153,0.18039309598253048,48
+Orange,case_history_only,3,XGBoost,43,0.21062145635151153,0.18039309598253048,48
+Orange,case_history_only,3,XGBoost,44,0.21062145635151153,0.18039309598253048,48
+Orange,articles_twitter_with_case_history,3,RandomForest,44,0.2112488780656967,0.17560560428572494,48
+Orange,articles_twitter_with_case_history,3,RandomForest,43,0.2115291356032246,0.17625700448921774,48
+Orange,case_history_only,3,RandomForest,44,0.2116119537531315,0.1771739349587995,48
+Orange,case_history_only,1,Ridge,42,0.2125027142116947,0.1683850980870849,48
+Orange,case_history_only,1,Ridge,43,0.2125027142116947,0.1683850980870849,48
+Orange,case_history_only,1,Ridge,44,0.2125027142116947,0.1683850980870849,48
+Orange,articles_twitter_with_case_history,3,Ridge,42,0.2142182258300723,0.17298741497930745,48
+Orange,articles_twitter_with_case_history,3,Ridge,43,0.2142182258300723,0.17298741497930745,48
+Orange,articles_twitter_with_case_history,3,Ridge,44,0.2142182258300723,0.17298741497930745,48
+Orange,case_history_only,3,RandomForest,42,0.21432107325447128,0.1790019232201309,48
+Orange,case_history_only,3,RandomForest,43,0.21554122698231024,0.1812669576082572,48
+Orange,articles_twitter_with_case_history,1,Ridge,42,0.22733467465877427,0.18365692103665635,48
+Orange,articles_twitter_with_case_history,1,Ridge,43,0.22733467465877427,0.18365692103665635,48
+Orange,articles_twitter_with_case_history,1,Ridge,44,0.22733467465877427,0.18365692103665635,48
+Orange,articles_twitter_with_case_history,1,RandomForest,44,0.22949635791456066,0.18794186067574095,48
+Orange,articles_twitter_with_case_history,1,LSTM,43,0.23010678913164412,0.18479618387505228,48
+Orange,articles_twitter_with_case_history,1,RandomForest,42,0.23038931295445653,0.18710524661781433,48
+Orange,articles_twitter_with_case_history,1,RandomForest,43,0.2316125109145492,0.1887389931311436,48
+Orange,case_history_only,1,RandomForest,44,0.23285331857063063,0.19322582455361878,48
+Orange,case_history_only,1,XGBoost,42,0.23557091137469122,0.19048668362970086,48
+Orange,case_history_only,1,XGBoost,43,0.23557091137469122,0.19048668362970086,48
+Orange,case_history_only,1,XGBoost,44,0.23557091137469122,0.19048668362970086,48
+Orange,case_history_only,1,RandomForest,43,0.2358085461663038,0.19667730721475626,48
+Los Angeles,case_history_only,1,Ridge,42,0.24063179468778925,0.1900604799380451,48
+Los Angeles,case_history_only,1,Ridge,43,0.24063179468778925,0.1900604799380451,48
+Los Angeles,case_history_only,1,Ridge,44,0.24063179468778925,0.1900604799380451,48
+Orange,case_history_only,1,RandomForest,42,0.24232544807879097,0.2009252567344454,48
+Orange,articles_twitter_with_case_history,1,XGBoost,42,0.24355014664505328,0.1969940701082168,48
+Orange,articles_twitter_with_case_history,1,XGBoost,43,0.24355014664505328,0.1969940701082168,48
+Orange,articles_twitter_with_case_history,1,XGBoost,44,0.24355014664505328,0.1969940701082168,48
+Los Angeles,case_history_only,6,Ridge,42,0.24761625079011523,0.1964944024945483,48
+Los Angeles,case_history_only,6,Ridge,43,0.24761625079011523,0.1964944024945483,48
+Los Angeles,case_history_only,6,Ridge,44,0.24761625079011523,0.1964944024945483,48
+Los Angeles,case_history_only,3,Ridge,42,0.24768740195589276,0.19980551837025531,48
+Los Angeles,case_history_only,3,Ridge,43,0.24768740195589276,0.19980551837025531,48
+Los Angeles,case_history_only,3,Ridge,44,0.24768740195589276,0.19980551837025531,48
+Los Angeles,articles_twitter_with_case_history,1,Ridge,42,0.25084435074851125,0.19245728255005237,48
+Los Angeles,articles_twitter_with_case_history,1,Ridge,43,0.25084435074851125,0.19245728255005237,48
+Los Angeles,articles_twitter_with_case_history,1,Ridge,44,0.25084435074851125,0.19245728255005237,48
+Los Angeles,articles_twitter_with_case_history,3,Ridge,42,0.25390402138334806,0.2058371115529639,48
+Los Angeles,articles_twitter_with_case_history,3,Ridge,43,0.25390402138334806,0.2058371115529639,48
+Los Angeles,articles_twitter_with_case_history,3,Ridge,44,0.25390402138334806,0.2058371115529639,48
+San Diego,articles_twitter_with_case_history,3,Ridge,42,0.2605046125546669,0.21565556286217913,48
+San Diego,articles_twitter_with_case_history,3,Ridge,43,0.2605046125546669,0.21565556286217913,48
+San Diego,articles_twitter_with_case_history,3,Ridge,44,0.2605046125546669,0.21565556286217913,48
+Los Angeles,articles_twitter_with_case_history,6,Ridge,42,0.27398632370581555,0.20990066972218954,48
+Los Angeles,articles_twitter_with_case_history,6,Ridge,43,0.27398632370581555,0.20990066972218954,48
+Los Angeles,articles_twitter_with_case_history,6,Ridge,44,0.27398632370581555,0.20990066972218954,48
+Orange,case_history_only,1,SeasonalNaive,42,0.27531045373132523,0.22373363903990703,48
+Orange,case_history_only,1,SeasonalNaive,43,0.27531045373132523,0.22373363903990703,48
+Orange,case_history_only,1,SeasonalNaive,44,0.27531045373132523,0.22373363903990703,48
+Orange,articles_twitter_with_case_history,1,SeasonalNaive,42,0.27531045373132523,0.22373363903990703,48
+Orange,articles_twitter_with_case_history,1,SeasonalNaive,43,0.27531045373132523,0.22373363903990703,48
+Orange,articles_twitter_with_case_history,1,SeasonalNaive,44,0.27531045373132523,0.22373363903990703,48
+Orange,case_history_only,3,SeasonalNaive,42,0.27531045373132523,0.22373363903990703,48
+Orange,case_history_only,3,SeasonalNaive,43,0.27531045373132523,0.22373363903990703,48
+Orange,case_history_only,3,SeasonalNaive,44,0.27531045373132523,0.22373363903990703,48
+Orange,articles_twitter_with_case_history,3,SeasonalNaive,42,0.27531045373132523,0.22373363903990703,48
+Orange,articles_twitter_with_case_history,3,SeasonalNaive,43,0.27531045373132523,0.22373363903990703,48
+Orange,articles_twitter_with_case_history,3,SeasonalNaive,44,0.27531045373132523,0.22373363903990703,48
+Orange,case_history_only,6,SeasonalNaive,42,0.27531045373132523,0.22373363903990703,48
+Orange,case_history_only,6,SeasonalNaive,43,0.27531045373132523,0.22373363903990703,48
+Orange,case_history_only,6,SeasonalNaive,44,0.27531045373132523,0.22373363903990703,48
+Orange,articles_twitter_with_case_history,6,SeasonalNaive,42,0.27531045373132523,0.22373363903990703,48
+Orange,articles_twitter_with_case_history,6,SeasonalNaive,43,0.27531045373132523,0.22373363903990703,48
+Orange,articles_twitter_with_case_history,6,SeasonalNaive,44,0.27531045373132523,0.22373363903990703,48
+San Diego,case_history_only,3,Ridge,42,0.28278043960337396,0.22452918612080988,48
+San Diego,case_history_only,3,Ridge,43,0.28278043960337396,0.22452918612080988,48
+San Diego,case_history_only,3,Ridge,44,0.28278043960337396,0.22452918612080988,48
+San Diego,articles_twitter_with_case_history,1,Ridge,42,0.2888910343924112,0.2342572195931719,48
+San Diego,articles_twitter_with_case_history,1,Ridge,43,0.2888910343924112,0.2342572195931719,48
+San Diego,articles_twitter_with_case_history,1,Ridge,44,0.2888910343924112,0.2342572195931719,48
+San Diego,case_history_only,1,Ridge,42,0.29347085108068804,0.23726679341022008,48
+San Diego,case_history_only,1,Ridge,43,0.29347085108068804,0.23726679341022008,48
+San Diego,case_history_only,1,Ridge,44,0.29347085108068804,0.23726679341022008,48
+San Diego,case_history_only,6,XGBoost,42,0.29866511475439916,0.23624025445353034,48
+San Diego,case_history_only,6,XGBoost,43,0.29866511475439916,0.23624025445353034,48
+San Diego,case_history_only,6,XGBoost,44,0.29866511475439916,0.23624025445353034,48
+San Diego,articles_twitter_with_case_history,3,XGBoost,42,0.30248994202940155,0.2358286114814958,48
+San Diego,articles_twitter_with_case_history,3,XGBoost,43,0.30248994202940155,0.2358286114814958,48
+San Diego,articles_twitter_with_case_history,3,XGBoost,44,0.30248994202940155,0.2358286114814958,48
+San Diego,articles_twitter_with_case_history,1,XGBoost,42,0.31304657464134383,0.24722293689171768,48
+San Diego,articles_twitter_with_case_history,1,XGBoost,43,0.31304657464134383,0.24722293689171768,48
+San Diego,articles_twitter_with_case_history,1,XGBoost,44,0.31304657464134383,0.24722293689171768,48
+San Diego,articles_twitter_with_case_history,1,RandomForest,43,0.31564170127722746,0.23994942587970955,48
+San Diego,case_history_only,6,RandomForest,42,0.3159884025431218,0.23651518965758456,48
+San Diego,case_history_only,6,RandomForest,44,0.31643641801471994,0.2366174179576804,48
+San Diego,articles_twitter_with_case_history,6,RandomForest,43,0.3185340643183295,0.24511225019878422,48
+San Diego,case_history_only,6,RandomForest,43,0.31988314178272087,0.23992801361585706,48
+San Diego,articles_twitter_with_case_history,6,RandomForest,44,0.3201406409155312,0.247151173091271,48
+San Diego,articles_twitter_with_case_history,1,RandomForest,42,0.3205491396461854,0.2460755367133899,48
+San Diego,articles_twitter_with_case_history,1,RandomForest,44,0.32105083649617167,0.24493777750452117,48
+San Diego,case_history_only,1,RandomForest,43,0.3224265700443338,0.2506683283558067,48
+San Diego,articles_twitter_with_case_history,6,RandomForest,42,0.32295892943423254,0.2502956070327176,48
+San Diego,case_history_only,1,RandomForest,42,0.32312109460165334,0.25006149141206363,48
+San Diego,case_history_only,1,RandomForest,44,0.32350291276615417,0.2504302030609667,48
+Los Angeles,case_history_only,1,SeasonalNaive,42,0.3240271049394756,0.26400785521105596,48
+Los Angeles,case_history_only,1,SeasonalNaive,43,0.3240271049394756,0.26400785521105596,48
+Los Angeles,case_history_only,1,SeasonalNaive,44,0.3240271049394756,0.26400785521105596,48
+Los Angeles,articles_twitter_with_case_history,1,SeasonalNaive,42,0.3240271049394756,0.26400785521105596,48
+Los Angeles,articles_twitter_with_case_history,1,SeasonalNaive,43,0.3240271049394756,0.26400785521105596,48
+Los Angeles,articles_twitter_with_case_history,1,SeasonalNaive,44,0.3240271049394756,0.26400785521105596,48
+Los Angeles,case_history_only,3,SeasonalNaive,42,0.3240271049394756,0.26400785521105596,48
+Los Angeles,case_history_only,3,SeasonalNaive,43,0.3240271049394756,0.26400785521105596,48
+Los Angeles,case_history_only,3,SeasonalNaive,44,0.3240271049394756,0.26400785521105596,48
+Los Angeles,articles_twitter_with_case_history,3,SeasonalNaive,42,0.3240271049394756,0.26400785521105596,48
+Los Angeles,articles_twitter_with_case_history,3,SeasonalNaive,43,0.3240271049394756,0.26400785521105596,48
+Los Angeles,articles_twitter_with_case_history,3,SeasonalNaive,44,0.3240271049394756,0.26400785521105596,48
+Los Angeles,case_history_only,6,SeasonalNaive,42,0.3240271049394756,0.26400785521105596,48
+Los Angeles,case_history_only,6,SeasonalNaive,43,0.3240271049394756,0.26400785521105596,48
+Los Angeles,case_history_only,6,SeasonalNaive,44,0.3240271049394756,0.26400785521105596,48
+Los Angeles,articles_twitter_with_case_history,6,SeasonalNaive,42,0.3240271049394756,0.26400785521105596,48
+Los Angeles,articles_twitter_with_case_history,6,SeasonalNaive,43,0.3240271049394756,0.26400785521105596,48
+Los Angeles,articles_twitter_with_case_history,6,SeasonalNaive,44,0.3240271049394756,0.26400785521105596,48
+Los Angeles,case_history_only,6,XGBoost,42,0.3270824079278678,0.2567468494058159,48
+Los Angeles,case_history_only,6,XGBoost,43,0.3270824079278678,0.2567468494058159,48
+Los Angeles,case_history_only,6,XGBoost,44,0.3270824079278678,0.2567468494058159,48
+San Diego,articles_twitter_with_case_history,6,XGBoost,42,0.32841277066735813,0.24983919999741402,48
+San Diego,articles_twitter_with_case_history,6,XGBoost,43,0.32841277066735813,0.24983919999741402,48
+San Diego,articles_twitter_with_case_history,6,XGBoost,44,0.32841277066735813,0.24983919999741402,48
+San Diego,articles_twitter_with_case_history,3,RandomForest,42,0.33266986315210234,0.26165528809580646,48
+San Diego,case_history_only,1,XGBoost,42,0.3347742250707695,0.25868283775869,48
+San Diego,case_history_only,1,XGBoost,43,0.3347742250707695,0.25868283775869,48
+San Diego,case_history_only,1,XGBoost,44,0.3347742250707695,0.25868283775869,48
+San Diego,case_history_only,3,RandomForest,44,0.3355471476518734,0.25939636417302897,48
+San Diego,articles_twitter_with_case_history,3,RandomForest,44,0.3373322123328869,0.2645983802084549,48
+San Diego,articles_twitter_with_case_history,3,RandomForest,43,0.3386416838015973,0.2668089734643763,48
+San Diego,case_history_only,3,RandomForest,42,0.3409332129075432,0.2634889241888119,48
+San Diego,articles_twitter_with_case_history,6,LSTM,42,0.3444774813090761,0.26585819103090363,48
+San Diego,case_history_only,3,XGBoost,42,0.3449504904568667,0.26676347346814805,48
+San Diego,case_history_only,3,XGBoost,43,0.3449504904568667,0.26676347346814805,48
+San Diego,case_history_only,3,XGBoost,44,0.3449504904568667,0.26676347346814805,48
+San Diego,case_history_only,1,LSTM,43,0.34683793896470283,0.2710655587373283,48
+San Diego,case_history_only,3,RandomForest,43,0.34918207106175864,0.2705973759811158,48
+San Diego,case_history_only,6,LSTM,43,0.3516086807897494,0.2713460262390625,48
+San Diego,articles_twitter_with_case_history,6,LSTM,44,0.3537930834083644,0.270272391484409,48
+Los Angeles,case_history_only,6,RandomForest,44,0.35382492446193436,0.2918604642670922,48
+Los Angeles,case_history_only,6,RandomForest,42,0.3552537904395266,0.29316604879594094,48
+Los Angeles,articles_twitter_with_case_history,6,XGBoost,42,0.3605639632080568,0.29282473690156025,48
+Los Angeles,articles_twitter_with_case_history,6,XGBoost,43,0.3605639632080568,0.29282473690156025,48
+Los Angeles,articles_twitter_with_case_history,6,XGBoost,44,0.3605639632080568,0.29282473690156025,48
+Los Angeles,case_history_only,6,RandomForest,43,0.36178282339294976,0.29824813065956585,48
+San Diego,articles_twitter_with_case_history,6,LSTM,43,0.36510890455520606,0.2820213979629427,48
+San Diego,case_history_only,1,LSTM,44,0.3654042463020744,0.28879391939874105,48
+Los Angeles,case_history_only,6,LSTM,44,0.36803645398177637,0.30903473851882024,48
+Los Angeles,articles_twitter_with_case_history,6,RandomForest,42,0.3691057681313871,0.3085015365106352,48
+Los Angeles,case_history_only,6,LSTM,43,0.3699644376270651,0.3101517916500827,48
+San Diego,case_history_only,3,LSTM,43,0.37088948059663246,0.29285781002477423,48
+San Diego,case_history_only,1,LSTM,42,0.3711447669581435,0.29319710946515815,48
+San Diego,case_history_only,1,SeasonalNaive,42,0.37146951129345485,0.2813918716471821,48
+San Diego,case_history_only,1,SeasonalNaive,43,0.37146951129345485,0.2813918716471821,48
+San Diego,case_history_only,1,SeasonalNaive,44,0.37146951129345485,0.2813918716471821,48
+San Diego,articles_twitter_with_case_history,1,SeasonalNaive,42,0.37146951129345485,0.2813918716471821,48
+San Diego,articles_twitter_with_case_history,1,SeasonalNaive,43,0.37146951129345485,0.2813918716471821,48
+San Diego,articles_twitter_with_case_history,1,SeasonalNaive,44,0.37146951129345485,0.2813918716471821,48
+San Diego,case_history_only,3,SeasonalNaive,42,0.37146951129345485,0.2813918716471821,48
+San Diego,case_history_only,3,SeasonalNaive,43,0.37146951129345485,0.2813918716471821,48
+San Diego,case_history_only,3,SeasonalNaive,44,0.37146951129345485,0.2813918716471821,48
+San Diego,articles_twitter_with_case_history,3,SeasonalNaive,42,0.37146951129345485,0.2813918716471821,48
+San Diego,articles_twitter_with_case_history,3,SeasonalNaive,43,0.37146951129345485,0.2813918716471821,48
+San Diego,articles_twitter_with_case_history,3,SeasonalNaive,44,0.37146951129345485,0.2813918716471821,48
+San Diego,case_history_only,6,SeasonalNaive,42,0.37146951129345485,0.2813918716471821,48
+San Diego,case_history_only,6,SeasonalNaive,43,0.37146951129345485,0.2813918716471821,48
+San Diego,case_history_only,6,SeasonalNaive,44,0.37146951129345485,0.2813918716471821,48
+San Diego,articles_twitter_with_case_history,6,SeasonalNaive,42,0.37146951129345485,0.2813918716471821,48
+San Diego,articles_twitter_with_case_history,6,SeasonalNaive,43,0.37146951129345485,0.2813918716471821,48
+San Diego,articles_twitter_with_case_history,6,SeasonalNaive,44,0.37146951129345485,0.2813918716471821,48
+San Diego,case_history_only,6,LSTM,44,0.3719473773183947,0.28941247156695143,48
+Los Angeles,articles_twitter_with_case_history,6,RandomForest,43,0.37268520898077223,0.3125763622305104,48
+Los Angeles,articles_twitter_with_case_history,6,RandomForest,44,0.37552039569409995,0.316421669138484,48
+San Diego,case_history_only,6,LSTM,42,0.37560186698407294,0.29318987743492536,48
+San Diego,case_history_only,3,LSTM,42,0.38446947469838044,0.3040082694732707,48
+Los Angeles,case_history_only,3,LSTM,43,0.3848823688756515,0.32839184266233185,48
+Los Angeles,articles_twitter_with_case_history,1,LSTM,44,0.3882653170487578,0.3371152705143266,48
+Los Angeles,articles_twitter_with_case_history,6,LSTM,42,0.3895406652005356,0.3316140784512335,48
+San Diego,articles_twitter_with_case_history,1,LSTM,42,0.3937866787701018,0.31169305901538474,48
+Los Angeles,articles_twitter_with_case_history,6,LSTM,43,0.3945297270243309,0.3372763954149449,48
+Los Angeles,case_history_only,3,LSTM,44,0.3950905259857599,0.3389772437559331,48
+Los Angeles,case_history_only,6,LSTM,42,0.3952420748365334,0.3365785120616727,48
+San Diego,case_history_only,6,Ridge,42,0.3961602372971761,0.3366078449017049,48
+San Diego,case_history_only,6,Ridge,43,0.3961602372971761,0.3366078449017049,48
+San Diego,case_history_only,6,Ridge,44,0.3961602372971761,0.3366078449017049,48
+Los Angeles,case_history_only,1,LSTM,43,0.3974886563096512,0.3417949564801419,48
+San Diego,articles_twitter_with_case_history,1,LSTM,44,0.39902259939389967,0.3205444229610215,48
+Los Angeles,articles_twitter_with_case_history,3,LSTM,43,0.39912038048618287,0.34531585759822264,48
+San Diego,case_history_only,3,LSTM,44,0.39994586116974556,0.3201433194291927,48
+San Diego,articles_twitter_with_case_history,3,LSTM,44,0.40929291995843015,0.3270934237569469,48
+Los Angeles,articles_twitter_with_case_history,3,LSTM,42,0.41145521377128513,0.3579833172308171,48
+San Diego,articles_twitter_with_case_history,6,Ridge,42,0.41265729055934297,0.3384916908521069,48
+San Diego,articles_twitter_with_case_history,6,Ridge,43,0.41265729055934297,0.3384916908521069,48
+San Diego,articles_twitter_with_case_history,6,Ridge,44,0.41265729055934297,0.3384916908521069,48
+San Diego,articles_twitter_with_case_history,1,LSTM,43,0.41621689492391034,0.3441161079175721,48
+Los Angeles,case_history_only,1,LSTM,44,0.42132406224684527,0.3702339157508576,48
+Los Angeles,articles_twitter_with_case_history,3,LSTM,44,0.4217528848951639,0.3710184134589398,48
+Los Angeles,case_history_only,3,LSTM,42,0.4218026900537412,0.36789321775702283,48
+Los Angeles,articles_twitter_with_case_history,1,LSTM,43,0.42689264566271984,0.3768184172656898,48
+San Diego,articles_twitter_with_case_history,3,LSTM,43,0.428470104871443,0.34161590605961023,48
+Los Angeles,articles_twitter_with_case_history,6,LSTM,44,0.4323355215119383,0.3796585276769364,48
+San Diego,articles_twitter_with_case_history,3,LSTM,42,0.4328543648661379,0.3535743902591318,48
+Los Angeles,articles_twitter_with_case_history,3,RandomForest,42,0.43740449274002435,0.38324996948233797,48
+Los Angeles,case_history_only,3,RandomForest,42,0.4486562091441525,0.39681511706185885,48
+Los Angeles,articles_twitter_with_case_history,3,RandomForest,44,0.4495283947365768,0.3957407462118992,48
+Los Angeles,articles_twitter_with_case_history,1,LSTM,42,0.45223204600623884,0.4036439731763566,48
+Los Angeles,articles_twitter_with_case_history,3,RandomForest,43,0.4559504405718192,0.40248067213140154,48
+Los Angeles,case_history_only,3,RandomForest,44,0.4597250143065457,0.40769365520436035,48
+Los Angeles,case_history_only,3,RandomForest,43,0.4757534682239962,0.4251159297401437,48
+Los Angeles,case_history_only,1,LSTM,42,0.4971481849978439,0.45161181192067906,48
+Los Angeles,articles_twitter_with_case_history,1,RandomForest,43,0.5005520990671288,0.45537042530081395,48
+Los Angeles,articles_twitter_with_case_history,1,RandomForest,42,0.5010207843667513,0.4557593480842601,48
+Los Angeles,articles_twitter_with_case_history,1,RandomForest,44,0.5021196430265167,0.4566408562938625,48
+Orange,case_history_only,6,SARIMA,42,0.5094572737776173,0.45325632569550356,48
+Orange,case_history_only,6,SARIMA,43,0.5094572737776173,0.45325632569550356,48
+Orange,case_history_only,6,SARIMA,44,0.5094572737776173,0.45325632569550356,48
+Orange,articles_twitter_with_case_history,6,SARIMA,42,0.5094572737776173,0.45325632569550356,48
+Orange,articles_twitter_with_case_history,6,SARIMA,43,0.5094572737776173,0.45325632569550356,48
+Orange,articles_twitter_with_case_history,6,SARIMA,44,0.5094572737776173,0.45325632569550356,48
+Orange,case_history_only,3,SARIMA,42,0.5236097560804207,0.4678291455217824,48
+Orange,case_history_only,3,SARIMA,43,0.5236097560804207,0.4678291455217824,48
+Orange,case_history_only,3,SARIMA,44,0.5236097560804207,0.4678291455217824,48
+Orange,articles_twitter_with_case_history,3,SARIMA,42,0.5236097560804207,0.4678291455217824,48
+Orange,articles_twitter_with_case_history,3,SARIMA,43,0.5236097560804207,0.4678291455217824,48
+Orange,articles_twitter_with_case_history,3,SARIMA,44,0.5236097560804207,0.4678291455217824,48
+Los Angeles,case_history_only,3,SARIMA,42,0.5286061951034204,0.45395760988981965,48
+Los Angeles,case_history_only,3,SARIMA,43,0.5286061951034204,0.45395760988981965,48
+Los Angeles,case_history_only,3,SARIMA,44,0.5286061951034204,0.45395760988981965,48
+Los Angeles,articles_twitter_with_case_history,3,SARIMA,42,0.5286061951034204,0.45395760988981965,48
+Los Angeles,articles_twitter_with_case_history,3,SARIMA,43,0.5286061951034204,0.45395760988981965,48
+Los Angeles,articles_twitter_with_case_history,3,SARIMA,44,0.5286061951034204,0.45395760988981965,48
+Orange,case_history_only,1,SARIMA,42,0.5307613643159131,0.47482479915706904,48
+Orange,case_history_only,1,SARIMA,43,0.5307613643159131,0.47482479915706904,48
+Orange,case_history_only,1,SARIMA,44,0.5307613643159131,0.47482479915706904,48
+Orange,articles_twitter_with_case_history,1,SARIMA,42,0.5307613643159131,0.47482479915706904,48
+Orange,articles_twitter_with_case_history,1,SARIMA,43,0.5307613643159131,0.47482479915706904,48
+Orange,articles_twitter_with_case_history,1,SARIMA,44,0.5307613643159131,0.47482479915706904,48
+Los Angeles,case_history_only,6,SARIMA,42,0.5360037230423957,0.4609748420058333,48
+Los Angeles,case_history_only,6,SARIMA,43,0.5360037230423957,0.4609748420058333,48
+Los Angeles,case_history_only,6,SARIMA,44,0.5360037230423957,0.4609748420058333,48
+Los Angeles,articles_twitter_with_case_history,6,SARIMA,42,0.5360037230423957,0.4609748420058333,48
+Los Angeles,articles_twitter_with_case_history,6,SARIMA,43,0.5360037230423957,0.4609748420058333,48
+Los Angeles,articles_twitter_with_case_history,6,SARIMA,44,0.5360037230423957,0.4609748420058333,48
+Los Angeles,case_history_only,1,SARIMA,42,0.5462388499671113,0.47105614276050023,48
+Los Angeles,case_history_only,1,SARIMA,43,0.5462388499671113,0.47105614276050023,48
+Los Angeles,case_history_only,1,SARIMA,44,0.5462388499671113,0.47105614276050023,48
+Los Angeles,articles_twitter_with_case_history,1,SARIMA,42,0.5462388499671113,0.47105614276050023,48
+Los Angeles,articles_twitter_with_case_history,1,SARIMA,43,0.5462388499671113,0.47105614276050023,48
+Los Angeles,articles_twitter_with_case_history,1,SARIMA,44,0.5462388499671113,0.47105614276050023,48
+Los Angeles,articles_twitter_with_case_history,3,XGBoost,42,0.5502454214646019,0.4916455422884985,48
+Los Angeles,articles_twitter_with_case_history,3,XGBoost,43,0.5502454214646019,0.4916455422884985,48
+Los Angeles,articles_twitter_with_case_history,3,XGBoost,44,0.5502454214646019,0.4916455422884985,48
+Los Angeles,case_history_only,1,RandomForest,42,0.5533811089869437,0.5094596928600054,48
+Los Angeles,case_history_only,1,RandomForest,44,0.5545184444181022,0.5108659906126927,48
+Los Angeles,case_history_only,1,RandomForest,43,0.5584055263948702,0.5148310495297995,48
+Los Angeles,articles_twitter_with_case_history,1,XGBoost,42,0.5849716185254094,0.5265233033587906,48
+Los Angeles,articles_twitter_with_case_history,1,XGBoost,43,0.5849716185254094,0.5265233033587906,48
+Los Angeles,articles_twitter_with_case_history,1,XGBoost,44,0.5849716185254094,0.5265233033587906,48
+Los Angeles,case_history_only,3,XGBoost,42,0.6397125564212122,0.5815792270051205,48
+Los Angeles,case_history_only,3,XGBoost,43,0.6397125564212122,0.5815792270051205,48
+Los Angeles,case_history_only,3,XGBoost,44,0.6397125564212122,0.5815792270051205,48
+Los Angeles,case_history_only,1,XGBoost,42,0.6709895478648468,0.6140436381148064,48
+Los Angeles,case_history_only,1,XGBoost,43,0.6709895478648468,0.6140436381148064,48
+Los Angeles,case_history_only,1,XGBoost,44,0.6709895478648468,0.6140436381148064,48
+San Diego,case_history_only,6,SARIMA,42,0.7939939805462403,0.6635975281391816,48
+San Diego,case_history_only,6,SARIMA,43,0.7939939805462403,0.6635975281391816,48
+San Diego,case_history_only,6,SARIMA,44,0.7939939805462403,0.6635975281391816,48
+San Diego,articles_twitter_with_case_history,6,SARIMA,42,0.7939939805462403,0.6635975281391816,48
+San Diego,articles_twitter_with_case_history,6,SARIMA,43,0.7939939805462403,0.6635975281391816,48
+San Diego,articles_twitter_with_case_history,6,SARIMA,44,0.7939939805462403,0.6635975281391816,48
+San Diego,case_history_only,1,SARIMA,42,0.7955396244265988,0.6675990305807696,48
+San Diego,case_history_only,1,SARIMA,43,0.7955396244265988,0.6675990305807696,48
+San Diego,case_history_only,1,SARIMA,44,0.7955396244265988,0.6675990305807696,48
+San Diego,articles_twitter_with_case_history,1,SARIMA,42,0.7955396244265988,0.6675990305807696,48
+San Diego,articles_twitter_with_case_history,1,SARIMA,43,0.7955396244265988,0.6675990305807696,48
+San Diego,articles_twitter_with_case_history,1,SARIMA,44,0.7955396244265988,0.6675990305807696,48
+San Diego,case_history_only,3,SARIMA,42,0.8094098993783931,0.6811611719082507,48
+San Diego,case_history_only,3,SARIMA,43,0.8094098993783931,0.6811611719082507,48
+San Diego,case_history_only,3,SARIMA,44,0.8094098993783931,0.6811611719082507,48
+San Diego,articles_twitter_with_case_history,3,SARIMA,42,0.8094098993783931,0.6811611719082507,48
+San Diego,articles_twitter_with_case_history,3,SARIMA,43,0.8094098993783931,0.6811611719082507,48
+San Diego,articles_twitter_with_case_history,3,SARIMA,44,0.8094098993783931,0.6811611719082507,48
+Ventura,case_history_only,1,Ridge,42,1.1351100637626237,0.8238026258103961,48
+Ventura,case_history_only,1,Ridge,43,1.1351100637626237,0.8238026258103961,48
+Ventura,case_history_only,1,Ridge,44,1.1351100637626237,0.8238026258103961,48
+Ventura,articles_twitter_with_case_history,1,Ridge,42,1.1412106706209832,0.8974663497169267,48
+Ventura,articles_twitter_with_case_history,1,Ridge,43,1.1412106706209832,0.8974663497169267,48
+Ventura,articles_twitter_with_case_history,1,Ridge,44,1.1412106706209832,0.8974663497169267,48
+Ventura,case_history_only,3,Ridge,42,1.1596480101833164,0.8382250541875367,48
+Ventura,case_history_only,3,Ridge,43,1.1596480101833164,0.8382250541875367,48
+Ventura,case_history_only,3,Ridge,44,1.1596480101833164,0.8382250541875367,48
+Ventura,articles_twitter_with_case_history,6,LSTM,42,1.1641296241335255,0.8461577612717349,48
+Ventura,case_history_only,3,LSTM,43,1.181789540338476,0.8806795001393738,48
+Ventura,articles_twitter_with_case_history,6,LSTM,44,1.1930618639542527,0.8589214638545538,48
+Ventura,articles_twitter_with_case_history,3,Ridge,42,1.1964413989741485,0.8991144874476369,48
+Ventura,articles_twitter_with_case_history,3,Ridge,43,1.1964413989741485,0.8991144874476369,48
+Ventura,articles_twitter_with_case_history,3,Ridge,44,1.1964413989741485,0.8991144874476369,48
+Ventura,articles_twitter_with_case_history,3,RandomForest,43,1.203732655817302,0.9531140643089033,48
+Ventura,case_history_only,3,LSTM,44,1.2038590692940754,0.881492269075531,48
+Ventura,articles_twitter_with_case_history,3,RandomForest,44,1.2066302260062252,0.9616385154136059,48
+Ventura,articles_twitter_with_case_history,3,RandomForest,42,1.208897340536843,0.9413774211199074,48
+Ventura,articles_twitter_with_case_history,6,LSTM,43,1.223407353637533,0.8971672957846488,48
+Ventura,case_history_only,1,SeasonalNaive,42,1.2294952146742053,0.9813146716527205,48
+Ventura,case_history_only,1,SeasonalNaive,43,1.2294952146742053,0.9813146716527205,48
+Ventura,case_history_only,1,SeasonalNaive,44,1.2294952146742053,0.9813146716527205,48
+Ventura,articles_twitter_with_case_history,1,SeasonalNaive,42,1.2294952146742053,0.9813146716527205,48
+Ventura,articles_twitter_with_case_history,1,SeasonalNaive,43,1.2294952146742053,0.9813146716527205,48
+Ventura,articles_twitter_with_case_history,1,SeasonalNaive,44,1.2294952146742053,0.9813146716527205,48
+Ventura,case_history_only,3,SeasonalNaive,42,1.2294952146742053,0.9813146716527205,48
+Ventura,case_history_only,3,SeasonalNaive,43,1.2294952146742053,0.9813146716527205,48
+Ventura,case_history_only,3,SeasonalNaive,44,1.2294952146742053,0.9813146716527205,48
+Ventura,articles_twitter_with_case_history,3,SeasonalNaive,42,1.2294952146742053,0.9813146716527205,48
+Ventura,articles_twitter_with_case_history,3,SeasonalNaive,43,1.2294952146742053,0.9813146716527205,48
+Ventura,articles_twitter_with_case_history,3,SeasonalNaive,44,1.2294952146742053,0.9813146716527205,48
+Ventura,case_history_only,6,SeasonalNaive,42,1.2294952146742053,0.9813146716527205,48
+Ventura,case_history_only,6,SeasonalNaive,43,1.2294952146742053,0.9813146716527205,48
+Ventura,case_history_only,6,SeasonalNaive,44,1.2294952146742053,0.9813146716527205,48
+Ventura,articles_twitter_with_case_history,6,SeasonalNaive,42,1.2294952146742053,0.9813146716527205,48
+Ventura,articles_twitter_with_case_history,6,SeasonalNaive,43,1.2294952146742053,0.9813146716527205,48
+Ventura,articles_twitter_with_case_history,6,SeasonalNaive,44,1.2294952146742053,0.9813146716527205,48
+Ventura,case_history_only,6,LSTM,42,1.2721454544903905,0.9151603517720187,48
+Ventura,case_history_only,3,RandomForest,42,1.2747664433824122,0.9825753944979584,48
+Ventura,articles_twitter_with_case_history,1,RandomForest,42,1.2878813611444144,1.0781993015144682,48
+Ventura,case_history_only,3,RandomForest,44,1.2920807098717046,1.0047511940030374,48
+Ventura,case_history_only,3,RandomForest,43,1.2922479039240593,1.0067899784986134,48
+Ventura,case_history_only,3,LSTM,42,1.2996365591612384,0.9755989161906254,48
+Ventura,articles_twitter_with_case_history,3,XGBoost,42,1.3020000178163327,1.0447708036408734,48
+Ventura,articles_twitter_with_case_history,3,XGBoost,43,1.3020000178163327,1.0447708036408734,48
+Ventura,articles_twitter_with_case_history,3,XGBoost,44,1.3020000178163327,1.0447708036408734,48
+Ventura,articles_twitter_with_case_history,1,RandomForest,44,1.3237373226321394,1.0897488795812997,48
+Ventura,articles_twitter_with_case_history,1,RandomForest,43,1.3264705080713615,1.0988366185889438,48
+Ventura,articles_twitter_with_case_history,1,XGBoost,42,1.332489974795983,1.0617599193908982,48
+Ventura,articles_twitter_with_case_history,1,XGBoost,43,1.332489974795983,1.0617599193908982,48
+Ventura,articles_twitter_with_case_history,1,XGBoost,44,1.332489974795983,1.0617599193908982,48
+Ventura,articles_twitter_with_case_history,3,LSTM,44,1.3374621983723531,1.0200223735676344,48
+Ventura,articles_twitter_with_case_history,1,LSTM,43,1.3395404211516104,1.1476998756220775,48
+Ventura,case_history_only,6,LSTM,43,1.3582507708830125,1.0073898825900516,48
+Ventura,case_history_only,1,LSTM,44,1.3602931773420455,1.0592759815118924,48
+Ventura,case_history_only,6,LSTM,44,1.365754913583069,1.0336059585917956,48
+Ventura,case_history_only,1,RandomForest,42,1.3768662555055697,1.1490530578713238,48
+Ventura,articles_twitter_with_case_history,6,RandomForest,42,1.3828364163520652,1.0407985512776088,48
+Ventura,articles_twitter_with_case_history,6,RandomForest,44,1.3853646348467796,1.0571900968840608,48
+Ventura,articles_twitter_with_case_history,6,RandomForest,43,1.3977916643391566,1.0469320048377029,48
+Ventura,articles_twitter_with_case_history,3,LSTM,43,1.3994315892028262,1.0273561964645974,48
+Ventura,case_history_only,1,RandomForest,43,1.4001458830782305,1.1713700800102462,48
+Ventura,case_history_only,1,RandomForest,44,1.4096662735448924,1.1693781923729478,48
+Ventura,case_history_only,6,RandomForest,43,1.418827075283601,1.0587485949041688,48
+Ventura,case_history_only,6,RandomForest,44,1.4202975446543749,1.0604733724444375,48
+Ventura,case_history_only,6,RandomForest,42,1.422927432191229,1.0578134212072505,48
+Ventura,case_history_only,1,LSTM,42,1.4295999375788502,1.0946614326773958,48
+Ventura,case_history_only,1,LSTM,43,1.4463942254315232,1.1127869856534904,48
+Ventura,articles_twitter_with_case_history,3,LSTM,42,1.4604447194249142,1.083021678524689,48
+Ventura,case_history_only,6,Ridge,42,1.4741216120159604,1.095902424649683,48
+Ventura,case_history_only,6,Ridge,43,1.4741216120159604,1.095902424649683,48
+Ventura,case_history_only,6,Ridge,44,1.4741216120159604,1.095902424649683,48
+Ventura,articles_twitter_with_case_history,6,Ridge,42,1.4771009244038207,1.1621072835924078,48
+Ventura,articles_twitter_with_case_history,6,Ridge,43,1.4771009244038207,1.1621072835924078,48
+Ventura,articles_twitter_with_case_history,6,Ridge,44,1.4771009244038207,1.1621072835924078,48
+Ventura,case_history_only,3,XGBoost,42,1.477274305534531,1.1345534541653404,48
+Ventura,case_history_only,3,XGBoost,43,1.477274305534531,1.1345534541653404,48
+Ventura,case_history_only,3,XGBoost,44,1.477274305534531,1.1345534541653404,48
+Ventura,articles_twitter_with_case_history,1,LSTM,42,1.4919831268559303,1.265342420096524,48
+Ventura,case_history_only,6,XGBoost,42,1.5087651313060844,1.1195741543330968,48
+Ventura,case_history_only,6,XGBoost,43,1.5087651313060844,1.1195741543330968,48
+Ventura,case_history_only,6,XGBoost,44,1.5087651313060844,1.1195741543330968,48
+Ventura,articles_twitter_with_case_history,1,LSTM,44,1.5185735441329917,1.3104509767249706,48
+Ventura,case_history_only,1,XGBoost,42,1.523004540790592,1.217304894159619,48
+Ventura,case_history_only,1,XGBoost,43,1.523004540790592,1.217304894159619,48
+Ventura,case_history_only,1,XGBoost,44,1.523004540790592,1.217304894159619,48
+Ventura,articles_twitter_with_case_history,6,XGBoost,42,1.6448768410693528,1.2048621878460954,48
+Ventura,articles_twitter_with_case_history,6,XGBoost,43,1.6448768410693528,1.2048621878460954,48
+Ventura,articles_twitter_with_case_history,6,XGBoost,44,1.6448768410693528,1.2048621878460954,48
+Fresno,articles_twitter_with_case_history,1,Ridge,42,2.1577734141250904,1.5530066704459804,48
+Fresno,articles_twitter_with_case_history,1,Ridge,43,2.1577734141250904,1.5530066704459804,48
+Fresno,articles_twitter_with_case_history,1,Ridge,44,2.1577734141250904,1.5530066704459804,48
+Fresno,case_history_only,1,Ridge,42,2.1867611258153126,1.5218550836606752,48
+Fresno,case_history_only,1,Ridge,43,2.1867611258153126,1.5218550836606752,48
+Fresno,case_history_only,1,Ridge,44,2.1867611258153126,1.5218550836606752,48
+Fresno,articles_twitter_with_case_history,3,Ridge,42,2.3114454482134787,1.7486713632839617,48
+Fresno,articles_twitter_with_case_history,3,Ridge,43,2.3114454482134787,1.7486713632839617,48
+Fresno,articles_twitter_with_case_history,3,Ridge,44,2.3114454482134787,1.7486713632839617,48
+Fresno,case_history_only,3,Ridge,42,2.3835147021199155,1.683957487848313,48
+Fresno,case_history_only,3,Ridge,43,2.3835147021199155,1.683957487848313,48
+Fresno,case_history_only,3,Ridge,44,2.3835147021199155,1.683957487848313,48
+Fresno,case_history_only,1,XGBoost,42,2.3979495778636437,1.8451770477041356,48
+Fresno,case_history_only,1,XGBoost,43,2.3979495778636437,1.8451770477041356,48
+Fresno,case_history_only,1,XGBoost,44,2.3979495778636437,1.8451770477041356,48
+Fresno,case_history_only,1,SeasonalNaive,42,2.4075260536787084,1.6743361468601643,48
+Fresno,case_history_only,1,SeasonalNaive,43,2.4075260536787084,1.6743361468601643,48
+Fresno,case_history_only,1,SeasonalNaive,44,2.4075260536787084,1.6743361468601643,48
+Fresno,articles_twitter_with_case_history,1,SeasonalNaive,42,2.4075260536787084,1.6743361468601643,48
+Fresno,articles_twitter_with_case_history,1,SeasonalNaive,43,2.4075260536787084,1.6743361468601643,48
+Fresno,articles_twitter_with_case_history,1,SeasonalNaive,44,2.4075260536787084,1.6743361468601643,48
+Fresno,case_history_only,3,SeasonalNaive,42,2.4075260536787084,1.6743361468601643,48
+Fresno,case_history_only,3,SeasonalNaive,43,2.4075260536787084,1.6743361468601643,48
+Fresno,case_history_only,3,SeasonalNaive,44,2.4075260536787084,1.6743361468601643,48
+Fresno,articles_twitter_with_case_history,3,SeasonalNaive,42,2.4075260536787084,1.6743361468601643,48
+Fresno,articles_twitter_with_case_history,3,SeasonalNaive,43,2.4075260536787084,1.6743361468601643,48
+Fresno,articles_twitter_with_case_history,3,SeasonalNaive,44,2.4075260536787084,1.6743361468601643,48
+Fresno,case_history_only,6,SeasonalNaive,42,2.4075260536787084,1.6743361468601643,48
+Fresno,case_history_only,6,SeasonalNaive,43,2.4075260536787084,1.6743361468601643,48
+Fresno,case_history_only,6,SeasonalNaive,44,2.4075260536787084,1.6743361468601643,48
+Fresno,articles_twitter_with_case_history,6,SeasonalNaive,42,2.4075260536787084,1.6743361468601643,48
+Fresno,articles_twitter_with_case_history,6,SeasonalNaive,43,2.4075260536787084,1.6743361468601643,48
+Fresno,articles_twitter_with_case_history,6,SeasonalNaive,44,2.4075260536787084,1.6743361468601643,48
+Ventura,case_history_only,6,SARIMA,42,2.4155137605543477,1.9469630073284796,48
+Ventura,case_history_only,6,SARIMA,43,2.4155137605543477,1.9469630073284796,48
+Ventura,case_history_only,6,SARIMA,44,2.4155137605543477,1.9469630073284796,48
+Ventura,articles_twitter_with_case_history,6,SARIMA,42,2.4155137605543477,1.9469630073284796,48
+Ventura,articles_twitter_with_case_history,6,SARIMA,43,2.4155137605543477,1.9469630073284796,48
+Ventura,articles_twitter_with_case_history,6,SARIMA,44,2.4155137605543477,1.9469630073284796,48
+Ventura,case_history_only,1,SARIMA,42,2.4264040357377414,1.9588106939895908,48
+Ventura,case_history_only,1,SARIMA,43,2.4264040357377414,1.9588106939895908,48
+Ventura,case_history_only,1,SARIMA,44,2.4264040357377414,1.9588106939895908,48
+Ventura,articles_twitter_with_case_history,1,SARIMA,42,2.4264040357377414,1.9588106939895908,48
+Ventura,articles_twitter_with_case_history,1,SARIMA,43,2.4264040357377414,1.9588106939895908,48
+Ventura,articles_twitter_with_case_history,1,SARIMA,44,2.4264040357377414,1.9588106939895908,48
+Ventura,case_history_only,3,SARIMA,42,2.430276550938473,1.9630804286037213,48
+Ventura,case_history_only,3,SARIMA,43,2.430276550938473,1.9630804286037213,48
+Ventura,case_history_only,3,SARIMA,44,2.430276550938473,1.9630804286037213,48
+Ventura,articles_twitter_with_case_history,3,SARIMA,42,2.430276550938473,1.9630804286037213,48
+Ventura,articles_twitter_with_case_history,3,SARIMA,43,2.430276550938473,1.9630804286037213,48
+Ventura,articles_twitter_with_case_history,3,SARIMA,44,2.430276550938473,1.9630804286037213,48
+Fresno,case_history_only,3,LSTM,44,2.4646356755976853,1.7656440873536996,48
+Fresno,case_history_only,3,LSTM,42,2.48931258026982,1.7689290334377221,48
+Fresno,articles_twitter_with_case_history,1,LSTM,44,2.4990788755037485,2.0289703676389768,48
+Fresno,case_history_only,1,RandomForest,43,2.5055195040574088,2.0774066635484663,48
+Fresno,case_history_only,3,LSTM,43,2.5108376173791447,1.7450168953782699,48
+Fresno,articles_twitter_with_case_history,3,LSTM,44,2.5206805539788517,2.0165015271006372,48
+Fresno,articles_twitter_with_case_history,1,LSTM,43,2.5274070515992366,1.7747259617235123,48
+Fresno,articles_twitter_with_case_history,6,LSTM,44,2.5315895759019513,1.9763253698038172,48
+Fresno,case_history_only,1,LSTM,43,2.533397824442363,1.7402274883236866,48
+Fresno,articles_twitter_with_case_history,1,LSTM,42,2.533695971173904,1.7075613695402898,48
+Fresno,articles_twitter_with_case_history,1,RandomForest,44,2.5384287395292198,2.043996824239553,48
+Fresno,articles_twitter_with_case_history,1,RandomForest,42,2.5405998895614053,2.0282358495284956,48
+Fresno,case_history_only,1,RandomForest,42,2.549659905105039,2.115100432014397,48
+Fresno,case_history_only,1,RandomForest,44,2.5499316889280426,2.1051068790588108,48
+Fresno,articles_twitter_with_case_history,6,Ridge,42,2.551807114370716,1.9368498517709678,48
+Fresno,articles_twitter_with_case_history,6,Ridge,43,2.551807114370716,1.9368498517709678,48
+Fresno,articles_twitter_with_case_history,6,Ridge,44,2.551807114370716,1.9368498517709678,48
+Fresno,articles_twitter_with_case_history,1,RandomForest,43,2.5721882095682123,2.0841741737446546,48
+Fresno,case_history_only,6,Ridge,42,2.582185581567986,1.828114227652648,48
+Fresno,case_history_only,6,Ridge,43,2.582185581567986,1.828114227652648,48
+Fresno,case_history_only,6,Ridge,44,2.582185581567986,1.828114227652648,48
+Fresno,case_history_only,1,LSTM,44,2.59312177754976,1.9104751895984078,48
+Fresno,case_history_only,1,LSTM,42,2.610617383268295,1.8303627858155502,48
+Fresno,articles_twitter_with_case_history,3,LSTM,43,2.649166717869695,1.9053482012622325,48
+Fresno,case_history_only,6,LSTM,44,2.667706305004945,1.9504338454326058,48
+Fresno,articles_twitter_with_case_history,3,RandomForest,44,2.681284714037711,2.2156378738797566,48
+Fresno,articles_twitter_with_case_history,3,RandomForest,42,2.695312349903784,2.159089404319356,48
+Fresno,articles_twitter_with_case_history,3,RandomForest,43,2.7047340505221857,2.193429775167715,48
+Fresno,articles_twitter_with_case_history,3,LSTM,42,2.7086142228126002,1.8172046301782088,48
+Fresno,case_history_only,6,LSTM,42,2.720884593013087,1.9204714249690438,48
+Fresno,case_history_only,6,LSTM,43,2.7541201250890093,1.84936959938144,48
+Fresno,articles_twitter_with_case_history,6,LSTM,43,2.7632909288130487,1.9863198594920604,48
+Fresno,articles_twitter_with_case_history,1,XGBoost,42,2.7708263601795284,2.126180870838533,48
+Fresno,articles_twitter_with_case_history,1,XGBoost,43,2.7708263601795284,2.126180870838533,48
+Fresno,articles_twitter_with_case_history,1,XGBoost,44,2.7708263601795284,2.126180870838533,48
+Fresno,articles_twitter_with_case_history,6,LSTM,42,2.7787274051343855,1.839820411134576,48
+Fresno,case_history_only,3,RandomForest,42,2.787542937434983,2.2244053244176665,48
+Fresno,articles_twitter_with_case_history,3,XGBoost,42,2.78779056094987,2.306478475852039,48
+Fresno,articles_twitter_with_case_history,3,XGBoost,43,2.78779056094987,2.306478475852039,48
+Fresno,articles_twitter_with_case_history,3,XGBoost,44,2.78779056094987,2.306478475852039,48
+Fresno,case_history_only,3,RandomForest,43,2.7995564677196754,2.2169775622950176,48
+Fresno,articles_twitter_with_case_history,6,RandomForest,42,2.8156353929976055,2.0203380409907443,48
+Fresno,articles_twitter_with_case_history,6,RandomForest,43,2.819478917691837,2.0367899875279982,48
+Fresno,articles_twitter_with_case_history,6,RandomForest,44,2.853989621104142,2.1047207404938857,48
+Fresno,case_history_only,3,RandomForest,44,2.873311350383713,2.262318677643881,48
+Fresno,case_history_only,6,RandomForest,42,2.8854359132455625,2.039055901613432,48
+Fresno,case_history_only,6,RandomForest,43,2.9362761703868228,2.0806111329731825,48
+Fresno,articles_twitter_with_case_history,6,XGBoost,42,2.956985991628185,2.1355117193232203,48
+Fresno,articles_twitter_with_case_history,6,XGBoost,43,2.956985991628185,2.1355117193232203,48
+Fresno,articles_twitter_with_case_history,6,XGBoost,44,2.956985991628185,2.1355117193232203,48
+Fresno,case_history_only,6,RandomForest,44,2.9706833445668175,2.066872722638248,48
+Fresno,case_history_only,3,XGBoost,42,3.01686975160902,2.391486174790771,48
+Fresno,case_history_only,3,XGBoost,43,3.01686975160902,2.391486174790771,48
+Fresno,case_history_only,3,XGBoost,44,3.01686975160902,2.391486174790771,48
+Fresno,case_history_only,6,XGBoost,42,3.032243525712341,2.258921810859059,48
+Fresno,case_history_only,6,XGBoost,43,3.032243525712341,2.258921810859059,48
+Fresno,case_history_only,6,XGBoost,44,3.032243525712341,2.258921810859059,48
+Tulare,case_history_only,1,Ridge,42,3.281899836851765,2.1948614078616178,48
+Tulare,case_history_only,1,Ridge,43,3.281899836851765,2.1948614078616178,48
+Tulare,case_history_only,1,Ridge,44,3.281899836851765,2.1948614078616178,48
+Tulare,articles_twitter_with_case_history,1,Ridge,42,3.451172082828699,2.2981949137315234,48
+Tulare,articles_twitter_with_case_history,1,Ridge,43,3.451172082828699,2.2981949137315234,48
+Tulare,articles_twitter_with_case_history,1,Ridge,44,3.451172082828699,2.2981949137315234,48
+Tulare,case_history_only,1,SeasonalNaive,42,3.5715686572166185,2.3985710589126152,48
+Tulare,case_history_only,1,SeasonalNaive,43,3.5715686572166185,2.3985710589126152,48
+Tulare,case_history_only,1,SeasonalNaive,44,3.5715686572166185,2.3985710589126152,48
+Tulare,articles_twitter_with_case_history,1,SeasonalNaive,42,3.5715686572166185,2.3985710589126152,48
+Tulare,articles_twitter_with_case_history,1,SeasonalNaive,43,3.5715686572166185,2.3985710589126152,48
+Tulare,articles_twitter_with_case_history,1,SeasonalNaive,44,3.5715686572166185,2.3985710589126152,48
+Tulare,case_history_only,3,SeasonalNaive,42,3.5715686572166185,2.3985710589126152,48
+Tulare,case_history_only,3,SeasonalNaive,43,3.5715686572166185,2.3985710589126152,48
+Tulare,case_history_only,3,SeasonalNaive,44,3.5715686572166185,2.3985710589126152,48
+Tulare,articles_twitter_with_case_history,3,SeasonalNaive,42,3.5715686572166185,2.3985710589126152,48
+Tulare,articles_twitter_with_case_history,3,SeasonalNaive,43,3.5715686572166185,2.3985710589126152,48
+Tulare,articles_twitter_with_case_history,3,SeasonalNaive,44,3.5715686572166185,2.3985710589126152,48
+Tulare,case_history_only,6,SeasonalNaive,42,3.5715686572166185,2.3985710589126152,48
+Tulare,case_history_only,6,SeasonalNaive,43,3.5715686572166185,2.3985710589126152,48
+Tulare,case_history_only,6,SeasonalNaive,44,3.5715686572166185,2.3985710589126152,48
+Tulare,articles_twitter_with_case_history,6,SeasonalNaive,42,3.5715686572166185,2.3985710589126152,48
+Tulare,articles_twitter_with_case_history,6,SeasonalNaive,43,3.5715686572166185,2.3985710589126152,48
+Tulare,articles_twitter_with_case_history,6,SeasonalNaive,44,3.5715686572166185,2.3985710589126152,48
+Tulare,articles_twitter_with_case_history,3,Ridge,42,3.6328043698763244,2.448322967439409,48
+Tulare,articles_twitter_with_case_history,3,Ridge,43,3.6328043698763244,2.448322967439409,48
+Tulare,articles_twitter_with_case_history,3,Ridge,44,3.6328043698763244,2.448322967439409,48
+Tulare,articles_twitter_with_case_history,1,LSTM,43,3.6442086329521475,2.8770470062494984,48
+Tulare,articles_twitter_with_case_history,1,LSTM,44,3.644997109118795,2.905197236895632,48
+Tulare,case_history_only,3,Ridge,42,3.6950734743657865,2.484732344451858,48
+Tulare,case_history_only,3,Ridge,43,3.6950734743657865,2.484732344451858,48
+Tulare,case_history_only,3,Ridge,44,3.6950734743657865,2.484732344451858,48
+Tulare,articles_twitter_with_case_history,1,LSTM,42,3.775834574279327,2.7811495785589755,48
+Tulare,articles_twitter_with_case_history,6,LSTM,43,3.858607231930828,2.8165941996816604,48
+Tulare,case_history_only,3,LSTM,42,3.8640749383304875,2.6685137603756073,48
+Tulare,case_history_only,3,LSTM,43,3.89319115735367,2.7189931625203574,48
+Tulare,articles_twitter_with_case_history,1,RandomForest,43,3.920338839659776,2.8084919355926985,48
+Tulare,articles_twitter_with_case_history,1,RandomForest,44,3.9331438150002187,2.838620556532202,48
+Tulare,articles_twitter_with_case_history,1,RandomForest,42,3.9499967813298604,2.8467513028959033,48
+Tulare,case_history_only,1,LSTM,44,3.9846055741236994,2.754551094100009,48
+Tulare,case_history_only,1,LSTM,42,3.9903766674071277,2.7724556604938067,48
+Tulare,articles_twitter_with_case_history,3,RandomForest,43,3.9973886414179494,2.7941886978915953,48
+Tulare,case_history_only,1,LSTM,43,4.003776626902822,2.8390983060393196,48
+Tulare,articles_twitter_with_case_history,3,LSTM,44,4.009933205221729,2.790254290310173,48
+Tulare,articles_twitter_with_case_history,6,LSTM,42,4.028747789785102,2.890494120216438,48
+Tulare,case_history_only,6,RandomForest,44,4.029178457623339,2.809099584206102,48
+Tulare,case_history_only,6,LSTM,43,4.030651574149692,2.929123537087819,48
+Tulare,articles_twitter_with_case_history,3,LSTM,43,4.037598847843037,2.7693086097448174,48
+Tulare,case_history_only,6,RandomForest,42,4.043870451171434,2.824380380672846,48
+Tulare,case_history_only,6,RandomForest,43,4.044796408382729,2.822421558713789,48
+Tulare,articles_twitter_with_case_history,6,LSTM,44,4.046818669094854,2.841848474836418,48
+Tulare,case_history_only,3,LSTM,44,4.051083027767213,2.7991068254772675,48
+Tulare,articles_twitter_with_case_history,3,RandomForest,42,4.051583038401159,2.850877576556434,48
+Tulare,articles_twitter_with_case_history,6,RandomForest,43,4.0524097374815256,2.8351431219774312,48
+Tulare,case_history_only,6,Ridge,42,4.0544006039477605,2.8409543887396524,48
+Tulare,case_history_only,6,Ridge,43,4.0544006039477605,2.8409543887396524,48
+Tulare,case_history_only,6,Ridge,44,4.0544006039477605,2.8409543887396524,48
+Tulare,articles_twitter_with_case_history,3,RandomForest,44,4.058465447021359,2.81978159390453,48
+Tulare,articles_twitter_with_case_history,6,RandomForest,44,4.068682311950995,2.841927747793555,48
+Tulare,case_history_only,6,LSTM,44,4.074695579729379,2.97064619727937,48
+Tulare,case_history_only,1,RandomForest,42,4.082432427174938,3.028884204898541,48
+Tulare,articles_twitter_with_case_history,6,RandomForest,42,4.085472130553145,2.8611849732394155,48
+Tulare,case_history_only,6,XGBoost,42,4.087169049125396,2.878115090198888,48
+Tulare,case_history_only,6,XGBoost,43,4.087169049125396,2.878115090198888,48
+Tulare,case_history_only,6,XGBoost,44,4.087169049125396,2.878115090198888,48
+Tulare,articles_twitter_with_case_history,3,XGBoost,42,4.094339225031643,3.038308957870742,48
+Tulare,articles_twitter_with_case_history,3,XGBoost,43,4.094339225031643,3.038308957870742,48
+Tulare,articles_twitter_with_case_history,3,XGBoost,44,4.094339225031643,3.038308957870742,48
+Tulare,case_history_only,6,LSTM,42,4.099591681392057,2.934128895084139,48
+Tulare,case_history_only,1,RandomForest,44,4.114378737831789,3.0485463281916254,48
+Tulare,case_history_only,1,RandomForest,43,4.115515641351006,3.06034372282852,48
+Tulare,case_history_only,3,RandomForest,43,4.122633930826378,3.0618118732834834,48
+Tulare,articles_twitter_with_case_history,3,LSTM,42,4.129710429758645,2.8306165931785388,48
+Tulare,articles_twitter_with_case_history,6,Ridge,42,4.13866011076576,2.8674254851802843,48
+Tulare,articles_twitter_with_case_history,6,Ridge,43,4.13866011076576,2.8674254851802843,48
+Tulare,articles_twitter_with_case_history,6,Ridge,44,4.13866011076576,2.8674254851802843,48
+Tulare,case_history_only,3,RandomForest,42,4.142032655863908,3.0768848167638843,48
+Tulare,case_history_only,3,RandomForest,44,4.180179323732725,3.104741180272788,48
+Tulare,articles_twitter_with_case_history,6,XGBoost,42,4.228390769023667,3.0608995542723125,48
+Tulare,articles_twitter_with_case_history,6,XGBoost,43,4.228390769023667,3.0608995542723125,48
+Tulare,articles_twitter_with_case_history,6,XGBoost,44,4.228390769023667,3.0608995542723125,48
+Tulare,case_history_only,3,XGBoost,42,4.294264883909778,3.179738193540787,48
+Tulare,case_history_only,3,XGBoost,43,4.294264883909778,3.179738193540787,48
+Tulare,case_history_only,3,XGBoost,44,4.294264883909778,3.179738193540787,48
+Tulare,case_history_only,1,XGBoost,42,4.294568596725092,3.191021978537318,48
+Tulare,case_history_only,1,XGBoost,43,4.294568596725092,3.191021978537318,48
+Tulare,case_history_only,1,XGBoost,44,4.294568596725092,3.191021978537318,48
+Tulare,articles_twitter_with_case_history,1,XGBoost,42,4.400413593077915,3.2049874782669736,48
+Tulare,articles_twitter_with_case_history,1,XGBoost,43,4.400413593077915,3.2049874782669736,48
+Tulare,articles_twitter_with_case_history,1,XGBoost,44,4.400413593077915,3.2049874782669736,48
+Fresno,case_history_only,3,SARIMA,42,5.170926158554766,4.148546112637003,48
+Fresno,case_history_only,3,SARIMA,43,5.170926158554766,4.148546112637003,48
+Fresno,case_history_only,3,SARIMA,44,5.170926158554766,4.148546112637003,48
+Fresno,articles_twitter_with_case_history,3,SARIMA,42,5.170926158554766,4.148546112637003,48
+Fresno,articles_twitter_with_case_history,3,SARIMA,43,5.170926158554766,4.148546112637003,48
+Fresno,articles_twitter_with_case_history,3,SARIMA,44,5.170926158554766,4.148546112637003,48
+Fresno,case_history_only,6,SARIMA,42,5.172169945468902,4.15117313582767,48
+Fresno,case_history_only,6,SARIMA,43,5.172169945468902,4.15117313582767,48
+Fresno,case_history_only,6,SARIMA,44,5.172169945468902,4.15117313582767,48
+Fresno,articles_twitter_with_case_history,6,SARIMA,42,5.172169945468902,4.15117313582767,48
+Fresno,articles_twitter_with_case_history,6,SARIMA,43,5.172169945468902,4.15117313582767,48
+Fresno,articles_twitter_with_case_history,6,SARIMA,44,5.172169945468902,4.15117313582767,48
+Fresno,case_history_only,1,SARIMA,42,5.178116863138994,4.160799262572181,48
+Fresno,case_history_only,1,SARIMA,43,5.178116863138994,4.160799262572181,48
+Fresno,case_history_only,1,SARIMA,44,5.178116863138994,4.160799262572181,48
+Fresno,articles_twitter_with_case_history,1,SARIMA,42,5.178116863138994,4.160799262572181,48
+Fresno,articles_twitter_with_case_history,1,SARIMA,43,5.178116863138994,4.160799262572181,48
+Fresno,articles_twitter_with_case_history,1,SARIMA,44,5.178116863138994,4.160799262572181,48
+San Luis Obispo,case_history_only,1,RandomForest,43,5.231995065802596,3.1690813399371685,48
+San Luis Obispo,articles_twitter_with_case_history,6,LSTM,44,5.309552580829721,4.2796090891509,48
+San Luis Obispo,case_history_only,1,RandomForest,42,5.312380200876678,3.2262309984987625,48
+San Luis Obispo,case_history_only,1,RandomForest,44,5.34239588236874,3.2196730132626175,48
+San Luis Obispo,articles_twitter_with_case_history,1,RandomForest,44,5.522682217356172,3.431931820757613,48
+San Luis Obispo,articles_twitter_with_case_history,1,Ridge,42,5.590815407246396,3.5891608024843102,48
+San Luis Obispo,articles_twitter_with_case_history,1,Ridge,43,5.590815407246396,3.5891608024843102,48
+San Luis Obispo,articles_twitter_with_case_history,1,Ridge,44,5.590815407246396,3.5891608024843102,48
+San Luis Obispo,articles_twitter_with_case_history,1,RandomForest,42,5.597664454161346,3.48136218273439,48
+San Luis Obispo,articles_twitter_with_case_history,1,RandomForest,43,5.6181384216909,3.470026837302722,48
+San Luis Obispo,case_history_only,1,Ridge,42,5.65428586896494,3.43008713616342,48
+San Luis Obispo,case_history_only,1,Ridge,43,5.65428586896494,3.43008713616342,48
+San Luis Obispo,case_history_only,1,Ridge,44,5.65428586896494,3.43008713616342,48
+San Luis Obispo,articles_twitter_with_case_history,3,RandomForest,42,5.6774627403444935,4.001046004826504,48
+San Luis Obispo,case_history_only,1,XGBoost,42,5.737505190046921,3.839829366698211,48
+San Luis Obispo,case_history_only,1,XGBoost,43,5.737505190046921,3.839829366698211,48
+San Luis Obispo,case_history_only,1,XGBoost,44,5.737505190046921,3.839829366698211,48
+San Luis Obispo,case_history_only,3,RandomForest,44,5.759669928664629,3.916145922023631,48
+San Luis Obispo,case_history_only,3,RandomForest,42,5.770365911467407,4.014663665661524,48
+San Luis Obispo,articles_twitter_with_case_history,3,RandomForest,43,5.795922700285152,4.182220559465459,48
+San Luis Obispo,case_history_only,3,RandomForest,43,5.818150478583431,4.02647744405605,48
+San Luis Obispo,articles_twitter_with_case_history,1,LSTM,44,5.824722123908852,4.136912060750781,48
+San Luis Obispo,articles_twitter_with_case_history,3,RandomForest,44,5.834148725513299,4.158558784248373,48
+San Luis Obispo,case_history_only,3,Ridge,42,5.867213184534313,3.733651327737489,48
+San Luis Obispo,case_history_only,3,Ridge,43,5.867213184534313,3.733651327737489,48
+San Luis Obispo,case_history_only,3,Ridge,44,5.867213184534313,3.733651327737489,48
+San Luis Obispo,articles_twitter_with_case_history,1,LSTM,43,5.95762916743284,3.7600793457348103,48
+San Luis Obispo,case_history_only,1,SeasonalNaive,42,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,case_history_only,1,SeasonalNaive,43,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,case_history_only,1,SeasonalNaive,44,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,articles_twitter_with_case_history,1,SeasonalNaive,42,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,articles_twitter_with_case_history,1,SeasonalNaive,43,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,articles_twitter_with_case_history,1,SeasonalNaive,44,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,case_history_only,3,SeasonalNaive,42,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,case_history_only,3,SeasonalNaive,43,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,case_history_only,3,SeasonalNaive,44,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,articles_twitter_with_case_history,3,SeasonalNaive,42,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,articles_twitter_with_case_history,3,SeasonalNaive,43,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,articles_twitter_with_case_history,3,SeasonalNaive,44,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,case_history_only,6,SeasonalNaive,42,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,case_history_only,6,SeasonalNaive,43,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,case_history_only,6,SeasonalNaive,44,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,articles_twitter_with_case_history,6,SeasonalNaive,42,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,articles_twitter_with_case_history,6,SeasonalNaive,43,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,articles_twitter_with_case_history,6,SeasonalNaive,44,6.017128197221631,3.5798815702132782,48
+San Luis Obispo,case_history_only,3,XGBoost,42,6.022387553152454,3.9086915518943837,48
+San Luis Obispo,case_history_only,3,XGBoost,43,6.022387553152454,3.9086915518943837,48
+San Luis Obispo,case_history_only,3,XGBoost,44,6.022387553152454,3.9086915518943837,48
+San Luis Obispo,articles_twitter_with_case_history,3,Ridge,42,6.063673073430131,4.431331763755175,48
+San Luis Obispo,articles_twitter_with_case_history,3,Ridge,43,6.063673073430131,4.431331763755175,48
+San Luis Obispo,articles_twitter_with_case_history,3,Ridge,44,6.063673073430131,4.431331763755175,48
+San Luis Obispo,case_history_only,1,LSTM,44,6.07295006548934,3.830854515809257,48
+San Luis Obispo,articles_twitter_with_case_history,1,LSTM,42,6.099046555336894,3.835049535487974,48
+San Luis Obispo,case_history_only,3,LSTM,43,6.105726079929731,3.7969839571990156,48
+San Luis Obispo,articles_twitter_with_case_history,3,LSTM,44,6.119032856742969,4.314446290845116,48
+San Luis Obispo,case_history_only,1,LSTM,42,6.151037887294044,3.7660089332935787,48
+San Luis Obispo,articles_twitter_with_case_history,3,XGBoost,42,6.160987988490212,4.080689937482937,48
+San Luis Obispo,articles_twitter_with_case_history,3,XGBoost,43,6.160987988490212,4.080689937482937,48
+San Luis Obispo,articles_twitter_with_case_history,3,XGBoost,44,6.160987988490212,4.080689937482937,48
+San Luis Obispo,case_history_only,1,LSTM,43,6.19922618493889,3.7333595751799726,48
+San Luis Obispo,case_history_only,3,LSTM,42,6.208368527769052,3.9657259688560558,48
+San Luis Obispo,case_history_only,3,LSTM,44,6.228804096591408,4.079490434377512,48
+San Luis Obispo,articles_twitter_with_case_history,6,LSTM,42,6.246514773765024,4.287406638416563,48
+San Luis Obispo,articles_twitter_with_case_history,1,XGBoost,42,6.276023078477616,4.03580836165109,48
+San Luis Obispo,articles_twitter_with_case_history,1,XGBoost,43,6.276023078477616,4.03580836165109,48
+San Luis Obispo,articles_twitter_with_case_history,1,XGBoost,44,6.276023078477616,4.03580836165109,48
+San Luis Obispo,articles_twitter_with_case_history,3,LSTM,43,6.4080359442097485,4.079263310212333,48
+San Luis Obispo,case_history_only,6,Ridge,42,6.457921365912685,4.160320720676865,48
+San Luis Obispo,case_history_only,6,Ridge,43,6.457921365912685,4.160320720676865,48
+San Luis Obispo,case_history_only,6,Ridge,44,6.457921365912685,4.160320720676865,48
+San Luis Obispo,case_history_only,6,XGBoost,42,6.466695427504648,4.411406824429645,48
+San Luis Obispo,case_history_only,6,XGBoost,43,6.466695427504648,4.411406824429645,48
+San Luis Obispo,case_history_only,6,XGBoost,44,6.466695427504648,4.411406824429645,48
+San Luis Obispo,articles_twitter_with_case_history,6,LSTM,43,6.52377312661316,4.396470145232302,48
+San Luis Obispo,case_history_only,6,LSTM,42,6.5418516290989075,4.344348441808543,48
+San Luis Obispo,articles_twitter_with_case_history,6,RandomForest,43,6.630904668521525,4.34634490920926,48
+San Luis Obispo,case_history_only,6,RandomForest,43,6.632358427982588,4.4224541824715375,48
+San Luis Obispo,articles_twitter_with_case_history,3,LSTM,42,6.636398600922285,3.8898676458215227,48
+San Luis Obispo,articles_twitter_with_case_history,6,RandomForest,44,6.652113550081943,4.272420313208581,48
+San Luis Obispo,case_history_only,6,RandomForest,42,6.675270864250596,4.440264561729509,48
+San Luis Obispo,articles_twitter_with_case_history,6,RandomForest,42,6.712070748341896,4.437137934230578,48
+San Luis Obispo,case_history_only,6,RandomForest,44,6.7346642203289475,4.458157432407591,48
+San Luis Obispo,articles_twitter_with_case_history,6,XGBoost,42,7.0037396287298055,4.15582000703795,48
+San Luis Obispo,articles_twitter_with_case_history,6,XGBoost,43,7.0037396287298055,4.15582000703795,48
+San Luis Obispo,articles_twitter_with_case_history,6,XGBoost,44,7.0037396287298055,4.15582000703795,48
+San Luis Obispo,case_history_only,6,LSTM,44,7.183830931810075,4.541146897509514,48
+San Luis Obispo,articles_twitter_with_case_history,6,Ridge,42,7.371795456177346,4.817724179159924,48
+San Luis Obispo,articles_twitter_with_case_history,6,Ridge,43,7.371795456177346,4.817724179159924,48
+San Luis Obispo,articles_twitter_with_case_history,6,Ridge,44,7.371795456177346,4.817724179159924,48
+San Luis Obispo,case_history_only,6,LSTM,43,7.640653313329439,4.623115011395293,48
+Tulare,case_history_only,3,SARIMA,42,7.75833043900846,6.489380643088164,48
+Tulare,case_history_only,3,SARIMA,43,7.75833043900846,6.489380643088164,48
+Tulare,case_history_only,3,SARIMA,44,7.75833043900846,6.489380643088164,48
+Tulare,articles_twitter_with_case_history,3,SARIMA,42,7.75833043900846,6.489380643088164,48
+Tulare,articles_twitter_with_case_history,3,SARIMA,43,7.75833043900846,6.489380643088164,48
+Tulare,articles_twitter_with_case_history,3,SARIMA,44,7.75833043900846,6.489380643088164,48
+Tulare,case_history_only,6,SARIMA,42,7.758578395036937,6.490303016250768,48
+Tulare,case_history_only,6,SARIMA,43,7.758578395036937,6.490303016250768,48
+Tulare,case_history_only,6,SARIMA,44,7.758578395036937,6.490303016250768,48
+Tulare,articles_twitter_with_case_history,6,SARIMA,42,7.758578395036937,6.490303016250768,48
+Tulare,articles_twitter_with_case_history,6,SARIMA,43,7.758578395036937,6.490303016250768,48
+Tulare,articles_twitter_with_case_history,6,SARIMA,44,7.758578395036937,6.490303016250768,48
+Tulare,case_history_only,1,SARIMA,42,7.7594128818114525,6.4901103575603365,48
+Tulare,case_history_only,1,SARIMA,43,7.7594128818114525,6.4901103575603365,48
+Tulare,case_history_only,1,SARIMA,44,7.7594128818114525,6.4901103575603365,48
+Tulare,articles_twitter_with_case_history,1,SARIMA,42,7.7594128818114525,6.4901103575603365,48
+Tulare,articles_twitter_with_case_history,1,SARIMA,43,7.7594128818114525,6.4901103575603365,48
+Tulare,articles_twitter_with_case_history,1,SARIMA,44,7.7594128818114525,6.4901103575603365,48
+Kern,articles_twitter_with_case_history,6,LSTM,44,7.813869727585704,5.758673560255789,48
+Kern,case_history_only,1,Ridge,42,8.108038162057026,5.223477420596118,48
+Kern,case_history_only,1,Ridge,43,8.108038162057026,5.223477420596118,48
+Kern,case_history_only,1,Ridge,44,8.108038162057026,5.223477420596118,48
+Kern,articles_twitter_with_case_history,1,LSTM,44,8.372731695774124,6.046369385389042,48
+Kern,articles_twitter_with_case_history,1,LSTM,43,8.400756785813735,5.97617313871184,48
+Kern,articles_twitter_with_case_history,1,LSTM,42,8.430154698690755,6.399823963906999,48
+Kern,articles_twitter_with_case_history,1,RandomForest,42,8.681734956420675,6.137496627776504,48
+Kern,articles_twitter_with_case_history,1,RandomForest,43,8.693476760996155,6.175534222847387,48
+Kern,articles_twitter_with_case_history,1,RandomForest,44,8.71258182300162,6.189230622121019,48
+Kern,articles_twitter_with_case_history,6,LSTM,43,8.873894364422595,6.37657520151384,48
+Kern,case_history_only,1,LSTM,43,8.930867802926558,6.102453705887149,48
+Kern,case_history_only,1,RandomForest,42,8.995534824879654,6.400258026055897,48
+Kern,articles_twitter_with_case_history,3,Ridge,42,9.004935374543438,6.306816436534487,48
+Kern,articles_twitter_with_case_history,3,Ridge,43,9.004935374543438,6.306816436534487,48
+Kern,articles_twitter_with_case_history,3,Ridge,44,9.004935374543438,6.306816436534487,48
+Kern,case_history_only,3,Ridge,42,9.038488719823912,6.076414278792669,48
+Kern,case_history_only,3,Ridge,43,9.038488719823912,6.076414278792669,48
+Kern,case_history_only,3,Ridge,44,9.038488719823912,6.076414278792669,48
+Kern,articles_twitter_with_case_history,1,Ridge,42,9.043708458361094,6.198888026322803,48
+Kern,articles_twitter_with_case_history,1,Ridge,43,9.043708458361094,6.198888026322803,48
+Kern,articles_twitter_with_case_history,1,Ridge,44,9.043708458361094,6.198888026322803,48
+Kern,articles_twitter_with_case_history,3,LSTM,44,9.119894396884744,6.383637166402001,48
+Kern,case_history_only,1,LSTM,44,9.150002869001916,6.2211905318889436,48
+Kern,articles_twitter_with_case_history,3,RandomForest,42,9.16476173708793,6.597537532642439,48
+Kern,case_history_only,1,RandomForest,44,9.16813889639134,6.566525257387558,48
+San Luis Obispo,case_history_only,6,SARIMA,42,9.189226682435194,5.9987195664101876,48
+San Luis Obispo,case_history_only,6,SARIMA,43,9.189226682435194,5.9987195664101876,48
+San Luis Obispo,case_history_only,6,SARIMA,44,9.189226682435194,5.9987195664101876,48
+San Luis Obispo,articles_twitter_with_case_history,6,SARIMA,42,9.189226682435194,5.9987195664101876,48
+San Luis Obispo,articles_twitter_with_case_history,6,SARIMA,43,9.189226682435194,5.9987195664101876,48
+San Luis Obispo,articles_twitter_with_case_history,6,SARIMA,44,9.189226682435194,5.9987195664101876,48
+Kern,case_history_only,1,RandomForest,43,9.189331498964158,6.590472291790346,48
+Kern,case_history_only,3,LSTM,44,9.192675162212318,6.189508572434185,48
+Kern,case_history_only,3,LSTM,42,9.202131611764992,6.303699271262943,48
+San Luis Obispo,case_history_only,3,SARIMA,42,9.209673137873777,6.024842633402901,48
+San Luis Obispo,case_history_only,3,SARIMA,43,9.209673137873777,6.024842633402901,48
+San Luis Obispo,case_history_only,3,SARIMA,44,9.209673137873777,6.024842633402901,48
+San Luis Obispo,articles_twitter_with_case_history,3,SARIMA,42,9.209673137873777,6.024842633402901,48
+San Luis Obispo,articles_twitter_with_case_history,3,SARIMA,43,9.209673137873777,6.024842633402901,48
+San Luis Obispo,articles_twitter_with_case_history,3,SARIMA,44,9.209673137873777,6.024842633402901,48
+San Luis Obispo,case_history_only,1,SARIMA,42,9.221738217783235,6.040963026702474,48
+San Luis Obispo,case_history_only,1,SARIMA,43,9.221738217783235,6.040963026702474,48
+San Luis Obispo,case_history_only,1,SARIMA,44,9.221738217783235,6.040963026702474,48
+San Luis Obispo,articles_twitter_with_case_history,1,SARIMA,42,9.221738217783235,6.040963026702474,48
+San Luis Obispo,articles_twitter_with_case_history,1,SARIMA,43,9.221738217783235,6.040963026702474,48
+San Luis Obispo,articles_twitter_with_case_history,1,SARIMA,44,9.221738217783235,6.040963026702474,48
+Kern,articles_twitter_with_case_history,3,RandomForest,44,9.243601426269214,6.691095177079004,48
+Kern,articles_twitter_with_case_history,3,RandomForest,43,9.355144087756255,6.793992864195039,48
+Kern,articles_twitter_with_case_history,3,LSTM,43,9.464394238080265,6.516891497208666,48
+Kern,case_history_only,3,LSTM,43,9.502086013964615,6.4622341933700085,48
+Kern,articles_twitter_with_case_history,6,LSTM,42,9.562892564778489,6.88468031805172,48
+Kern,articles_twitter_with_case_history,1,XGBoost,42,9.603141715504076,6.638631428114664,48
+Kern,articles_twitter_with_case_history,1,XGBoost,43,9.603141715504076,6.638631428114664,48
+Kern,articles_twitter_with_case_history,1,XGBoost,44,9.603141715504076,6.638631428114664,48
+Kern,articles_twitter_with_case_history,3,XGBoost,42,9.654364554076256,7.410104344755186,48
+Kern,articles_twitter_with_case_history,3,XGBoost,43,9.654364554076256,7.410104344755186,48
+Kern,articles_twitter_with_case_history,3,XGBoost,44,9.654364554076256,7.410104344755186,48
+Kern,case_history_only,1,LSTM,42,9.66065942180377,6.452210477071419,48
+Kern,case_history_only,1,XGBoost,42,9.843769592077225,7.016499094711637,48
+Kern,case_history_only,1,XGBoost,43,9.843769592077225,7.016499094711637,48
+Kern,case_history_only,1,XGBoost,44,9.843769592077225,7.016499094711637,48
+Kern,case_history_only,3,RandomForest,42,9.9376818129098,6.811601252351625,48
+Kern,case_history_only,3,RandomForest,43,9.988890377971005,6.882754699863789,48
+Kern,case_history_only,3,RandomForest,44,9.99191983366947,6.874639229688046,48
+Kern,case_history_only,6,Ridge,42,10.144418119055398,7.1081023856481265,48
+Kern,case_history_only,6,Ridge,43,10.144418119055398,7.1081023856481265,48
+Kern,case_history_only,6,Ridge,44,10.144418119055398,7.1081023856481265,48
+Kern,case_history_only,1,SeasonalNaive,42,10.157274774765506,7.663940280548549,48
+Kern,case_history_only,1,SeasonalNaive,43,10.157274774765506,7.663940280548549,48
+Kern,case_history_only,1,SeasonalNaive,44,10.157274774765506,7.663940280548549,48
+Kern,articles_twitter_with_case_history,1,SeasonalNaive,42,10.157274774765506,7.663940280548549,48
+Kern,articles_twitter_with_case_history,1,SeasonalNaive,43,10.157274774765506,7.663940280548549,48
+Kern,articles_twitter_with_case_history,1,SeasonalNaive,44,10.157274774765506,7.663940280548549,48
+Kern,case_history_only,3,SeasonalNaive,42,10.157274774765506,7.663940280548549,48
+Kern,case_history_only,3,SeasonalNaive,43,10.157274774765506,7.663940280548549,48
+Kern,case_history_only,3,SeasonalNaive,44,10.157274774765506,7.663940280548549,48
+Kern,articles_twitter_with_case_history,3,SeasonalNaive,42,10.157274774765506,7.663940280548549,48
+Kern,articles_twitter_with_case_history,3,SeasonalNaive,43,10.157274774765506,7.663940280548549,48
+Kern,articles_twitter_with_case_history,3,SeasonalNaive,44,10.157274774765506,7.663940280548549,48
+Kern,case_history_only,6,SeasonalNaive,42,10.157274774765506,7.663940280548549,48
+Kern,case_history_only,6,SeasonalNaive,43,10.157274774765506,7.663940280548549,48
+Kern,case_history_only,6,SeasonalNaive,44,10.157274774765506,7.663940280548549,48
+Kern,articles_twitter_with_case_history,6,SeasonalNaive,42,10.157274774765506,7.663940280548549,48
+Kern,articles_twitter_with_case_history,6,SeasonalNaive,43,10.157274774765506,7.663940280548549,48
+Kern,articles_twitter_with_case_history,6,SeasonalNaive,44,10.157274774765506,7.663940280548549,48
+Kern,articles_twitter_with_case_history,6,RandomForest,43,10.3891796937041,7.232973480242495,48
+Kern,articles_twitter_with_case_history,6,RandomForest,44,10.545998643115215,7.394742937585171,48
+Kern,articles_twitter_with_case_history,6,RandomForest,42,10.759170394520819,7.4384848214025325,48
+Kern,articles_twitter_with_case_history,3,LSTM,42,10.829735909359796,7.400233590463665,48
+Kern,case_history_only,3,XGBoost,42,10.85375412741018,7.60032305042019,48
+Kern,case_history_only,3,XGBoost,43,10.85375412741018,7.60032305042019,48
+Kern,case_history_only,3,XGBoost,44,10.85375412741018,7.60032305042019,48
+Kern,articles_twitter_with_case_history,6,Ridge,42,11.094564973399974,8.667525600973596,48
+Kern,articles_twitter_with_case_history,6,Ridge,43,11.094564973399974,8.667525600973596,48
+Kern,articles_twitter_with_case_history,6,Ridge,44,11.094564973399974,8.667525600973596,48
+Kern,case_history_only,6,RandomForest,42,11.312269639714817,7.848633304679879,48
+Kern,articles_twitter_with_case_history,6,XGBoost,42,11.328617089147695,8.31344212343478,48
+Kern,articles_twitter_with_case_history,6,XGBoost,43,11.328617089147695,8.31344212343478,48
+Kern,articles_twitter_with_case_history,6,XGBoost,44,11.328617089147695,8.31344212343478,48
+Kern,case_history_only,6,RandomForest,44,11.555388813145964,7.945890837199786,48
+Kern,case_history_only,6,RandomForest,43,11.568992977648694,7.909435358872867,48
+Kern,case_history_only,6,XGBoost,42,11.76165121262108,8.319403551745372,48
+Kern,case_history_only,6,XGBoost,43,11.76165121262108,8.319403551745372,48
+Kern,case_history_only,6,XGBoost,44,11.76165121262108,8.319403551745372,48
+Kern,case_history_only,6,LSTM,42,12.915562366006249,9.042369960145804,48
+Kern,case_history_only,6,LSTM,43,13.867931355433308,10.025151662106019,48
+Kern,case_history_only,6,LSTM,44,14.687403316518985,10.134711611135344,48
+Kern,case_history_only,6,SARIMA,42,20.954989263224906,17.004878600209736,48
+Kern,case_history_only,6,SARIMA,43,20.954989263224906,17.004878600209736,48
+Kern,case_history_only,6,SARIMA,44,20.954989263224906,17.004878600209736,48
+Kern,articles_twitter_with_case_history,6,SARIMA,42,20.954989263224906,17.004878600209736,48
+Kern,articles_twitter_with_case_history,6,SARIMA,43,20.954989263224906,17.004878600209736,48
+Kern,articles_twitter_with_case_history,6,SARIMA,44,20.954989263224906,17.004878600209736,48
+Kern,case_history_only,3,SARIMA,42,21.017722779071576,17.074645836499958,48
+Kern,case_history_only,3,SARIMA,43,21.017722779071576,17.074645836499958,48
+Kern,case_history_only,3,SARIMA,44,21.017722779071576,17.074645836499958,48
+Kern,articles_twitter_with_case_history,3,SARIMA,42,21.017722779071576,17.074645836499958,48
+Kern,articles_twitter_with_case_history,3,SARIMA,43,21.017722779071576,17.074645836499958,48
+Kern,articles_twitter_with_case_history,3,SARIMA,44,21.017722779071576,17.074645836499958,48
+Kern,case_history_only,1,SARIMA,42,21.083913969643174,17.147908019773677,48
+Kern,case_history_only,1,SARIMA,43,21.083913969643174,17.147908019773677,48
+Kern,case_history_only,1,SARIMA,44,21.083913969643174,17.147908019773677,48
+Kern,articles_twitter_with_case_history,1,SARIMA,42,21.083913969643174,17.147908019773677,48
+Kern,articles_twitter_with_case_history,1,SARIMA,43,21.083913969643174,17.147908019773677,48
+Kern,articles_twitter_with_case_history,1,SARIMA,44,21.083913969643174,17.147908019773677,48

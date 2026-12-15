@@ -1,0 +1,190 @@
+County,Horizon,Feature_Set,order,seasonal_order,trend
+Alameda,all_media,1,"(0, 0, 1)","(0, 0, 0, 12)",n
+Alameda,all_media,3,"(0, 0, 1)","(0, 0, 0, 12)",n
+Alameda,all_media,6,"(0, 0, 1)","(0, 0, 0, 12)",n
+Alameda,articles,1,"(2, 0, 2)","(0, 0, 0, 12)",c
+Alameda,articles,3,"(2, 0, 2)","(0, 0, 0, 12)",c
+Alameda,articles,6,"(2, 0, 2)","(0, 0, 0, 12)",c
+Alameda,twitter,1,"(0, 0, 1)","(0, 0, 0, 12)",n
+Alameda,twitter,3,"(0, 0, 1)","(0, 0, 0, 12)",n
+Alameda,twitter,6,"(0, 0, 1)","(0, 0, 0, 12)",n
+Contra Costa,all_media,1,"(0, 0, 1)","(0, 0, 0, 12)",n
+Contra Costa,all_media,3,"(0, 0, 1)","(0, 0, 0, 12)",n
+Contra Costa,all_media,6,"(0, 0, 1)","(0, 0, 0, 12)",n
+Contra Costa,articles,1,"(0, 0, 1)","(1, 0, 0, 12)",n
+Contra Costa,articles,3,"(0, 0, 1)","(1, 0, 0, 12)",n
+Contra Costa,articles,6,"(0, 0, 1)","(1, 0, 0, 12)",n
+Contra Costa,twitter,1,"(0, 0, 1)","(0, 0, 0, 12)",n
+Contra Costa,twitter,3,"(0, 0, 1)","(0, 0, 0, 12)",n
+Contra Costa,twitter,6,"(0, 0, 1)","(0, 0, 0, 12)",n
+Fresno,all_media,1,"(0, 0, 0)","(1, 0, 0, 12)",n
+Fresno,all_media,3,"(0, 0, 0)","(1, 0, 0, 12)",n
+Fresno,all_media,6,"(0, 0, 0)","(1, 0, 0, 12)",n
+Fresno,articles,1,"(0, 0, 0)","(1, 0, 1, 12)",n
+Fresno,articles,3,"(0, 0, 0)","(1, 0, 1, 12)",n
+Fresno,articles,6,"(0, 0, 0)","(1, 0, 1, 12)",n
+Fresno,twitter,1,"(0, 0, 0)","(0, 0, 0, 12)",n
+Fresno,twitter,3,"(0, 0, 0)","(0, 0, 0, 12)",n
+Fresno,twitter,6,"(0, 0, 0)","(0, 0, 0, 12)",n
+Kern,all_media,1,"(0, 0, 0)","(0, 0, 1, 12)",n
+Kern,all_media,3,"(0, 0, 0)","(0, 0, 1, 12)",n
+Kern,all_media,6,"(0, 0, 0)","(0, 0, 1, 12)",n
+Kern,articles,1,"(0, 0, 0)","(0, 0, 1, 12)",n
+Kern,articles,3,"(0, 0, 0)","(0, 0, 1, 12)",n
+Kern,articles,6,"(0, 0, 0)","(0, 0, 1, 12)",n
+Kern,twitter,1,"(0, 0, 0)","(1, 0, 0, 12)",n
+Kern,twitter,3,"(0, 0, 0)","(1, 0, 0, 12)",n
+Kern,twitter,6,"(0, 0, 0)","(1, 0, 0, 12)",n
+Los Angeles,all_media,1,"(1, 0, 1)","(0, 0, 0, 12)",n
+Los Angeles,all_media,3,"(1, 0, 1)","(0, 0, 0, 12)",n
+Los Angeles,all_media,6,"(1, 0, 1)","(0, 0, 0, 12)",n
+Los Angeles,articles,1,"(0, 0, 3)","(0, 0, 0, 12)",n
+Los Angeles,articles,3,"(0, 0, 3)","(0, 0, 0, 12)",n
+Los Angeles,articles,6,"(0, 0, 3)","(0, 0, 0, 12)",n
+Los Angeles,twitter,1,"(0, 0, 1)","(0, 0, 0, 12)",n
+Los Angeles,twitter,3,"(0, 0, 1)","(0, 0, 0, 12)",n
+Los Angeles,twitter,6,"(0, 0, 1)","(0, 0, 0, 12)",n
+Merced,all_media,1,"(0, 0, 3)","(1, 0, 0, 12)",n
+Merced,all_media,3,"(0, 0, 3)","(1, 0, 0, 12)",n
+Merced,all_media,6,"(0, 0, 3)","(1, 0, 0, 12)",n
+Merced,articles,1,"(0, 0, 1)","(1, 0, 0, 12)",n
+Merced,articles,3,"(0, 0, 1)","(1, 0, 0, 12)",n
+Merced,articles,6,"(0, 0, 1)","(1, 0, 0, 12)",n
+Merced,twitter,1,"(0, 0, 1)","(2, 0, 0, 12)",n
+Merced,twitter,3,"(0, 0, 1)","(2, 0, 0, 12)",n
+Merced,twitter,6,"(0, 0, 1)","(2, 0, 0, 12)",n
+Monterey,all_media,1,"(0, 0, 0)","(0, 0, 0, 12)",n
+Monterey,all_media,3,"(0, 0, 0)","(0, 0, 0, 12)",n
+Monterey,all_media,6,"(0, 0, 0)","(0, 0, 0, 12)",n
+Monterey,articles,1,"(1, 0, 1)","(1, 0, 0, 12)",n
+Monterey,articles,3,"(1, 0, 1)","(1, 0, 0, 12)",n
+Monterey,articles,6,"(1, 0, 1)","(1, 0, 0, 12)",n
+Monterey,twitter,1,"(0, 0, 0)","(0, 0, 0, 12)",n
+Monterey,twitter,3,"(0, 0, 0)","(0, 0, 0, 12)",n
+Monterey,twitter,6,"(0, 0, 0)","(0, 0, 0, 12)",n
+Orange,all_media,1,"(1, 0, 0)","(1, 0, 0, 12)",n
+Orange,all_media,3,"(1, 0, 0)","(1, 0, 0, 12)",n
+Orange,all_media,6,"(1, 0, 0)","(1, 0, 0, 12)",n
+Orange,articles,1,"(0, 0, 1)","(0, 0, 2, 12)",n
+Orange,articles,3,"(0, 0, 1)","(0, 0, 2, 12)",n
+Orange,articles,6,"(0, 0, 1)","(0, 0, 2, 12)",n
+Orange,twitter,1,"(1, 0, 0)","(1, 0, 0, 12)",n
+Orange,twitter,3,"(1, 0, 0)","(1, 0, 0, 12)",n
+Orange,twitter,6,"(1, 0, 0)","(1, 0, 0, 12)",n
+Riverside,all_media,1,"(1, 0, 0)","(0, 0, 0, 12)",n
+Riverside,all_media,3,"(1, 0, 0)","(0, 0, 0, 12)",n
+Riverside,all_media,6,"(1, 0, 0)","(0, 0, 0, 12)",n
+Riverside,articles,1,"(1, 0, 0)","(0, 0, 0, 12)",n
+Riverside,articles,3,"(1, 0, 0)","(0, 0, 0, 12)",n
+Riverside,articles,6,"(1, 0, 0)","(0, 0, 0, 12)",n
+Riverside,twitter,1,"(1, 0, 0)","(0, 0, 0, 12)",n
+Riverside,twitter,3,"(1, 0, 0)","(0, 0, 0, 12)",n
+Riverside,twitter,6,"(1, 0, 0)","(0, 0, 0, 12)",n
+Sacramento,all_media,1,"(0, 0, 1)","(0, 0, 0, 12)",n
+Sacramento,all_media,3,"(0, 0, 1)","(0, 0, 0, 12)",n
+Sacramento,all_media,6,"(0, 0, 1)","(0, 0, 0, 12)",n
+Sacramento,articles,1,"(0, 0, 1)","(0, 0, 0, 12)",n
+Sacramento,articles,3,"(0, 0, 1)","(0, 0, 0, 12)",n
+Sacramento,articles,6,"(0, 0, 1)","(0, 0, 0, 12)",n
+Sacramento,twitter,1,"(0, 0, 1)","(0, 0, 0, 12)",c
+Sacramento,twitter,3,"(0, 0, 1)","(0, 0, 0, 12)",c
+Sacramento,twitter,6,"(0, 0, 1)","(0, 0, 0, 12)",c
+San Bernardino,all_media,1,"(0, 0, 1)","(1, 0, 0, 12)",c
+San Bernardino,all_media,3,"(0, 0, 1)","(1, 0, 0, 12)",c
+San Bernardino,all_media,6,"(0, 0, 1)","(1, 0, 0, 12)",c
+San Bernardino,articles,1,"(0, 0, 1)","(0, 0, 0, 12)",n
+San Bernardino,articles,3,"(0, 0, 1)","(0, 0, 0, 12)",n
+San Bernardino,articles,6,"(0, 0, 1)","(0, 0, 0, 12)",n
+San Bernardino,twitter,1,"(0, 0, 1)","(0, 0, 1, 12)",n
+San Bernardino,twitter,3,"(0, 0, 1)","(0, 0, 1, 12)",n
+San Bernardino,twitter,6,"(0, 0, 1)","(0, 0, 1, 12)",n
+San Diego,all_media,1,"(1, 0, 1)","(0, 0, 0, 12)",n
+San Diego,all_media,3,"(1, 0, 1)","(0, 0, 0, 12)",n
+San Diego,all_media,6,"(1, 0, 1)","(0, 0, 0, 12)",n
+San Diego,articles,1,"(0, 0, 1)","(0, 0, 0, 12)",n
+San Diego,articles,3,"(0, 0, 1)","(0, 0, 0, 12)",n
+San Diego,articles,6,"(0, 0, 1)","(0, 0, 0, 12)",n
+San Diego,twitter,1,"(1, 0, 1)","(0, 0, 0, 12)",n
+San Diego,twitter,3,"(1, 0, 1)","(0, 0, 0, 12)",n
+San Diego,twitter,6,"(1, 0, 1)","(0, 0, 0, 12)",n
+San Joaquin,all_media,1,"(1, 0, 1)","(0, 0, 1, 12)",n
+San Joaquin,all_media,3,"(1, 0, 1)","(0, 0, 1, 12)",n
+San Joaquin,all_media,6,"(1, 0, 1)","(0, 0, 1, 12)",n
+San Joaquin,articles,1,"(0, 0, 4)","(0, 0, 2, 12)",n
+San Joaquin,articles,3,"(0, 0, 4)","(0, 0, 2, 12)",n
+San Joaquin,articles,6,"(0, 0, 4)","(0, 0, 2, 12)",n
+San Joaquin,twitter,1,"(0, 0, 1)","(0, 0, 2, 12)",c
+San Joaquin,twitter,3,"(0, 0, 1)","(0, 0, 2, 12)",c
+San Joaquin,twitter,6,"(0, 0, 1)","(0, 0, 2, 12)",c
+San Luis Obispo,all_media,1,"(0, 0, 1)","(0, 0, 1, 12)",n
+San Luis Obispo,all_media,3,"(0, 0, 1)","(0, 0, 1, 12)",n
+San Luis Obispo,all_media,6,"(0, 0, 1)","(0, 0, 1, 12)",n
+San Luis Obispo,articles,1,"(0, 0, 1)","(1, 0, 0, 12)",n
+San Luis Obispo,articles,3,"(0, 0, 1)","(1, 0, 0, 12)",n
+San Luis Obispo,articles,6,"(0, 0, 1)","(1, 0, 0, 12)",n
+San Luis Obispo,twitter,1,"(0, 0, 1)","(1, 0, 0, 12)",n
+San Luis Obispo,twitter,3,"(0, 0, 1)","(1, 0, 0, 12)",n
+San Luis Obispo,twitter,6,"(0, 0, 1)","(1, 0, 0, 12)",n
+San Mateo,all_media,1,"(0, 0, 2)","(2, 0, 0, 12)",c
+San Mateo,all_media,3,"(0, 0, 2)","(2, 0, 0, 12)",c
+San Mateo,all_media,6,"(0, 0, 2)","(2, 0, 0, 12)",c
+San Mateo,articles,1,"(0, 0, 1)","(0, 0, 0, 12)",n
+San Mateo,articles,3,"(0, 0, 1)","(0, 0, 0, 12)",n
+San Mateo,articles,6,"(0, 0, 1)","(0, 0, 0, 12)",n
+San Mateo,twitter,1,"(0, 0, 1)","(0, 0, 0, 12)",c
+San Mateo,twitter,3,"(0, 0, 1)","(0, 0, 0, 12)",c
+San Mateo,twitter,6,"(0, 0, 1)","(0, 0, 0, 12)",c
+Santa Barbara,all_media,1,"(0, 0, 2)","(0, 0, 1, 12)",n
+Santa Barbara,all_media,3,"(0, 0, 2)","(0, 0, 1, 12)",n
+Santa Barbara,all_media,6,"(0, 0, 2)","(0, 0, 1, 12)",n
+Santa Barbara,articles,1,"(2, 0, 2)","(0, 0, 1, 12)",n
+Santa Barbara,articles,3,"(2, 0, 2)","(0, 0, 1, 12)",n
+Santa Barbara,articles,6,"(2, 0, 2)","(0, 0, 1, 12)",n
+Santa Barbara,twitter,1,"(0, 0, 2)","(1, 0, 0, 12)",c
+Santa Barbara,twitter,3,"(0, 0, 2)","(1, 0, 0, 12)",c
+Santa Barbara,twitter,6,"(0, 0, 2)","(1, 0, 0, 12)",c
+Santa Clara,all_media,1,"(0, 0, 1)","(0, 0, 0, 12)",n
+Santa Clara,all_media,3,"(0, 0, 1)","(0, 0, 0, 12)",n
+Santa Clara,all_media,6,"(0, 0, 1)","(0, 0, 0, 12)",n
+Santa Clara,articles,1,"(0, 0, 1)","(0, 0, 0, 12)",n
+Santa Clara,articles,3,"(0, 0, 1)","(0, 0, 0, 12)",n
+Santa Clara,articles,6,"(0, 0, 1)","(0, 0, 0, 12)",n
+Santa Clara,twitter,1,"(0, 0, 1)","(0, 0, 0, 12)",n
+Santa Clara,twitter,3,"(0, 0, 1)","(0, 0, 0, 12)",n
+Santa Clara,twitter,6,"(0, 0, 1)","(0, 0, 0, 12)",n
+Solano,all_media,1,"(0, 0, 2)","(0, 0, 0, 12)",n
+Solano,all_media,3,"(0, 0, 2)","(0, 0, 0, 12)",n
+Solano,all_media,6,"(0, 0, 2)","(0, 0, 0, 12)",n
+Solano,articles,1,"(1, 0, 1)","(0, 0, 0, 12)",c
+Solano,articles,3,"(1, 0, 1)","(0, 0, 0, 12)",c
+Solano,articles,6,"(1, 0, 1)","(0, 0, 0, 12)",c
+Solano,twitter,1,"(0, 0, 2)","(0, 0, 0, 12)",n
+Solano,twitter,3,"(0, 0, 2)","(0, 0, 0, 12)",n
+Solano,twitter,6,"(0, 0, 2)","(0, 0, 0, 12)",n
+Stanislaus,all_media,1,"(0, 0, 2)","(0, 0, 1, 12)",n
+Stanislaus,all_media,3,"(0, 0, 2)","(0, 0, 1, 12)",n
+Stanislaus,all_media,6,"(0, 0, 2)","(0, 0, 1, 12)",n
+Stanislaus,articles,1,"(2, 0, 1)","(0, 0, 0, 12)",c
+Stanislaus,articles,3,"(2, 0, 1)","(0, 0, 0, 12)",c
+Stanislaus,articles,6,"(2, 0, 1)","(0, 0, 0, 12)",c
+Stanislaus,twitter,1,"(0, 0, 2)","(0, 0, 0, 12)",n
+Stanislaus,twitter,3,"(0, 0, 2)","(0, 0, 0, 12)",n
+Stanislaus,twitter,6,"(0, 0, 2)","(0, 0, 0, 12)",n
+Tulare,all_media,1,"(1, 0, 0)","(2, 0, 0, 12)",n
+Tulare,all_media,3,"(1, 0, 0)","(2, 0, 0, 12)",n
+Tulare,all_media,6,"(1, 0, 0)","(2, 0, 0, 12)",n
+Tulare,articles,1,"(0, 0, 3)","(1, 0, 0, 12)",n
+Tulare,articles,3,"(0, 0, 3)","(1, 0, 0, 12)",n
+Tulare,articles,6,"(0, 0, 3)","(1, 0, 0, 12)",n
+Tulare,twitter,1,"(0, 0, 1)","(1, 0, 0, 12)",n
+Tulare,twitter,3,"(0, 0, 1)","(1, 0, 0, 12)",n
+Tulare,twitter,6,"(0, 0, 1)","(1, 0, 0, 12)",n
+Ventura,all_media,1,"(0, 0, 0)","(0, 0, 0, 12)",n
+Ventura,all_media,3,"(0, 0, 0)","(0, 0, 0, 12)",n
+Ventura,all_media,6,"(0, 0, 0)","(0, 0, 0, 12)",n
+Ventura,articles,1,"(1, 0, 0)","(1, 0, 0, 12)",n
+Ventura,articles,3,"(1, 0, 0)","(1, 0, 0, 12)",n
+Ventura,articles,6,"(1, 0, 0)","(1, 0, 0, 12)",n
+Ventura,twitter,1,"(1, 0, 0)","(0, 0, 1, 12)",n
+Ventura,twitter,3,"(1, 0, 0)","(0, 0, 1, 12)",n
+Ventura,twitter,6,"(1, 0, 0)","(0, 0, 1, 12)",n

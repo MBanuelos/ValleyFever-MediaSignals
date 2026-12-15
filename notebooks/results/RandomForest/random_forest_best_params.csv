@@ -1,0 +1,64 @@
+County,Feature_Set,max_depth,max_features,min_samples_leaf,min_samples_split,n_estimators
+Alameda,all_media,10.0,sqrt,1,10,100
+Alameda,articles,,sqrt,4,10,100
+Alameda,twitter,,sqrt,4,2,300
+Contra Costa,all_media,,sqrt,4,2,200
+Contra Costa,articles,,sqrt,4,10,300
+Contra Costa,twitter,,sqrt,4,10,100
+Fresno,all_media,,sqrt,4,2,100
+Fresno,articles,,sqrt,4,10,200
+Fresno,twitter,,sqrt,4,10,100
+Kern,all_media,,sqrt,4,2,100
+Kern,articles,10.0,sqrt,4,10,300
+Kern,twitter,10.0,sqrt,1,2,300
+Los Angeles,all_media,,sqrt,4,2,200
+Los Angeles,articles,,sqrt,4,10,300
+Los Angeles,twitter,,sqrt,4,10,300
+Merced,all_media,,sqrt,4,2,300
+Merced,articles,,sqrt,1,5,300
+Merced,twitter,,sqrt,4,10,300
+Monterey,all_media,10.0,sqrt,1,5,200
+Monterey,articles,,sqrt,4,10,300
+Monterey,twitter,10.0,sqrt,2,10,200
+Orange,all_media,,sqrt,4,10,100
+Orange,articles,,sqrt,4,10,100
+Orange,twitter,10.0,sqrt,2,5,200
+Riverside,all_media,,sqrt,4,10,200
+Riverside,articles,,sqrt,4,10,100
+Riverside,twitter,,sqrt,4,10,100
+Sacramento,all_media,10.0,sqrt,4,10,200
+Sacramento,articles,,sqrt,4,10,200
+Sacramento,twitter,,sqrt,4,10,300
+San Bernardino,all_media,10.0,sqrt,1,2,100
+San Bernardino,articles,,sqrt,2,2,200
+San Bernardino,twitter,,sqrt,4,10,300
+San Diego,all_media,,sqrt,4,10,200
+San Diego,articles,,sqrt,4,2,300
+San Diego,twitter,,sqrt,4,10,200
+San Joaquin,all_media,,sqrt,4,10,300
+San Joaquin,articles,10.0,sqrt,2,10,300
+San Joaquin,twitter,,sqrt,4,10,300
+San Luis Obispo,all_media,,sqrt,2,10,300
+San Luis Obispo,articles,,sqrt,2,10,200
+San Luis Obispo,twitter,10.0,sqrt,2,10,200
+San Mateo,all_media,,sqrt,4,2,100
+San Mateo,articles,10.0,sqrt,4,10,300
+San Mateo,twitter,,sqrt,4,2,100
+Santa Barbara,all_media,,sqrt,1,10,100
+Santa Barbara,articles,10.0,sqrt,1,10,200
+Santa Barbara,twitter,,sqrt,2,10,100
+Santa Clara,all_media,,1.0,4,10,100
+Santa Clara,articles,,sqrt,1,5,100
+Santa Clara,twitter,10.0,sqrt,2,10,200
+Solano,all_media,,sqrt,1,10,100
+Solano,articles,,sqrt,4,2,100
+Solano,twitter,,sqrt,1,5,300
+Stanislaus,all_media,10.0,sqrt,2,10,300
+Stanislaus,articles,10.0,sqrt,2,10,200
+Stanislaus,twitter,,sqrt,1,10,300
+Tulare,all_media,,sqrt,4,10,300
+Tulare,articles,,sqrt,4,2,100
+Tulare,twitter,,sqrt,4,10,200
+Ventura,all_media,,sqrt,4,2,200
+Ventura,articles,,sqrt,4,2,200
+Ventura,twitter,,sqrt,4,2,200

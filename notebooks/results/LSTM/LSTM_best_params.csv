@@ -1,0 +1,64 @@
+County,Feature_Set,lookback,hidden_size,num_layers,learning_rate,batch_size,epochs
+Alameda,all_media,6,64,1,0.0001,16,28
+Alameda,articles,3,32,1,0.001,16,28
+Alameda,twitter,6,64,2,0.001,16,28
+Contra Costa,all_media,3,64,1,0.001,8,28
+Contra Costa,articles,3,32,1,0.001,8,28
+Contra Costa,twitter,3,16,1,0.0001,16,28
+Fresno,all_media,6,16,1,0.0001,8,28
+Fresno,articles,3,16,1,0.0001,16,28
+Fresno,twitter,6,32,1,0.0001,16,28
+Kern,all_media,6,16,1,0.0001,16,28
+Kern,articles,12,16,1,0.0001,16,28
+Kern,twitter,6,32,1,0.0001,16,28
+Los Angeles,all_media,6,16,1,0.0001,8,28
+Los Angeles,articles,3,64,1,0.0001,16,28
+Los Angeles,twitter,3,32,1,0.0001,16,28
+Merced,all_media,3,64,1,0.0001,8,28
+Merced,articles,3,64,2,0.0001,8,28
+Merced,twitter,3,64,2,0.001,8,28
+Monterey,all_media,12,16,2,0.001,8,28
+Monterey,articles,12,16,1,0.001,16,28
+Monterey,twitter,12,16,1,0.0001,16,28
+Orange,all_media,3,16,1,0.0001,16,28
+Orange,articles,12,16,2,0.0001,8,28
+Orange,twitter,3,32,2,0.001,8,28
+Riverside,all_media,12,32,2,0.001,16,28
+Riverside,articles,12,32,2,0.001,8,28
+Riverside,twitter,6,32,1,0.001,16,28
+Sacramento,all_media,6,32,1,0.001,16,28
+Sacramento,articles,6,64,1,0.001,16,28
+Sacramento,twitter,6,64,1,0.0001,16,28
+San Bernardino,all_media,12,16,1,0.001,16,28
+San Bernardino,articles,6,16,1,0.0001,16,28
+San Bernardino,twitter,3,64,2,0.001,8,28
+San Diego,all_media,3,64,1,0.0001,8,28
+San Diego,articles,6,32,2,0.0001,8,28
+San Diego,twitter,3,64,2,0.001,8,28
+San Joaquin,all_media,12,16,2,0.001,8,28
+San Joaquin,articles,6,32,1,0.001,16,28
+San Joaquin,twitter,3,16,1,0.0001,8,28
+San Luis Obispo,all_media,3,32,1,0.0001,8,28
+San Luis Obispo,articles,12,16,1,0.0001,16,28
+San Luis Obispo,twitter,3,16,1,0.001,8,28
+San Mateo,all_media,12,64,1,0.001,8,28
+San Mateo,articles,6,32,2,0.001,8,28
+San Mateo,twitter,3,64,1,0.001,8,28
+Santa Barbara,all_media,3,16,1,0.001,8,28
+Santa Barbara,articles,3,16,1,0.001,16,28
+Santa Barbara,twitter,12,32,1,0.001,16,28
+Santa Clara,all_media,3,16,1,0.001,8,28
+Santa Clara,articles,3,64,1,0.0001,16,28
+Santa Clara,twitter,12,16,1,0.0001,16,28
+Solano,all_media,6,64,1,0.001,8,28
+Solano,articles,3,64,1,0.001,16,28
+Solano,twitter,3,64,1,0.001,16,28
+Stanislaus,all_media,3,64,1,0.001,8,28
+Stanislaus,articles,6,32,1,0.0001,16,28
+Stanislaus,twitter,6,64,2,0.001,8,28
+Tulare,all_media,12,32,2,0.001,8,28
+Tulare,articles,6,32,1,0.001,16,28
+Tulare,twitter,6,64,2,0.001,8,28
+Ventura,all_media,6,16,2,0.001,16,28
+Ventura,articles,6,16,2,0.001,8,28
+Ventura,twitter,3,16,1,0.0001,16,28
