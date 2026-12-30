@@ -5,7 +5,7 @@ An interactive page showing walk-forward forecasts for California counties, in t
 ## Open it
 
 - **Online:** https://mbanuelos.github.io/ValleyFever-MediaSignals/ (works once GitHub Pages is turned on for this repo; see the setup note at the bottom).
-- **On your computer:** download or clone the repo and double-click `dashboard.html`. It is one self-contained file and needs no install and no internet connection. (Viewing the file on github.com shows its source code, not the page.)
+- **On your computer:** download or clone the repo and double-click `index.html`. It is one self-contained file and needs no install and no internet connection. (Viewing the file on github.com shows its source code, not the page.)
 
 ## How to use it
 
@@ -44,12 +44,12 @@ Every chart is drawn from files in `results/media_env_walk_forward/`:
 
 ## Updating the dashboard
 
-`dashboard.html` is generated. Never edit it by hand, because the next build overwrites it. Change the inputs, then rebuild. Building only reads the saved results and takes a few seconds. Fitting models is the slow part, and it is only needed when the numbers themselves change.
+`index.html` is generated. Never edit it by hand, because the next build overwrites it. Change the inputs, then rebuild. Building only reads the saved results and takes a few seconds. Fitting models is the slow part, and it is only needed when the numbers themselves change.
 
 ```bash
 pip install -r requirements.txt     # once
-python build_dashboard.py           # rebuild dashboard.html from the saved results
-open dashboard.html                 # check it
+python build_dashboard.py           # rebuild index.html from the saved results
+open index.html                 # check it
 ```
 
 ### What lives where
@@ -91,7 +91,7 @@ python src/media_env_walk_forward.py run --models seasonal_naive no_change MYMOD
 python src/media_env_walk_forward.py combine
 ```
 
-4. Rebuild and check: `python build_dashboard.py`, then `open dashboard.html`.
+4. Rebuild and check: `python build_dashboard.py`, then `open index.html`.
 5. Optional: add `"mymodel": {"label": "My model", "color": "#123456"}` to `dashboard_config.json` for a nicer name and color.
 
 ### Adding a feature set
@@ -104,19 +104,19 @@ python src/media_env_walk_forward.py combine
 
 1. Work on a branch: `git checkout -b my-change`.
 2. Make the change, run, `combine` and build as above.
-3. Open `dashboard.html`, click through a few counties and every dropdown, and check that the numbers look sensible. Run `python build_dashboard.py --check` to confirm `dashboard.html` matches its inputs.
+3. Open `index.html`, click through a few counties and every dropdown, and check that the numbers look sensible. Run `python build_dashboard.py --check` to confirm `index.html` matches its inputs.
 4. Commit the changed files. `results/` is ignored by git, so add result files by name with `git add -f`. Don't add the `results/media_env_walk_forward/parts/` folder, which only holds work in progress.
 5. Open a pull request so a teammate can review.
 
 ### Automatic check on pull requests
 
-A GitHub workflow (`.github/workflows/check-dashboard.yml`) rebuilds the dashboard in memory on every pull request that touches the dashboard, the code, or the results. It then compares the rebuild with the committed `dashboard.html` and fails if they differ. It only checks. It never changes or commits anything.
+A GitHub workflow (`.github/workflows/check-dashboard.yml`) rebuilds the dashboard in memory on every pull request that touches the dashboard, the code, or the results. It then compares the rebuild with the committed `index.html` and fails if they differ. It only checks. It never changes or commits anything.
 
-If it fails, the committed `dashboard.html` doesn't match the files it's built from. Fix it like this:
+If it fails, the committed `index.html` doesn't match the files it's built from. Fix it like this:
 
 ```bash
 python build_dashboard.py
-git add dashboard.html
+git add index.html
 git commit -m "Rebuild dashboard"
 git push
 ```
@@ -135,4 +135,4 @@ To see the result on GitHub, open the pull request and look at the "Checks" sect
 
 ## Setup note: turning on the online link
 
-In the GitHub repo: **Settings**, then **Pages**, then under "Build and deployment" choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and click **Save**. After a minute or two the page is live. To make the link open the dashboard directly, add a copy of `dashboard.html` named `index.html` to the repo's top folder.
+In the GitHub repo: **Settings**, then **Pages**, then under "Build and deployment" choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and click **Save**. After a minute or two the page is live. The dashboard file is named `index.html` so that the link opens it directly.

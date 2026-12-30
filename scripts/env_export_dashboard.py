@@ -160,7 +160,7 @@ Written by `scripts/env_export_dashboard.py` from the `{name}` test-period resul
 These files are NOT read by the live dashboard. To try them on the dashboard locally:
 
 1. Copy the `{prefix}_*_{key_prefix}_*.csv` files into `results/media_env_walk_forward/`.
-2. Run `python build_dashboard.py` and open `dashboard.html`. One new dropdown appears per feature set:
+2. Run `python build_dashboard.py` and open `index.html`. One new dropdown appears per feature set:
    {keys}.
 3. Do not commit the copied files or the rebuilt dashboard until the team has agreed on the points below.
 

@@ -1,14 +1,14 @@
-# Fails a pull request if dashboard.html is out of date with the files it is built from.
+# Fails a pull request if index.html is out of date with the files it is built from.
 # It only checks. It never commits or changes anything.
 #
-# If it fails:  python build_dashboard.py   then commit the updated dashboard.html
+# If it fails:  python build_dashboard.py   then commit the updated index.html
 # (changed result CSVs must be committed too, using: git add -f <file>)
 name: Check dashboard is up to date
 
 on:
   pull_request:
     paths:
-      - "dashboard.html"
+      - "index.html"
       - "dashboard_template.html"
       - "dashboard_config.json"
       - "build_dashboard.py"
@@ -20,7 +20,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "dashboard.html"
+      - "index.html"
       - "dashboard_template.html"
       - "dashboard_config.json"
       - "build_dashboard.py"
@@ -50,5 +50,5 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Rebuild the dashboard in memory and compare with the committed dashboard.html
+      - name: Rebuild the dashboard in memory and compare with the committed index.html
         run: python build_dashboard.py --check

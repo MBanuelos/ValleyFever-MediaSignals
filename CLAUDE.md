@@ -58,7 +58,9 @@ UChicago DSI Valley Fever project. This repo holds two strands: the **media-sign
 
 Pesticide (fungicide/rodenticide, CDPR PUR) data is excluded from the main model. It is released 24–35 months late and adds nothing to RE; see `paper/pesticide_test_2026-10-26.md`.
 
-## Unified study with the media team (agreed 2026-11-29)
+## Unified study with the media team (agreed 2026-11-29, test run finished 2026-11-30)
+
+- **Status:** frozen as `env_unified_d3adba67` (commit `6367ffe`; freeze record `results/env/studies/env_unified/test_freeze.json`). The 8-county test period has been scored once. **Do not re-tune on 2021–2024.** Results: `paper/unified_results_2026-12-30.md`.
 
 - **Config:** `configs/env_unified.json` (name `env_unified`), extending the frozen config. This is a new study: nothing from `env_main_tuned` is reused, and it gets its own freeze record. The October results become the earlier "longer history" analysis.
 - **Data and window:**
@@ -78,7 +80,10 @@ Pesticide (fungicide/rodenticide, CDPR PUR) data is excluded from the main model
   - **Pesticide:** excluded from the main runs. The variant `configs/variants/pesticide_at_forecast_month.json` adds it at the forecast month; this is a "what if timely" check only.
 - **Counties:** the original 8 first; the other 11 only after those finish. Never San Mateo or Alameda.
 - **Significance:** pooled change with block bootstrap and Holm for headline claims; skill vs seasonal naive in tables; Diebold–Mariano per county as support.
-- **Still to tune on validation before any test run:** SARIMA/SARIMAX county orders, LSTM settings (a 24-month lookback is too long for data from 2011), and random-forest settings. See "Running".
+- **Tuned on validation (2017–2020):**
+  - SARIMA/SARIMAX: one order per county, by mean AIC.
+  - LSTM: lookback 24, hidden size 32, dropout 0.3, learning rate 0.003.
+  - Random forest: no depth limit, `min_samples_leaf` 2, `max_features` 0.33.
 
 ## Terminology
 
@@ -110,16 +115,16 @@ Use the `.venv313` environment.
   - Run names and output folders are set in `scripts/env_study.py`. Other studies write to `results/env/studies/<name>/`.
   - The `variants` stage (`configs/variants/*`, e.g. pesticide at the forecast month) runs for any study except the frozen one.
 
-- **Unified study workflow** (`configs/env_unified.json`, 8 counties; times from a 2026-11-29 benchmark, `--n-jobs 8`):
-  1. **Tune on validation** (~1 h). Copy the chosen values into the config:
-     - `env_tune_val.py sarima-orders` (~5 min);
-     - `lstm-grid --stage 1`, then `--stage 2` (~30–40 min);
-     - `rf-grid` (~15–20 min).
+- **Unified study workflow** (`configs/env_unified.json`, 8 counties; steps 1–3 are done; times are from the actual run, `--n-jobs 8`):
+  1. **Tune on validation** (1.5 h). Copy the chosen values into the config:
+     - `env_tune_val.py sarima-orders` (<1 min);
+     - `lstm-grid --stage 1`, then `--stage 2` (~52 min);
+     - `rf-grid` (~38 min).
      Always pass `--out results/env/studies/env_unified/tuning`.
-  2. **Validation runs:** `env_run_all.py --config configs/env_unified.json --validation-only --stages main analysis` (~35 min; all stages ~2.5–3 h).
-  3. **Freeze and test once:** commit, then `env_run_all.py --config configs/env_unified.json --test` (all stages, ~6 h). Two terminals with disjoint `--stages` roughly halve this; the laptop has 16 cores.
-  4. **Other 11 counties** (later): main and variants only, ~2.5–3 h with `--n-jobs 11`, after choosing their SARIMA orders.
-- **Per county, full period, all 7 feature sets:** LSTM ~7.4 min, XGBoost ~6.6, random forest ~5, Ridge ~2, SARIMAX ~1.1, SARIMA ~0.6. A main seed-42 run is ~25 min wall time.
+  2. **Validation runs:** `env_run_all.py --config configs/env_unified.json --validation-only --stages main analysis` (70 min).
+  3. **Freeze and test once:** commit, then `env_run_all.py --config configs/env_unified.json --test` (all stages, ~20 h). A second terminal with disjoint `--stages` (e.g. `pfi variants`) helps only a little: the laptop has 16 cores, but only 6 are full-speed.
+  4. **Other 11 counties** (later): main and variants only, roughly 6–8 h (estimate). Needs a new config listing the 11 counties and their SARIMA orders. LSTM and random-forest settings are reused.
+- **Run times (8 counties, tuned settings):** a main run takes about 1–1.5 h, a case-delay run about 1 h, and an ablation run about 20–35 min.
 
 - Each run writes `results/env/<name>_<hash>/`, containing:
   - `predictions.csv`, `metrics.csv`, `contrasts.csv`, `config.json`, `provenance.json`;
@@ -142,25 +147,36 @@ Use the `.venv313` environment.
   - `results/env/importance/` (figs 4–6 and tables)
   - `results/env/importance/weather_split/` (weather subgroup tables and figures)
   - `results/env/pooled_significance/`
-- `paper/`: dated result notes. The latest are `test_results_2026-10-27.md`, `importance_and_case_delay_2026-10-27.md`, `weather_split_2026-11-10.md` and `methods_comparison_2026-11-27.md`, which compares this pipeline with the dashboard pipeline and lists the decisions for unifying them.
+- `paper/`: dated result notes. The latest is `unified_results_2026-12-30.md` (unified study). Earlier: `test_results_2026-10-27.md`, `importance_and_case_delay_2026-10-27.md`, `weather_split_2026-11-10.md` and `methods_comparison_2026-11-27.md`, which compares this pipeline with the dashboard pipeline and lists the decisions for unifying them.
 - `scripts/env_export_dashboard.py` writes the frozen results in the dashboard's CSV format to `results/env/dashboard_export/`. Never write into `results/media_env_walk_forward/`.
 
-## Current findings (updated 2026-11-10)
+## Current findings (updated 2026-12-30)
 
-- **RE beats E** for XGBoost by about 20% pooled at every horizon in both periods (Holm-significant). It holds at case delays of 0, 1 and 3 months.
-- **XGBoost RE** is the only model with positive median skill at every horizon in both periods (test: 0.22 / 0.14 / 0.19). Its edge over AR(12) and SARIMAX is not significant in the test period.
-- **Environment helps mainly at 6 months.** Precipitation is the only group clearly important under both ablation (+12% error without it at h=6) and permutation importance.
+**Unified study** (8 counties, test 2021–2024; details in `paper/unified_results_2026-12-30.md`):
+
+- **RE beats E** at every horizon: −23 / −18 / −20% pooled error for XGBoost and −18 / −12 / −17% for the random forest at 1 / 3 / 6 months, all Holm-significant. It holds at case delays of 0, 1 and 3 months.
+- **Media help only without case history.** EM beats E by 8–15% in the tree models (significant at 1 and 3 months for XGBoost, 3 and 6 for the random forest). REM is no better than RE for any model.
+- **Best models:** XGBoost RE (median skill 0.23 / 0.13 / 0.18) and random forest RE/REM. Their edge over AR(12) and SARIMAX is not significant in the test period.
+- **Precipitation** is the environmental group that matters most (+12% XGBoost RE error without it at h=6).
+- **Ridge E/RE results are distorted by wildfire** values far above the training range. Don't read them as evidence about the environment.
+- **Borderline stars:** the default 4,000 bootstrap draws are too few for 84 Holm-corrected tests. Use `--draws 100000`, with blocks 6 and 12, before calling a result significant.
+
+**October study** (`env_main_tuned`, data from 2001):
+
+- Same main conclusions: RE beats E by about 20% for XGBoost, and XGBoost RE test skill is 0.22 / 0.14 / 0.19.
+- **Environment helps mainly at 6 months.** Precipitation is the only group clearly important under both ablation and permutation importance.
 - **Importance varies by county:** precipitation is strong in Fresno, San Diego, San Luis Obispo and Tulare, and near zero in Kern, Los Angeles and Orange. This is descriptive only; do not choose per-county features from test-period results.
 - **Weather split (2026-11-10):** the LSTM's reliance on weather comes from wind (speed and run) and humidity; wind events and soil temperature are barely used. No single subgroup is needed (each changes error by less than about 5% when removed). The earlier gain from dropping all of weather for LSTM RE at h=6 appears only when all five are removed together, which suggests the LSTM overfits weather as a block. Main conclusions unchanged.
 - Everything is predictive, not causal.
 
 ## Open follow-ups
 
-- Run the unified study (see "Unified study workflow"). Next step: tuning on validation. The config is agreed and the code is ready (media, random forest, expanding window). See `paper/methods_comparison_2026-11-27.md` §6.
+- Run the other 11 counties (see "Unified study workflow", step 4).
+- **Zion's `notebooks/Media/Media_finalized.ipynb`** (on `main` since 2026-12-15) appears to apply the forecast horizon twice in `build_design_for_horizon`: features are shifted back by `h` and the target forward by `h`. Raise it with Zion before comparing those results with ours. The file is Zion's, so don't edit it.
+- Dashboard: the export is ready in `results/env/studies/env_unified/dashboard_export/` for the 8 counties. Before publishing, split it by dashboard tab (top 10 vs other counties) and agree on the swap with the media team. `dashboard.html` was renamed `index.html` on `main` (2026-11-30).
 - Unified study, to confirm with the team:
   - media lags 0–2 (mirrors the environmental features);
-  - `mean_body_sentiment` grouped under news (the dashboard code lists it with Twitter);
-  - REM has 70 inputs vs 48 training rows at the first validation forecast.
+  - `mean_body_sentiment` grouped under news (the dashboard code lists it with Twitter).
 - Paper: David/Mario will share an Overleaf template.
 - Confirm the definition of `windeventcount` with the PI.
 - Test a trend proxy and 24- and 36-month precipitation means to explain the pesticide effect (validation period only).
