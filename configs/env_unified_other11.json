@@ -1,0 +1,314 @@
+{
+  "_comment": "The other 11 counties of the unified study (never San Mateo or Alameda). Same setup as env_unified.json, including the LSTM and random-forest settings tuned on the original 8 counties. Only the SARIMA/SARIMAX orders are chosen here, by mean AIC on training windows ending in the validation period (scripts/env_tune_val.py sarima-orders, records in results/env/studies/env_unified_other11/tuning). Run with --stages main variants analysis.",
+  "extends": "env_unified.json",
+  "name": "env_unified_other11",
+  "counties": [
+    "Contra Costa",
+    "Merced",
+    "Monterey",
+    "Riverside",
+    "Sacramento",
+    "San Bernardino",
+    "San Joaquin",
+    "Santa Barbara",
+    "Santa Clara",
+    "Solano",
+    "Stanislaus"
+  ],
+  "model_params": {
+    "sarima": {
+      "county_orders": {
+        "Contra Costa": {
+          "order": [
+            1,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "Merced": {
+          "order": [
+            1,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "Monterey": {
+          "order": [
+            1,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "Riverside": {
+          "order": [
+            2,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "Sacramento": {
+          "order": [
+            1,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "San Bernardino": {
+          "order": [
+            1,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "San Joaquin": {
+          "order": [
+            1,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            1,
+            0,
+            0,
+            12
+          ]
+        },
+        "Santa Barbara": {
+          "order": [
+            1,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            1,
+            12
+          ]
+        },
+        "Santa Clara": {
+          "order": [
+            1,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "Solano": {
+          "order": [
+            2,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "Stanislaus": {
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            1,
+            12
+          ]
+        }
+      }
+    },
+    "sarimax": {
+      "county_orders": {
+        "Contra Costa": {
+          "order": [
+            1,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "Merced": {
+          "order": [
+            1,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "Monterey": {
+          "order": [
+            1,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "Riverside": {
+          "order": [
+            2,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "Sacramento": {
+          "order": [
+            1,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "San Bernardino": {
+          "order": [
+            1,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "San Joaquin": {
+          "order": [
+            1,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            1,
+            0,
+            0,
+            12
+          ]
+        },
+        "Santa Barbara": {
+          "order": [
+            1,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            1,
+            12
+          ]
+        },
+        "Santa Clara": {
+          "order": [
+            1,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "Solano": {
+          "order": [
+            2,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "Stanislaus": {
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "seasonal_order": [
+            0,
+            0,
+            1,
+            12
+          ]
+        }
+      }
+    }
+  }
+}
