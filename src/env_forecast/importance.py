@@ -19,7 +19,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .config import HarnessConfig
+from .config import HarnessConfig, feature_parts
 from .tasks import ForecastTask
 
 RATE = "__rate__"  # source token for case-rate history
@@ -33,15 +33,22 @@ class ImportanceGroup:
 
 
 def importance_groups(config: HarnessConfig, feature_set: str) -> list[ImportanceGroup]:
-    """Groups that exist in a feature set: case history (R, RE), each family and each variable (E, RE)."""
+    """
+    Groups that exist in a feature set: case history (sets with R), and each group and each variable of the
+    environmental (E) and media (M) inputs.
+    """
+    parts = feature_parts(feature_set)
     groups = []
-    if feature_set in ("R", "RE"):
+    if "R" in parts:
         groups.append(ImportanceGroup("group", "case_history", (RATE,)))
-    if feature_set in ("E", "RE"):
-        for family, block in config.env_families.items():
+    for kind, families in (("E", config.env_families), ("M", config.media.families if config.media else {})):
+        if kind not in parts:
+            continue
+        for family, block in families.items():
             groups.append(ImportanceGroup("group", family, tuple(block.columns)))
-        for col in config.env_columns:
-            groups.append(ImportanceGroup("variable", col, (col,)))
+        for block in families.values():
+            for col in block.columns:
+                groups.append(ImportanceGroup("variable", col, (col,)))
     return groups
 
 

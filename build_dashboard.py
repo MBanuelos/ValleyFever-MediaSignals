@@ -1,9 +1,9 @@
 """
-Build the self-contained dashboard.html from the saved walk-forward results.
+Build the self-contained index.html from the saved walk-forward results.
 
 Run from the repo root:   python build_dashboard.py
-Options:                  python build_dashboard.py --data-dir data --results-dir results/media_env_walk_forward --out dashboard.html
-Check without writing:    python build_dashboard.py --check      (exit code 1 if dashboard.html is out of date)
+Options:                  python build_dashboard.py --data-dir data --results-dir results/media_env_walk_forward --out index.html
+Check without writing:    python build_dashboard.py --check      (exit code 1 if index.html is out of date)
 
 What appears on the page is driven by two things:
   * the CSVs in the results folder (counties, models and feature sets found there are shown automatically)
@@ -194,7 +194,7 @@ def check(data_dir, results_dir, template, config_path, html_path):
         print(f"FAIL: {html_path} is out of date with its inputs.")
         for p in problems:
             print("  -", p)
-        print("Fix: run  python build_dashboard.py  and commit the updated dashboard.html")
+        print("Fix: run  python build_dashboard.py  and commit the updated index.html")
         print("(If you changed result CSVs, also commit them with git add -f so the check can see them.)")
         return 1
     print(f"OK: {html_path} matches a fresh build.")
@@ -207,7 +207,7 @@ if __name__ == "__main__":
     ap.add_argument("--results-dir", default="results/media_env_walk_forward")
     ap.add_argument("--template", default=str(HERE / "dashboard_template.html"))
     ap.add_argument("--config", default=str(HERE / "dashboard_config.json"))
-    ap.add_argument("--out", default="dashboard.html")
+    ap.add_argument("--out", default="index.html")
     ap.add_argument("--check", action="store_true", help="do not write; fail if --out is out of date")
     a = ap.parse_args()
     if a.check:

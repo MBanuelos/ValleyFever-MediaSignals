@@ -7,7 +7,7 @@ See `DASHBOARD.md` for how to use and update the dashboard.
 pip install -r requirements.txt
 python src/media_env_walk_forward.py run --tag first                  # fit everything (about 2 hours on one core)
 python src/media_env_walk_forward.py combine                          # merge new runs into the saved results
-python build_dashboard.py                                             # rebuild dashboard.html
+python build_dashboard.py                                             # rebuild index.html
 ```
 `run` accepts `--scope top|remaining|all`, `--counties ...`, `--feature-sets ...`, `--models ...` and `--tag`. Use a new tag for each run: finished county runs with the same tag are skipped, so an interrupted run can be resumed. `combine` adds new results to the saved ones and never drops saved rows.
 

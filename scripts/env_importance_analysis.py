@@ -11,7 +11,8 @@ Built only from saved harness outputs (no refitting). Writes tables and figures 
 Pooled values are geometric means over counties with a 95% moving-block bootstrap interval (block 6,
 same months for every county), as in scripts/env_pooled_significance.py.
 
-Usage: python scripts/env_importance_analysis.py <project_root> [--draws 2000]
+Usage: python scripts/env_importance_analysis.py <project_root> [--draws 2000] [--name env_main_tuned] [--validation-only]
+(--name is the study's base config name; run names and the output folder follow scripts/env_study.py)
 """
 import argparse
 import json
@@ -28,6 +29,7 @@ import pandas as pd  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from env_plots import INK, INK_2, SURFACE, load  # noqa: E402  (also applies the shared plot style)
 from env_pooled_significance import block_indices, pooled_stat  # noqa: E402
+from env_study import FROZEN, run_name, study_dir  # noqa: E402
 
 GROUPS = ["precipitation", "weather", "air_quality", "wildfire"]
 GROUP_LABELS = {"precipitation": "Precipitation", "weather": "Weather (soil temp., wind, humidity)",
@@ -59,11 +61,19 @@ def paired(a, b):
     return a.loc[months, counties].to_numpy(), b.loc[months, counties].to_numpy()
 
 
-def ablation(root, full, rng, draws):
+def _frozen_names(stage):
+    return run_name(FROZEN, stage)
+
+
+def present_periods(table):
+    return [p for p in PERIODS if len(table) and (table.period == p).any()]
+
+
+def ablation(root, full, rng, draws, name_of=_frozen_names):
     rows = []
     for group in GROUPS:
         try:
-            ablated = load(root, f"ablate_no_{group}")
+            ablated = load(root, name_of(f"ablate_no_{group}"))
         except SystemExit:
             print(f"ablation: no runs for {group} yet")
             continue
@@ -77,10 +87,11 @@ def ablation(root, full, rng, draws):
     return pd.DataFrame(rows)
 
 
-def permutation_importance(root, rng, draws):
+def permutation_importance(root, rng, draws, name=f"{FROZEN}_pfi"):
     frames = []
-    for folder in (root / "results" / "env").glob("env_main_tuned_pfi_*"):
-        if (folder / "importance.csv").exists():
+    for folder in (root / "results" / "env").glob(f"{name}_*"):
+        config = folder / "config.json"
+        if (folder / "importance.csv").exists() and json.loads(config.read_text())["name"] == name:
             frames.append(pd.read_csv(folder / "importance.csv"))
     if not frames:
         print("pfi: no importance.csv yet")
@@ -102,11 +113,11 @@ def permutation_importance(root, rng, draws):
     return pd.DataFrame(rows), per_county
 
 
-def case_lag(root, full, rng, draws):
+def case_lag(root, full, rng, draws, name_of=_frozen_names):
     rows = []
     for lag in (0, 3):
         try:
-            lagged = load(root, f"env_main_tuned_caselag{lag}")
+            lagged = load(root, name_of(f"caselag{lag}"))
         except SystemExit:
             print(f"caselag: no runs for lag {lag} yet")
             continue
@@ -143,35 +154,37 @@ def forest(ax, table, label_col, order, value="change", lo="ci_low", hi="ci_high
 
 def figures(abl, pfi, per_county, out):
     if len(abl):
-        fig, axes = plt.subplots(2, 3, figsize=(14, 8), sharex=True, sharey=True)
-        for row, period in enumerate(PERIODS):
+        periods = present_periods(abl)
+        fig, axes = plt.subplots(len(periods), 3, figsize=(14, 4 * len(periods)), sharex=True, sharey=True, squeeze=False)
+        for row, period in enumerate(periods):
             for col, h in enumerate((1, 3, 6)):
                 ax = axes[row, col]
                 forest(ax, abl[(abl.period == period) & (abl.horizon == h)], "group", GROUPS)
                 ax.set_title(f"{PERIODS[period]}, {h} month{'s' if h > 1 else ''} ahead", loc="left")
-        for ax in axes[1]:
+        for ax in axes[-1]:
             ax.set_xlabel("RMSE change when the group is removed (%)\nhelps →")
         handles, labels = axes[0, 0].get_legend_handles_labels()
         fig.legend(handles, labels, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 0.95))
         fig.suptitle("Group ablation: how much worse forecasts get without each environmental group "
-                     "(geometric mean over 8 counties, 95% block-bootstrap CI)", color=INK, fontsize=12, x=0.01, ha="left")
+                     f"(geometric mean over {abl.n_counties.max()} counties, 95% block-bootstrap CI)", color=INK, fontsize=12, x=0.01, ha="left")
         fig.tight_layout(rect=(0, 0, 1, 0.91))
         fig.savefig(out / "fig4_group_ablation.png", dpi=200)
         plt.close(fig)
     if len(pfi):
         groups = pfi[pfi.level == "group"]
-        fig, axes = plt.subplots(2, 3, figsize=(14, 8), sharex=True, sharey=True)
+        periods = present_periods(groups)
+        fig, axes = plt.subplots(len(periods), 3, figsize=(14, 4 * len(periods)), sharex=True, sharey=True, squeeze=False)
         order = ["case_history"] + GROUPS
-        for row, period in enumerate(PERIODS):
+        for row, period in enumerate(periods):
             for col, h in enumerate((1, 3, 6)):
                 ax = axes[row, col]
                 forest(ax, groups[(groups.period == period) & (groups.horizon == h)], "group", order)
                 ax.set_title(f"{PERIODS[period]}, {h} month{'s' if h > 1 else ''} ahead", loc="left")
-        for ax in axes[1]:
+        for ax in axes[-1]:
             ax.set_xlabel("RMSE change when the group is permuted (%)\nmodel relies on it →")
         handles, labels = axes[0, 0].get_legend_handles_labels()
         fig.legend(handles, labels, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 0.95))
-        fig.suptitle("Permutation importance by group (no refitting; geometric mean over 8 counties, 95% CI)",
+        fig.suptitle(f"Permutation importance by group (no refitting; geometric mean over {groups.n_counties.max()} counties, 95% CI)",
                      color=INK, fontsize=12, x=0.01, ha="left")
         fig.tight_layout(rect=(0, 0, 1, 0.91))
         fig.savefig(out / "fig5_permutation_importance_groups.png", dpi=200)
@@ -179,12 +192,14 @@ def figures(abl, pfi, per_county, out):
 
         # variable-level importance per county: XGBoost RE, test period, mean over horizons
         v = per_county[(per_county.level == "variable") & (per_county.model == "xgboost") & (per_county.feature_set == "RE")]
-        fig, axes = plt.subplots(1, 2, figsize=(14, 5.2), sharey=True)
+        periods = present_periods(v)
+        fig, axes = plt.subplots(1, len(periods), figsize=(7 * len(periods), 5.2), sharey=True, squeeze=False)
+        axes = axes[0]
         grids = {period: v[v.period == period].groupby(["group", "county"])["change"].mean().unstack("county") * 100
-                 for period in PERIODS}
-        order = grids["test"].mean(axis=1).sort_values(ascending=False).index  # same row order and color scale in both panels
+                 for period in periods}
+        order = grids[periods[-1]].mean(axis=1).sort_values(ascending=False).index  # same row order and color scale in both panels
         limit = max(1.0, np.nanpercentile(np.abs(np.concatenate([g.to_numpy().ravel() for g in grids.values()])), 95))
-        for ax, period in zip(axes, PERIODS):
+        for ax, period in zip(axes, periods):
             grid = grids[period].loc[order]
             image = ax.imshow(grid.to_numpy(), cmap="Blues", vmin=0, vmax=limit, aspect="auto")
             ax.set_xticks(range(grid.shape[1]), grid.columns, rotation=35, ha="right")
@@ -209,14 +224,20 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--draws", type=int, default=2000)
     parser.add_argument("--seed", type=int, default=20261027)
+    parser.add_argument("--name", default=FROZEN, help="base config name of the study")
+    parser.add_argument("--validation-only", action="store_true", help="use the study's validation-only runs")
     args = parser.parse_args()
-    out = args.root / "results" / "env" / "importance"
+    out = study_dir(args.root, args.name, args.validation_only) / "importance"
     out.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(args.seed)
-    full = load(args.root, "env_main_tuned")
-    abl = ablation(args.root, full, rng, args.draws)
-    pfi, per_county = permutation_importance(args.root, rng, args.draws)
-    lags = case_lag(args.root, full, rng, args.draws)
+
+    def name_of(stage):
+        return run_name(args.name, stage, args.validation_only)
+
+    full = load(args.root, name_of(""))
+    abl = ablation(args.root, full, rng, args.draws, name_of)
+    pfi, per_county = permutation_importance(args.root, rng, args.draws, name_of("pfi"))
+    lags = case_lag(args.root, full, rng, args.draws, name_of)
     for name, table in (("ablation", abl), ("pfi_pooled", pfi), ("pfi_by_county", per_county), ("case_lag", lags)):
         if len(table):
             table.to_csv(out / f"{name}.csv", index=False)

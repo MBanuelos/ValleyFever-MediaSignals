@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from .config import HarnessConfig
+from .config import FEATURE_SETS, FeatureBlock, HarnessConfig, feature_parts
 from .imputation import ets_filled_features
 
 
@@ -62,29 +62,12 @@ def build_design(history: pd.DataFrame, horizon: int, config: HarnessConfig) -> 
     rate_columns = list(columns)
     families.update(dict.fromkeys(rate_columns, "rate"))
 
-    env_columns = []
     # rows that can enter this origin's training window or be the forecast row
     origin = history.index[-1]
-    needed_rows = history.index[history.index >= origin - rate_lag - horizon - config.window_months + 1]
-    for family, block in config.env_families.items():
-        for col in block.columns:
-            series = history[col]
-            if block.forecast_fill == "ets":
-                filled = ets_filled_features(series, needed_rows, block.availability_lag, block.fill_lag,
-                                             block.lags, block.rolling_means, block.fill_window)
-                columns.update(filled)
-                families.update(dict.fromkeys(filled, family))
-                env_columns += list(filled)
-                continue
-            names = []
-            for k in block.lags:
-                names.append(f"{col}_lag{block.availability_lag + k}")
-                columns[names[-1]] = series.shift(block.availability_lag + k)
-            for width in block.rolling_means:
-                names.append(f"{col}_mean{width}_lag{block.availability_lag}")
-                columns[names[-1]] = window_mean(series, width).shift(block.availability_lag)
-            families.update(dict.fromkeys(names, family))
-            env_columns += names
+    first = config.window_first(origin - rate_lag - horizon)
+    needed_rows = history.index if first is None else history.index[history.index >= first]
+    env_columns = _group_features(history, config.env_families, needed_rows, columns, families)
+    media_columns = _group_features(history, config.media.families if config.media else {}, needed_rows, columns, families)
 
     calendar_columns = []
     if config.calendar:
@@ -96,9 +79,39 @@ def build_design(history: pd.DataFrame, horizon: int, config: HarnessConfig) -> 
 
     X = pd.DataFrame(columns, index=history.index)
     y = rate.shift(-horizon).rename("target")
+    parts = {"R": rate_columns, "E": env_columns, "M": media_columns}
     feature_sets = {
-        "R": rate_columns + calendar_columns,
-        "E": env_columns + calendar_columns,
-        "RE": rate_columns + env_columns + calendar_columns,
+        fs: [col for kind in "REM" if kind in feature_parts(fs) for col in parts[kind]] + calendar_columns
+        for fs in FEATURE_SETS
     }
     return Design(X=X, y=y, feature_sets=feature_sets, families=families)
+
+
+def _group_features(history: pd.DataFrame, groups: dict[str, FeatureBlock], needed_rows: pd.PeriodIndex,
+                    columns: dict[str, pd.Series], families: dict[str, str]) -> list[str]:
+    """
+    Lag and rolling-mean features for each column of each group, added to `columns`; returns their names.
+
+    Column c with availability lag a gives c[s - a - k] for each lag k, and rolling means ending at s - a.
+    """
+    names_out = []
+    for family, block in groups.items():
+        for col in block.columns:
+            series = history[col]
+            if block.forecast_fill == "ets":
+                filled = ets_filled_features(series, needed_rows, block.availability_lag, block.fill_lag,
+                                             block.lags, block.rolling_means, block.fill_window)
+                columns.update(filled)
+                families.update(dict.fromkeys(filled, family))
+                names_out += list(filled)
+                continue
+            names = []
+            for k in block.lags:
+                names.append(f"{col}_lag{block.availability_lag + k}")
+                columns[names[-1]] = series.shift(block.availability_lag + k)
+            for width in block.rolling_means:
+                names.append(f"{col}_mean{width}_lag{block.availability_lag}")
+                columns[names[-1]] = window_mean(series, width).shift(block.availability_lag)
+            families.update(dict.fromkeys(names, family))
+            names_out += names
+    return names_out

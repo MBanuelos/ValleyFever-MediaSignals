@@ -58,3 +58,7 @@ Test period, pooled RMSE change when the subgroup is permuted (h = 1 / 3 / 6):
 - Correlated subgroups mask each other in ablation, particularly humidity and soil temperature in the inland counties (r ≈ −0.9).
 - Permutation importance can overstate correlated inputs because scrambling one creates unrealistic combinations with the others.
 - 8 counties and 48 target months per county per horizon; about 2–3 of the 48 ablation intervals per period are expected to exclude zero by chance.
+
+## Correction (2026-11-27)
+
+The original analysis counted seed 42 twice for Fresno's XGBoost forecasts, because a one-county rerun (`env_main_tuned_56dede67`) shares the frozen run's name. The loaders now count each forecast once. The regenerated XGBoost ablation values differ by at most 0.25 percentage points. No number or conclusion in this note changes: the tables above report permutation importance, which is unaffected, and the ablation statements are about the LSTM or are stated as "less than ±5%".

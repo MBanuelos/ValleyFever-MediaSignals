@@ -5,11 +5,15 @@ Validation-period tuning for the paper model set. Never touches test targets.
                   validation-period origins (AIC uses training data only, no evaluation targets).
   lstm-grid     : screen LSTM settings on thinned validation targets (every `--step`th month, one seed);
                   score = mean log(RMSE_lstm / RMSE_seasonal_naive) over counties x horizons x feature sets.
+  rf-grid       : the same screen for random-forest settings (max_depth x min_samples_leaf x max_features).
 
 Usage:
   python scripts/env_tune_val.py sarima-orders --config configs/env_main.json
   python scripts/env_tune_val.py lstm-grid --config configs/env_main.json --stage 1
   python scripts/env_tune_val.py lstm-grid --config configs/env_main.json --stage 2
+  python scripts/env_tune_val.py rf-grid --config configs/env_unified.json --out results/env/studies/env_unified/tuning
+  python scripts/env_tune_val.py sarima-orders --config configs/<new>.json --out results/env/studies/<name>/tuning
+(--out defaults to results/env/tuning, which holds the frozen study's tuning record: use --out for any other study)
 """
 import argparse
 import dataclasses
@@ -41,7 +45,7 @@ def county_aic(county, frame, config):
     rows = []
     for origin in map(lambda o: pd.Period(o, "M"), AIC_ORIGINS):
         end = origin - config.rate.availability_lag
-        values = mask_history(frame, origin, config)[config.target_col].loc[end - config.window_months + 1:end]
+        values = mask_history(frame, origin, config)[config.target_col].loc[config.window_first(end):end]
         endog = np.log1p(values.to_numpy(float))
         for order, seasonal in ORDER_GRID:
             try:
@@ -76,9 +80,9 @@ LSTM_STAGE1 = [{"lookback": lb, "hidden_size": hs, "dropout": dp, "learning_rate
                for lb, hs, dp in itertools.product((6, 12, 24), (8, 32), (0.1, 0.3))]
 
 
-def score(predictions):
+def score(predictions, model="lstm"):
     ref = predictions[predictions.model == "seasonal_naive"].set_index(["county", "horizon", "target_month"])["predicted_rate"]
-    lstm = predictions[predictions.model == "lstm"].join(ref.rename("ref"), on=["county", "horizon", "target_month"])
+    lstm = predictions[predictions.model == model].join(ref.rename("ref"), on=["county", "horizon", "target_month"])
     rows = []
     for (fs, county, h), g in lstm.dropna(subset=["predicted_rate", "actual_rate", "ref"]).groupby(["feature_set", "county", "horizon"]):
         rows.append({"feature_set": fs, "county": county, "horizon": h,
@@ -112,13 +116,44 @@ def lstm_grid(config, stage, step, seed):
     pd.concat([done, pd.DataFrame(records)], ignore_index=True).to_csv(summary_path, index=False)
 
 
+RF_GRID = [{"max_depth": d, "min_samples_leaf": leaf, "max_features": f}
+           for d, leaf, f in itertools.product((3, 6, None), (2, 5), (0.33, 1.0))]
+
+
+def rf_grid(config, step, seed):
+    """Score every RF_GRID setting on thinned validation targets; the best (lowest score) goes into the config."""
+    base = dataclasses.replace(validation_only(config), models=("seasonal_naive", "random_forest"), eval_step=step, seed=seed)
+    current = dict(config.model_params.get("random_forest", {}).get("params", {}))
+    panel = load_panel(base, ROOT)
+    records = []
+    for settings in RF_GRID:
+        cfg = dataclasses.replace(base, model_params={**config.model_params, "random_forest": {"params": {**current, **settings}}})
+        t0 = time.time()
+        predictions = run_panel(panel, cfg, build_models(cfg), n_jobs=len(panel))
+        total, by_set = score(predictions, "random_forest")
+        records.append({"settings": json.dumps(settings, sort_keys=True), "score": total,
+                        **{f"score_{k}": v for k, v in by_set.items()}, "seconds": round(time.time() - t0)})
+        print(records[-1], flush=True)
+    TUNING_DIR.mkdir(parents=True, exist_ok=True)
+    table = pd.DataFrame(records).sort_values("score")
+    table.to_csv(TUNING_DIR / "rf_grid.csv", index=False)
+    print("best:", table.iloc[0].settings)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("task", choices=["sarima-orders", "lstm-grid"])
+    parser.add_argument("task", choices=["sarima-orders", "lstm-grid", "rf-grid"])
     parser.add_argument("--config", required=True)
     parser.add_argument("--stage", type=int, default=1)
     parser.add_argument("--step", type=int, default=3)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--out", type=Path, help="output folder (default: results/env/tuning)")
     args = parser.parse_args()
     cfg = HarnessConfig.from_json(args.config)
-    sarima_orders(cfg) if args.task == "sarima-orders" else lstm_grid(cfg, args.stage, args.step, args.seed)
+    TUNING_DIR = args.out.resolve() if args.out else TUNING_DIR  # module level: rebinds the global the functions use
+    if args.task == "sarima-orders":
+        sarima_orders(cfg)
+    elif args.task == "lstm-grid":
+        lstm_grid(cfg, args.stage, args.step, args.seed)
+    else:
+        rf_grid(cfg, args.step, args.seed)

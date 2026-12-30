@@ -11,6 +11,7 @@ percentile interval, a two-sided bootstrap p-value, Holm-adjusted p-values withi
 sign test on the number of counties where A is better.
 
 Usage: python scripts/env_pooled_significance.py <project_root> [--name env_main_tuned] [--block 6] [--draws 4000]
+                                                [--out results/env/pooled_significance]
 """
 import argparse
 import sys
@@ -37,6 +38,16 @@ CONTRASTS = [
     (("xgboost", "RE"), ("seasonal_naive", "none"), "XGBoost RE vs seasonal naive"),
     (("lstm", "E"), ("seasonal_naive", "none"), "LSTM E vs seasonal naive"),
 ]
+# Unified study: random forest and the media sets. A contrast is tested only when both series exist, so the
+# frozen study's table (and its Holm family) is unchanged.
+_NAMES = {"lr": "LR", "random_forest": "RF", "xgboost": "XGBoost", "lstm": "LSTM"}
+EXTRA_CONTRASTS = [
+    (("random_forest", "RE"), ("random_forest", "E"), "RF: RE vs E"),
+    (("random_forest", "RE"), ("random_forest", "R"), "RF: RE vs R"),
+    (("random_forest", "RE"), ("lr", "R"), "RF RE vs AR(12)"),
+    (("random_forest", "RE"), ("sarimax", "RE"), "RF RE vs SARIMAX"),
+] + [((m, a), (m, b), f"{_NAMES[m]}: {a} vs {b}") for m in ("random_forest", "xgboost", "lstm")
+     for a, b in (("REM", "RE"), ("EM", "E"), ("RM", "R"), ("M", "E"))]
 
 
 def squared_errors(ens, model, feature_set, period, horizon):
@@ -74,13 +85,17 @@ def main():
     parser.add_argument("--block", type=int, default=6)
     parser.add_argument("--draws", type=int, default=4000)
     parser.add_argument("--seed", type=int, default=20261027)
+    parser.add_argument("--out", type=Path, help="default: <root>/results/env/pooled_significance")
     args = parser.parse_args()
     ens = load(args.root, args.name)
+    periods = [p for p in ("validation", "test") if (ens.period == p).any()]
+    present = set(zip(ens.model, ens.feature_set))
+    contrasts = [c for c in CONTRASTS + EXTRA_CONTRASTS if c[0] in present and c[1] in present]
     rng = np.random.default_rng(args.seed)
     rows = []
-    for period in ("validation", "test"):
+    for period in periods:
         for horizon in (1, 3, 6):
-            for a, b, label in CONTRASTS:
+            for a, b, label in contrasts:
                 se_a, se_b = squared_errors(ens, *a, period, horizon), squared_errors(ens, *b, period, horizon)
                 months = se_a.index.intersection(se_b.index)
                 counties = se_a.columns.intersection(se_b.columns)
@@ -88,6 +103,8 @@ def main():
                 B = se_b.loc[months, counties].to_numpy()
                 keep = ~(np.isnan(A).any(axis=1) | np.isnan(B).any(axis=1))
                 A, B = A[keep], B[keep]
+                if not len(A):
+                    continue
                 estimate = pooled_stat(A, B)
                 idx = block_indices(len(A), args.block, args.draws, rng)
                 boot = pooled_stat(A[idx], B[idx])
@@ -103,19 +120,19 @@ def main():
                 })
     table = pd.DataFrame(rows)
     table["p_holm"] = table.groupby("period")["p_bootstrap"].transform(holm)
-    out = args.root / "results" / "env" / "pooled_significance"
+    out = args.out or args.root / "results" / "env" / "pooled_significance"
     out.mkdir(parents=True, exist_ok=True)
     table.to_csv(out / f"pooled_contrasts_{args.name}_block{args.block}.csv", index=False)
 
     def fmt(r):
         star = "*" if r.p_holm < 0.05 else ""
-        return f"{100 * r.pooled_change:+.0f}% [{100 * r.ci_low:+.0f}, {100 * r.ci_high:+.0f}] {r.a_better_counties}/8{star}"
+        return f"{100 * r.pooled_change:+.0f}% [{100 * r.ci_low:+.0f}, {100 * r.ci_high:+.0f}] {r.a_better_counties}/{r.n_counties}{star}"
 
     pd.set_option("display.width", 250)
-    for period in ("validation", "test"):
+    for period in periods:
         t = table[table.period == period].assign(cell=lambda d: d.apply(fmt, axis=1))
         print(f"\n{period}: pooled RMSE change, 95% block-bootstrap CI, counties where A better (* = Holm p < 0.05)")
-        print(t.pivot(index="comparison", columns="horizon", values="cell").reindex([c[2] for c in CONTRASTS]).to_string())
+        print(t.pivot(index="comparison", columns="horizon", values="cell").reindex([c[2] for c in contrasts]).to_string())
 
 
 if __name__ == "__main__":
