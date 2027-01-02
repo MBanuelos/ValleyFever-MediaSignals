@@ -61,6 +61,7 @@ Pesticide (fungicide/rodenticide, CDPR PUR) data is excluded from the main model
 ## Unified study with the media team (agreed 2026-11-29, test run finished 2026-11-30)
 
 - **Status:** frozen as `env_unified_d3adba67` (commit `6367ffe`; freeze record `results/env/studies/env_unified/test_freeze.json`). The 8-county test period has been scored once. **Do not re-tune on 2021–2024.** Results: `paper/unified_results_2026-12-30.md`.
+- **Other 11 counties:** also frozen and tested once, on 2026-12-30, as `env_unified_other11_378549df` (config `configs/env_unified_other11.json`, commit `c4c5618`). The same no-re-tuning rule applies. Results: `paper/other11_results_2026-12-30.md`.
 
 - **Config:** `configs/env_unified.json` (name `env_unified`), extending the frozen config. This is a new study: nothing from `env_main_tuned` is reused, and it gets its own freeze record. The October results become the earlier "longer history" analysis.
 - **Data and window:**
@@ -74,11 +75,11 @@ Pesticide (fungicide/rodenticide, CDPR PUR) data is excluded from the main model
   - validation 2017–2020, test 2021–2024 scored once after freezing;
   - seeds 42–44, XGBoost with 300 trees, learning rate 0.05, depth 2.
 - **New in the unified study:**
-  - **Media:** 9 news and Twitter columns (`data/interim/Media_per_county.csv`), used at the forecast month (delay 0), lags 0–2. The signal is California-wide, the same for every county. Missing months are set to 0 for counts and carried forward for the other columns.
+  - **Media:** 9 news and Twitter columns (`data/interim/Media_per_county.csv`), used at the forecast month (delay 0), lags 0–2. The signal is one shared series, the same for every county; articles and tweets were selected by search term, not by location, so it is not limited to California. Missing months are set to 0 for counts and carried forward for the other columns.
   - **Feature sets:** R, E, RE, M, EM, RM, REM. Jules: EM and REM. Zion: M and RM.
   - **Models:** seasonal naive, climatology, Ridge (`lr`: ridge with in-window CV; on R it is AR(12)), SARIMA, SARIMAX, random forest, XGBoost, LSTM.
   - **Pesticide:** excluded from the main runs. The variant `configs/variants/pesticide_at_forecast_month.json` adds it at the forecast month; this is a "what if timely" check only.
-- **Counties:** the original 8 first; the other 11 only after those finish. Never San Mateo or Alameda.
+- **Counties:** the original 8 and the other 11 are run and pooled separately. Never San Mateo or Alameda.
 - **Significance:** pooled change with block bootstrap and Holm for headline claims; skill vs seasonal naive in tables; Diebold–Mariano per county as support.
 - **Tuned on validation (2017–2020):**
   - SARIMA/SARIMAX: one order per county, by mean AIC.
@@ -123,7 +124,7 @@ Use the `.venv313` environment.
      Always pass `--out results/env/studies/env_unified/tuning`.
   2. **Validation runs:** `env_run_all.py --config configs/env_unified.json --validation-only --stages main analysis` (70 min).
   3. **Freeze and test once:** commit, then `env_run_all.py --config configs/env_unified.json --test` (all stages, ~20 h). A second terminal with disjoint `--stages` (e.g. `pfi variants`) helps only a little: the laptop has 16 cores, but only 6 are full-speed.
-  4. **Other 11 counties** (later): main and variants only, roughly 6–8 h (estimate). Needs a new config listing the 11 counties and their SARIMA orders. LSTM and random-forest settings are reused.
+  4. **Other 11 counties** (done, about 8 h with `--n-jobs 11`): `env_run_all.py --config configs/env_unified_other11.json --test --stages main variants --n-jobs 11`, then `env_county_sensitivity.py . --name env_unified_other11` (100,000 draws, both block lengths, with and without noisy counties). Only the SARIMA orders are new; LSTM and random-forest settings are reused.
 - **Run times (8 counties, tuned settings):** a main run takes about 1–1.5 h, a case-delay run about 1 h, and an ablation run about 20–35 min.
 
 - Each run writes `results/env/<name>_<hash>/`, containing:
@@ -147,8 +148,8 @@ Use the `.venv313` environment.
   - `results/env/importance/` (figs 4–6 and tables)
   - `results/env/importance/weather_split/` (weather subgroup tables and figures)
   - `results/env/pooled_significance/`
-- `paper/`: dated result notes. The latest is `unified_results_2026-12-30.md` (unified study). Earlier: `test_results_2026-10-27.md`, `importance_and_case_delay_2026-10-27.md`, `weather_split_2026-11-10.md` and `methods_comparison_2026-11-27.md`, which compares this pipeline with the dashboard pipeline and lists the decisions for unifying them.
-- `scripts/env_export_dashboard.py` writes the frozen results in the dashboard's CSV format to `results/env/dashboard_export/`. Never write into `results/media_env_walk_forward/`.
+- `paper/`: dated result notes. The latest are `unified_results_2026-12-30.md` (unified study, 8 counties) and `other11_results_2026-12-30.md` (the other 11). `methods_draft.tex` is the draft Methods section for the paper. Earlier: `test_results_2026-10-27.md`, `importance_and_case_delay_2026-10-27.md`, `weather_split_2026-11-10.md` and `methods_comparison_2026-11-27.md`, which compares this pipeline with the dashboard pipeline and lists the decisions for unifying them.
+- `scripts/env_export_dashboard.py` writes the frozen results in the dashboard's CSV format to `results/env/dashboard_export/`. `scripts/env_dashboard_update.py` builds a dashboard preview from the unified exports; with `--live` it updates the live dashboard (the CSVs in `results/media_env_walk_forward/`, the template's study section, `index.html`). Use `--live` only when Austin asks.
 
 ## Current findings (updated 2026-12-30)
 
@@ -161,6 +162,14 @@ Use the `.venv313` environment.
 - **Ridge E/RE results are distorted by wildfire** values far above the training range. Don't read them as evidence about the environment.
 - **Borderline stars:** the default 4,000 bootstrap draws are too few for 84 Holm-corrected tests. Use `--draws 100000`, with blocks 6 and 12, before calling a result significant.
 
+**Unified study, other 11 counties** (test 2021–2024; details in `paper/other11_results_2026-12-30.md`):
+
+- **RE beats E clearly at 1 month:** −17% for XGBoost and −13% for the random forest, in all 11 counties and in every noisy-county check.
+- **The gain is smaller at 3 and 6 months** (−6 to −8% in the tree models, against −12 to −20% in the original 8). It is not significant at 3 months. At 6 months it is, but not without the three low-count counties (Solano, Sacramento, Santa Clara).
+- **Media** again add nothing to RE. EM vs E is significant only for the random forest at 3 and 6 months.
+- **Median skill:** XGBoost RE 0.21 / 0.09 / 0.06, random forest RE 0.15 / 0.14 / 0.08. Neither is significantly better than AR(12) or SARIMAX.
+- Not run for these counties: ablation, permutation importance, case delays.
+
 **October study** (`env_main_tuned`, data from 2001):
 
 - Same main conclusions: RE beats E by about 20% for XGBoost, and XGBoost RE test skill is 0.22 / 0.14 / 0.19.
@@ -171,9 +180,10 @@ Use the `.venv313` environment.
 
 ## Open follow-ups
 
-- Run the other 11 counties (see "Unified study workflow", step 4).
+- **Twitter gap:** `Media_per_county.csv` drops 12 months without news articles (2011-04 to 2017-01), along with their tweets; nine of those months had tweets (2–57). Our loader sets them to 0. The effect on results is not measured. Either run a sensitivity check or state it as a limitation.
+- Paper: fill in the red TODO and CITE markers in `paper/methods_draft.tex`.
 - **Zion's `notebooks/Media/Media_finalized.ipynb`** (on `main` since 2026-12-15) appears to apply the forecast horizon twice in `build_design_for_horizon`: features are shifted back by `h` and the target forward by `h`. Raise it with Zion before comparing those results with ours. The file is Zion's, so don't edit it.
-- Dashboard: the export is ready in `results/env/studies/env_unified/dashboard_export/` for the 8 counties. Before publishing, split it by dashboard tab (top 10 vs other counties) and agree on the swap with the media team. `dashboard.html` was renamed `index.html` on `main` (2026-11-30).
+- Dashboard: switched to the unified study on 2027-01-01 (19 counties, 7 feature sets, errors in cases per 100,000); see `DASHBOARD.md`. New CSVs need `git add -f`. `media_env_walk_forward.py combine` must not be run on the results folder.
 - Unified study, to confirm with the team:
   - media lags 0–2 (mirrors the environmental features);
   - `mean_body_sentiment` grouped under news (the dashboard code lists it with Twitter).

@@ -9,38 +9,45 @@ An interactive page showing walk-forward forecasts for California counties, in t
 
 ## How to use it
 
-**Tabs.** "Top 10 counties" and "Other counties" sit under the intro. Each tab has the same layout: an overview table, a county picker and the three dropdowns. A note under the tabs says how the group was chosen and which counties were left out.
+**Tabs.** "Top 10 counties" and "Other counties" sit under the intro. Each tab has the same layout: an overview table, a county picker, one dropdown per feature set and a "Results across counties" section. A note under the tabs says how the group was chosen and which counties were left out.
 
 **Main dashboard (top of each tab)**
 
-- The table ranks the tab's counties by total cases. For each feature set (Environment, Media, Media + environment) it shows the best model and its average RMSE, the forecast error. Lower is better.
-- A dot marks each county's lowest error across the three feature sets. The sentence above the table counts how many counties each feature set wins.
+- The table ranks the tab's counties by total cases. For each of the seven feature sets it shows the best model, its average RMSE (the forecast error, lower is better) and its skill. County names stay in view when you scroll sideways.
+- **Skill** is 1 minus the average RMSE divided by the seasonal naive forecast's average RMSE. 0.20 means 20% less error than repeating the same month last year, 0 means no better, and below 0 means worse. Use skill, not RMSE, to compare counties.
+- A dot marks each county's lowest error across the feature sets. The sentence above the table counts how many counties each feature set wins.
 - Click a row, or use the **County** dropdown under the table, to choose a county.
 
-**The three dropdowns: Environment, Media, Media + environment**
+**The seven dropdowns: Case history, Environment, Media, Case history + environment, Case history + media, Environment + media, All three**
 
 - Click a heading to open or close it. Each heading's summary line gives that county's best model and average RMSE for that feature set.
 - **Horizon buttons** switch between forecasts made 1, 3 and 6 months ahead.
-- **Model toggles** show or hide each model: Seasonal naive, No change, Ridge, Random forest, XGBoost, SARIMAX, LSTM. The best model is tagged "best". At least one model always stays on. Each chart opens with the best model and the no-change baseline. The best model is chosen by RMSE averaged over the 1, 3 and 6 month horizons and stays the same when you change the horizon, so at one horizon another model can score slightly better. Your toggles are kept when you change the horizon and reset when you change county.
+- **Model toggles** show or hide each model: Seasonal naive, No change, Ridge, Random forest, XGBoost, SARIMA, SARIMAX, LSTM. SARIMA appears only under Case history and SARIMAX only under Case history + environment. The best model is tagged "best". At least one model always stays on. Each chart opens with the best model and the no-change baseline. The best model is chosen by RMSE averaged over the 1, 3 and 6 month horizons and stays the same when you change the horizon, so at one horizon another model can score slightly better. Your toggles are kept when you change the horizon and reset when you change county.
 - **Chart:** cases per 100,000 per month, 2021 to 2024. The black line is observed. Each colored line is that model's forecast, made the chosen number of months earlier. Hover over the chart, or click it and use the left and right arrow keys, to read exact values for a month.
-- **What drives the forecasts:** the top features of the best model that reports importance, colored by news and Twitter, environment, or past case changes.
-- **All models:** RMSE and MAE at 1, 3 and 6 months, plus improvement over two baselines. Seasonal naive repeats last year's change. No change repeats last month's value, which is the stricter test. Baselines are shown for comparison and are never picked as the best model.
+- **What drives the forecasts:** the top features of the best model that reports importance. Importance was computed only for the original 8 counties, for Environment and Case history + environment. Elsewhere the section says it was not computed.
+- **All models:** RMSE and MAE at 1, 3 and 6 months, plus improvement over two baselines. Seasonal naive repeats the rate from the same month last year. No change repeats the latest available rate. Baselines are shown for comparison and are never picked as the best model.
+
+**Results across counties** (below the dropdowns) gives the median skill of every model and feature set, and the pooled comparisons between feature sets with their significance. It is the same on both tabs. It reports the original 8 counties and the other 11 separately, as they were analyzed.
 
 ## What the numbers mean
 
-- **Log scale:** the models predict on a log scale. The target is the month-to-month change in log(1 + cases per 100,000). Forecasts are converted back to cases per 100,000 for the charts and the rate errors, and each forecast starts from the last observed month.
-- RMSE and MAE are averaged over every forecast month in every rolling window, on the log-change scale. The summary text under each county also gives the error in cases per 100,000.
-- Models are trained on a rolling 10-year window and forecast 2021-02 to 2024-12.
-- Media data are California-wide, so every county sees the same media signal.
+- **Error scale:** RMSE and MAE are in cases per 100,000 per month. Counties with higher rates have larger errors. Before January 2027 the page used a log-change scale, so older RMSE values can't be compared with these.
+- Each horizon is the forecast for the single month 1, 3 or 6 months ahead. Errors cover the 48 months from January 2021 to December 2024.
+- **Training:** models are retrained at every forecast month on all data since January 2012 that would have been available then. Settings were chosen on 2017 to 2020, and 2021 to 2024 was scored once.
+- **Data delays:** case rates are assumed to arrive 1 month late, environmental data 1 month late, wildfire data 2 months late, and media data with no delay. Pesticide data are not used.
+- Each feature set contains only what its name says. "Environment" no longer includes case history.
+- Media data are one series of articles and tweets chosen by search term, not by location, so every county sees the same media signal.
 - Results are predictive and associational, not causal.
 
 ## Where the data comes from
 
+The numbers come from the unified study: `configs/env_unified.json` (8 counties) and `configs/env_unified_other11.json` (the other 11). Results notes are in `paper/unified_results_2026-12-30.md` and `paper/other11_results_2026-12-30.md`.
+
 Every chart is drawn from files in `results/media_env_walk_forward/`:
 
-- `top10_*` and `other_*` files, each as `forecasts`, `metrics` and `feature_importance`, for `env_only`, `media_only` and `media_env`: observed and predicted rates by county, model, horizon and month; RMSE, MAE and improvement over both baselines; and feature importance. `top10_` is the top-10 tab and `other_` is the other-counties tab.
-- `top10_best_model_top3.csv`, `other_best_model_top3.csv` and `remaining_counties_best_model_top3.csv`: each county's best model and top three features
-- `diagnostic_history_only_metrics.csv`: a check using only each county's own case history (no weather or media). It is saved but not shown on the dashboard.
+- `top10_*_unified_<set>.csv` and `other_*_unified_<set>.csv`, each as `forecasts`, `metrics` and `feature_importance`. `top10_` is the top-10 tab and `other_` is the other-counties tab. `<set>` is R (case history), E (environment), M (media), or a combination: RE, RM, EM, REM.
+
+The folder still holds these files from the earlier pipeline. The dashboard does not read them, and they do not match what it shows: `top10_best_model_top3.csv`, `other_best_model_top3.csv`, `remaining_counties_best_model_top3.csv`, `diagnostic_history_only_metrics.csv` and `run_meta.json`. The earlier `env_only`, `media_only` and `media_env` result files are in the git history.
 
 ## Updating the dashboard
 
@@ -59,7 +66,9 @@ open index.html                 # check it
 | `dashboard_config.json` | Display names, colors, intro text, and which feature sets are shown and in what order |
 | `dashboard_template.html` | Layout, charts, tables, controls and the footer notes |
 | `build_dashboard.py` | Reads the results CSVs and fills the template |
-| `src/media_env_walk_forward.py` | The models and the walk-forward run (what produces the numbers), and which counties are excluded (`EXCLUDED_BY_REQUEST`, `MISSING_SHARE_LIMIT`) |
+| `src/env_forecast/` and `configs/env_unified*.json` | The models and runs that produce the numbers |
+| `scripts/env_dashboard_update.py` | Puts the study's results into the dashboard, including the "Results across counties" section |
+| `src/media_env_walk_forward.py` | Which counties are excluded (`EXCLUDED_BY_REQUEST`, `MISSING_SHARE_LIMIT`) and how the best model is picked. Its own model runs are no longer shown. |
 | `results/media_env_walk_forward/*.csv` | The saved results the dashboard is built from |
 
 The dashboard shows whatever is in the results folder. A model or feature set that is in the CSVs but not in `dashboard_config.json` still appears, with an automatic label and color.
@@ -69,43 +78,46 @@ The dashboard shows whatever is in the results folder. A model or feature set th
 | I want to... | Do this | Time |
 |:--|:--|:--|
 | Change wording, labels, colors or the intro text | Edit `dashboard_config.json`, then `python build_dashboard.py` | seconds |
-| Change layout, add a chart or control, or edit the footer notes | Edit `dashboard_template.html`, then `python build_dashboard.py`. The data is available as `DATA.groups[g].counties[i].sets[key]` with `metrics`, `forecasts`, `features` and `best`. | seconds |
-| Add a model | See "Adding a model" below | seconds to about 20 minutes |
-| Add a feature set | See "Adding a feature set" below | about 25 minutes |
+| Change layout, add a chart or control, or edit the footer notes | Edit `dashboard_template.html`, then `python build_dashboard.py`. The data is available as `DATA.groups[g].counties[i].sets[key]` with `metrics`, `forecasts`, `features` and `best`. Don't hand-edit the part between the `study-wide` markers: the update script rewrites it. | seconds |
+| Load new study results | See "Loading new results" below | minutes |
 | Add a field to the data | Add it in the payload in `build_dashboard.py`, then use it in the template | seconds |
-| Use new months of case or media data | Reprocess the data, then rerun everything with the `run` command | hours |
+| Add a model, a feature set or new months of data | Rerun the study (`scripts/env_run_all.py`, see `CLAUDE.md`), then load the new results | hours |
 
-### Adding a model
+### Loading new results
 
-1. In `src/media_env_walk_forward.py`, add the model's name to `MODELS` and its fitting code to `run_county`. A model that needs no fitting, such as `no_change`, is a few lines. Baselines go in `BASELINES` so they are never chosen as the best model.
-2. Run only that model. Include `seasonal_naive` and `no_change` so the improvement columns can be computed, and use a new `--tag` for every run. This covers both tabs unless you add `--scope top` or `--scope remaining`:
+The model outputs in `results/env/` are not in git, so this works only on a computer where the study was run.
 
-```bash
-python src/media_env_walk_forward.py run --models seasonal_naive no_change MYMODEL --tag add-mymodel
-```
-
-   To try it on one county first, add `--counties Kern --feature-sets media_env`.
-3. Merge the new results into the saved ones. Nothing already saved is dropped:
+1. Export the results and the significance tables:
 
 ```bash
-python src/media_env_walk_forward.py combine
+python scripts/env_export_dashboard.py . --name env_unified
+python scripts/env_export_dashboard.py . --name env_unified_other11 --prefix other
+python scripts/env_county_sensitivity.py . --name env_unified
+python scripts/env_county_sensitivity.py . --name env_unified_other11
 ```
 
-4. Rebuild and check: `python build_dashboard.py`, then `open index.html`.
-5. Optional: add `"mymodel": {"label": "My model", "color": "#123456"}` to `dashboard_config.json` for a nicer name and color.
+2. Preview the page without changing the live one. It is written to `results/env/dashboard_preview/index.html`:
 
-### Adding a feature set
+```bash
+python scripts/env_dashboard_update.py
+```
 
-1. Add its key to `FEATURE_SETS` and its columns to `_set_cols` in `src/media_env_walk_forward.py`.
-2. Run it for every county, with every model: `python src/media_env_walk_forward.py run --scope all --feature-sets MYSET --tag add-myset`.
-3. Run `combine`, then `python build_dashboard.py`. A new dropdown appears automatically. Add its title to `feature_sets` in `dashboard_config.json`.
+3. Update the live files (the result CSVs, the template's study section and `index.html`):
+
+```bash
+python scripts/env_dashboard_update.py --live
+```
+
+A new model or feature set also needs an entry in `SETS` or `MODELS` in `scripts/env_dashboard_update.py`, and optionally a name and color in `dashboard_config.json`.
+
+**Don't run `python src/media_env_walk_forward.py combine`.** It belongs to the earlier pipeline, whose result files are no longer in the folder. Don't copy the earlier files back beside the current ones either: their RMSE is on a different scale.
 
 ### Safe workflow for any change
 
 1. Work on a branch: `git checkout -b my-change`.
-2. Make the change, run, `combine` and build as above.
+2. Make the change and build as above.
 3. Open `index.html`, click through a few counties and every dropdown, and check that the numbers look sensible. Run `python build_dashboard.py --check` to confirm `index.html` matches its inputs.
-4. Commit the changed files. `results/` is ignored by git, so add result files by name with `git add -f`. Don't add the `results/media_env_walk_forward/parts/` folder, which only holds work in progress.
+4. Commit the changed files. `results/` is ignored by git, so add result files by name with `git add -f`.
 5. Open a pull request so a teammate can review.
 
 ### Automatic check on pull requests
@@ -127,11 +139,8 @@ To see the result on GitHub, open the pull request and look at the "Checks" sect
 
 ### Good to know
 
-- `combine` merges new runs into the saved tables. A newer run replaces older rows with the same county, feature set, model and horizon. Old rows are never deleted, so if you remove a model, delete its rows from the CSVs by hand.
-- Running `combine` with no new runs rewrites the same tables, so it's safe to run twice.
-- Re-running a model reproduces the same numbers, because the random seeds are fixed.
 - The first tab covers the 10 counties with the most cases and the second tab covers the rest. The "top10" file names and the `top_counties` call in the code assume 10, so changing that takes some edits.
-- To exclude another county, add it to `EXCLUDED_BY_REQUEST` in `src/media_env_walk_forward.py` and run `combine`. It disappears from every table and from the dashboard. A county is also excluded automatically if more than 50% of its environmental values (2011 to 2024) are missing.
+- To exclude another county, add it to `EXCLUDED_BY_REQUEST` in `src/media_env_walk_forward.py` and rebuild. It disappears from the tabs. The "Results across counties" section needs new significance runs without it. A county is also excluded automatically if more than 50% of its environmental values (2011 to 2024) are missing.
 
 ## Setup note: turning on the online link
 

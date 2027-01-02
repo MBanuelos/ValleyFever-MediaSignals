@@ -1,0 +1,185 @@
+% Methods draft, 2026-12-30. Unified study: original 8 counties (experiment env_unified_d3adba67)
+% and 11 additional counties (experiment env_unified_other11_378549df).
+% Plain LaTeX: compiles on its own. To move it into the Overleaf template, copy everything between
+% BEGIN METHODS and END METHODS, plus the \todo and \citeneeded commands.
+% Red text marks missing facts and references. No reference has been filled in from memory.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs,tabularx,xcolor}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\citeneeded}[1]{\textcolor{red}{[CITE: #1]}}
+\begin{document}
+
+% ===== BEGIN METHODS =====
+\section{Methods}
+
+\subsection{Study design}
+
+We forecast the monthly Valley Fever (coccidioidomycosis) case rate in eight California counties 1, 3 and 6 months ahead: Fresno, Kern, Los Angeles, Orange, San Diego, San Luis Obispo, Tulare and Ventura. \todo{state why these eight counties were chosen} We then applied the same procedure to eleven additional counties (Section~\ref{sec:other11}). We compared three sources of information, namely past case rates, environmental conditions, and news and Twitter activity, alone and in combination. The main comparison is between models that use environmental data with and without recent case history. It matters in practice because recent case counts may be late or incomplete when a forecast is needed.
+
+All forecasts used a rolling-origin design. At each forecast month we rebuilt the inputs, refitted every model using only information that would have been available at that time, and predicted a single later month. Target months from January 2017 to December 2020 formed the validation period, used for tuning. Target months from January 2021 to December 2024 formed the test period. We fixed all model settings and recorded them, with the code version, before scoring the test period once.
+
+This was not our first analysis of 2021--2024. An earlier study used the same environmental and case data for these counties and years, with a longer training history and without media data, and its test results were known when we designed the present study. No model setting in the present study was tuned on 2021--2024 outcomes, but the test period is not fully independent evidence.
+
+\subsection{Data}
+
+The panel covers January 2011 to December 2024, the period for which media data were available, giving 168 months per county.
+
+\paragraph{Case rates.} The outcome is the number of reported cases per 100,000 residents in each county and month. \todo{confirm source (CDPH), case definition, population denominator, and whether months refer to illness onset or report date} \citeneeded{case data source} The outcome had no missing months. Mean monthly rates ranged from 0.5 per 100,000 in Orange to 22.8 in Kern.
+
+\paragraph{Environmental data.} We used nine monthly county-level variables in four groups (Table~\ref{tab:variables}). \todo{confirm and cite sources: CIMIS stations for precipitation, humidity, wind and soil temperature; EPA daily data for PM\textsubscript{2.5} and PM\textsubscript{10}; CAL FIRE for acres burned; ValleyCast for the compiled panel} \todo{confirm units and how station values were averaged to counties} \todo{define the wind-event count: threshold for wind speed and wind run, and why county values can be fractional} In the eight counties, the only gap was three months of PM\textsubscript{10} in Tulare. We filled it with the last earlier value, allowing at most three consecutive months to be filled this way.
+
+\paragraph{News and Twitter data.} News articles were collected from Google News with Valley Fever search terms, and English-language posts were collected from Twitter. \todo{exact queries, collection dates and tools; deduplication; Twitter access method} \citeneeded{data collection tools} We used 767 articles published in 2011--2024. For each month we computed the number of articles, the mean sentiment of titles and of article text, and the mean risk score of titles and of article text. From Twitter we used the number of posts, their mean sentiment, their mean risk score and their mean number of likes. \todo{name the sentiment model and define the risk score} \citeneeded{sentiment model}
+
+The media series is not county-specific: every county received the same monthly values. It is not limited to California either, since articles and posts were selected by search term and not by location. Media features can therefore help explain changes over time but not differences between counties.
+
+Twelve months between April 2011 and January 2017 contained no matching articles. The merged media file omits these months, including their Twitter values. We set counts and mean likes to zero in these months and carried the last earlier value forward for sentiment and risk scores. In nine of the twelve months the original Twitter data did contain posts (2 to 57 per month), so the Twitter inputs are understated there. All twelve months precede the test period. They affect test forecasts only through the training data. \todo{decide whether to keep this as a stated limitation or report a sensitivity run with the Twitter values restored}
+
+\begin{table}[ht]
+\centering
+\caption{Input variables, assumed publication delays and features. A delay of $d$ months means that the most recent value available at forecast month $s$ is that of month $s-d$. Lags are counted back from that value.}
+\label{tab:variables}
+\small
+\begin{tabularx}{\textwidth}{lXcl}
+\toprule
+Group & Variables & Delay & Features \\
+\midrule
+Case history & Case rate per 100,000 & 1 & lags 0--11 \\
+\addlinespace
+Precipitation & Precipitation & 1 & lags 0--2; 6- and 12-month means \\
+Weather & Relative humidity, wind speed, wind run, wind-event count, soil temperature & 1 & lags 0--2 \\
+Air quality & PM\textsubscript{2.5} AQI, PM\textsubscript{10} AQI & 1 & lags 0--2 \\
+Wildfire & Acres burned & 2 & lags 0--2 \\
+\addlinespace
+News & Article count, title sentiment, text sentiment, title risk, text risk & 0 & lags 0--2 \\
+Twitter & Post count, sentiment, risk, mean likes & 0 & lags 0--2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Information available at each forecast}
+
+Let $s$ be the month in which a forecast is made and $h \in \{1,3,6\}$ the horizon. The target is $y_{s+h}$, the case rate in month $s+h$ alone, not an average over the months in between. Before building any feature we removed every value that would not yet have been published at $s$. Case rates were assumed to arrive after one month, environmental variables after one month, and wildfire acreage after two months. Media data were assumed to be available in the forecast month itself. We used the final version of every series, so later revisions of case counts are not represented.
+
+The same limits applied to the training data. With a case delay of $\delta$ months, the latest usable training example is the one whose outcome was published by $s$, that is, the example made at month $s-\delta-h$. Each example was built with the same delays as the forecast itself. Imputation and scaling were fitted on the training examples only.
+
+Training examples began in January 2012, the first month for which all twelve case-rate lags and the 12-month precipitation mean could be computed. Data from 2011 supplied lagged inputs only. We used an expanding window, so each forecast was trained on all usable examples since January 2012. The number of examples per county grew from 48 to 143 at the 6-month horizon and from 58 to 153 at the 1-month horizon.
+
+\subsection{Feature sets}
+
+We denote case history by R, environment by E and media by M, and evaluated seven feature sets: R, E, M, RE, RM, EM and REM. Article counts, post counts and mean likes were transformed with $\log(1+x)$. Every set also included the sine and cosine of the target month's position in the calendar year. The number of inputs ranged from 14 (R) to 70 (REM).
+
+The models without R did not receive past case rates as inputs, but they were still trained on past case rates as outcomes. They therefore represent forecasting without \emph{recent} case data, not forecasting without surveillance data.
+
+\subsection{Models}
+
+A separate model was fitted for each county, horizon, forecast month and feature set. Negative predictions were set to zero for every model that could produce them.
+
+\paragraph{Reference forecasts.} The seasonal naive forecast is the observed rate in the same calendar month one year before the target, $\hat{y}_{s+h} = y_{s+h-12}$. The climatology forecast is the mean rate for the target's calendar month over the training outcomes. Climatology does not use recent case rates as predictors and is therefore the natural reference for the sets without R.
+
+\paragraph{Ridge regression.} Inputs were imputed with the training median and standardized. The penalty was chosen within each training window from 11 values spaced logarithmically between $10^{-2}$ and $10^{3}$, using five-fold cross-validation in time order. For set R we used only the twelve case-rate lags, without the calendar terms, which makes this model a ridge-regularized direct autoregression of order 12. We call it AR(12).
+
+\paragraph{SARIMA and SARIMAX.} SARIMA models used case history only and were fitted to $\log(1+y)$, with forecasts transformed back by $\exp(\cdot)-1$. This back-transformation approximates the median, not the mean, of the predictive distribution. SARIMAX added five environmental regressors: the 12-month mean of precipitation, soil temperature, wind speed, PM\textsubscript{10} and $\log(1+\text{acres burned})$. Each regressor with publication delay $d$ entered with a lag of $h+d$ months, so forecasts never required future environmental values. Regressors were standardized with training-window statistics. Because SARIMAX always includes past case rates, we report it as an RE model. It has no E version.
+
+\paragraph{Random forest.} We used 300 trees, with missing inputs replaced by the training median. \citeneeded{random forest}
+
+\paragraph{XGBoost.} We used 300 trees of depth 2 with a learning rate of 0.05, a minimum child weight of 5, an L2 penalty of 1, and sampling of 80\% of rows and 80\% of columns for each tree. \citeneeded{XGBoost}
+
+\paragraph{LSTM.} The network had one LSTM layer followed by dropout and a linear output. \citeneeded{LSTM} Its input was a sequence of 24 months ending at the forecast month, where each step held the values published by that month and the sine and cosine of that month. It received the monthly series directly, without the constructed lags and moving averages. Because each sequence needs 24 months of data, LSTM training examples started in December 2012, giving 11 fewer examples than the other models. Inputs and outcomes were standardized with training statistics, and missing inputs were set to the training mean. We trained with the Adam optimizer, squared-error loss, a batch size of 32 and a weight decay of $10^{-5}$ for at most 300 epochs. Training stopped after 30 epochs without improvement on the last 20\% of the training sequences. The network was then retrained on all training sequences for the selected number of epochs.
+
+Random forest, XGBoost and LSTM forecasts depend on random initialization or sampling. We ran each with three seeds (42, 43 and 44) and averaged the three forecasts before computing errors.
+
+\subsection{Tuning}
+
+All tuning used 2017--2020 only.
+
+\begin{itemize}
+\item \textbf{SARIMA and SARIMAX.} One order was chosen per county and used for both models. We compared 36 orders, $(p,0,q)(P,0,Q)_{12}$ with $p,q \in \{0,1,2\}$ and $P,Q \in \{0,1\}$, each with a constant. We chose the lowest mean AIC over four training windows, for forecasts made in December of 2016, 2017, 2018 and 2019. The chosen orders are in Table~\ref{tab:orders}.
+\item \textbf{LSTM.} We compared sequence lengths of 6, 12 and 24 months, 8 and 32 hidden units, and dropout of 0.1 and 0.3 at a learning rate of 0.001. We then repeated the best three combinations at a learning rate of 0.003. The selected model used 24 months, 32 hidden units, dropout of 0.3 and a learning rate of 0.003.
+\item \textbf{Random forest.} We compared maximum depths of 3, 6 and unlimited, minimum leaf sizes of 2 and 5, and 33\% or 100\% of features per split. The selected model used unlimited depth, a minimum leaf size of 2 and 33\% of features.
+\item \textbf{XGBoost.} Settings were fixed in advance and not searched in this study.
+\end{itemize}
+
+LSTM and random forest settings were compared on every third validation month with one seed. The criterion was the mean log ratio of model RMSE to seasonal naive RMSE over counties, horizons and all seven feature sets. One setting was therefore shared by all counties, horizons and feature sets. Because tuning used validation outcomes, validation results for these models are mildly optimistic.
+
+\begin{table}[ht]
+\centering
+\caption{SARIMA and SARIMAX orders, $(p,d,q)(P,D,Q)_{12}$, chosen by mean AIC.}
+\label{tab:orders}
+\small
+\begin{tabular}{llll}
+\toprule
+County & Order & County & Order \\
+\midrule
+Fresno & $(1,0,0)(0,0,1)$ & San Diego & $(1,0,1)(0,0,0)$ \\
+Kern & $(2,0,0)(0,0,1)$ & San Luis Obispo & $(2,0,0)(1,0,0)$ \\
+Los Angeles & $(1,0,1)(1,0,0)$ & Tulare & $(2,0,0)(1,0,0)$ \\
+Orange & $(2,0,0)(0,0,0)$ & Ventura & $(1,0,0)(1,0,0)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation}
+
+\paragraph{Accuracy.} We computed the root mean squared error (RMSE) on the original rate scale for each county, model, feature set and horizon, over the 48 target months in each period. Skill compares a model with the seasonal naive forecast on the same months:
+\begin{equation}
+\text{skill} = 1 - \frac{\text{RMSE}_{\text{model}}}{\text{RMSE}_{\text{seasonal naive}}}.
+\end{equation}
+Positive values mean the model is more accurate. We report the median over counties and the number of counties with positive skill.
+
+\paragraph{Pooled comparisons.} To compare forecasts $A$ and $B$ over $C$ counties (8 in the main analysis), we used the geometric mean of the county RMSE ratios:
+\begin{equation}
+\Delta_{AB} = \exp\!\left(\frac{1}{C}\sum_{c=1}^{C} \log \frac{\text{RMSE}_{A,c}}{\text{RMSE}_{B,c}}\right) - 1.
+\end{equation}
+Negative values mean $A$ is more accurate. Using ratios gives each county equal weight and prevents counties with high rates, such as Kern, from dominating.
+
+\paragraph{Significance.} We obtained 95\% percentile intervals and two-sided $p$-values for $\Delta_{AB}$ with a circular moving-block bootstrap over target months. \citeneeded{circular block bootstrap} Blocks of six months keep together errors from forecasts whose horizons overlap. Each bootstrap sample used the same months for every county, which preserves correlation between counties. We drew 100,000 samples and computed each one-sided $p$-value as $(k+1)/(n+1)$, where $k$ of the $n$ samples fell on the opposite side of zero, then doubled the smaller one. Within each period we adjusted for all 84 tests (28 comparisons at three horizons) with the Holm method. \citeneeded{Holm} We call a result significant only if its adjusted $p$-value is below 0.05 with both 6-month and 12-month blocks. The requirement to hold at both block lengths, and the larger number of samples, were adopted after a first test-period analysis with 4,000 samples proved too coarse for 84 adjusted tests.
+
+As supporting evidence we applied the Diebold--Mariano test to squared errors in each county, with $h-1$ autocovariance terms and the small-sample correction of Harvey, Leybourne and Newbold. \citeneeded{Diebold and Mariano; Harvey, Leybourne and Newbold} These county-level tests were not adjusted for multiple comparisons.
+
+\subsection{Additional analyses}
+
+The following analyses used the fixed model settings and did not influence model choice.
+
+\paragraph{Importance of environmental groups.} We measured importance in two ways, both for sets E and RE. In the ablation analysis we removed one group, retrained XGBoost and the LSTM, and recorded the pooled change in RMSE. In the permutation analysis we kept the fitted ridge, XGBoost and LSTM models and replaced one group's values in the forecast inputs with those of a randomly chosen training example, repeating this 20 times per forecast. Ablation asks whether a model needs a group when it can relearn from the others. Permutation asks how much a fitted model relies on it. We also split the weather group into humidity, wind, wind events and soil temperature and repeated both analyses.
+
+\paragraph{Case reporting delay.} We repeated the forecasts with case delays of 0 and 3 months for all models except the LSTM. The delay changes both the case-history inputs and the most recent outcomes available for training, so it also affects models without R.
+
+\paragraph{Pesticide use.} Fungicide and rodenticide use was excluded from the main models because the data are released about two to three years late. \todo{cite CDPR Pesticide Use Reports} As a hypothetical check, we added both variables to sets E and RE as if they were available in the forecast month, for ridge regression, random forest, XGBoost and the LSTM.
+
+\subsection{Additional counties}
+\label{sec:other11}
+
+To see whether the results extend beyond the original eight counties, we repeated the main analysis in eleven more: Contra Costa, Merced, Monterey, Riverside, Sacramento, San Bernardino, San Joaquin, Santa Barbara, Santa Clara, Solano and Stanislaus. \todo{state how these eleven were selected, and why San Mateo and Alameda were excluded} We had planned this as an optional extension before seeing the eight-county test results, and ran it afterwards. Case rates are lower in these counties, with means from 0.2 per 100,000 in Santa Clara to 2.7 in Merced over 2011--2024.
+
+The data period, publication delays, features, models, evaluation periods and significance procedure were the same as in the main analysis. SARIMA and SARIMAX orders were chosen for each new county on the validation period, as described above (Table~\ref{tab:orders11}). The LSTM and random forest settings tuned on the original eight counties were reused without further tuning. All settings were again recorded before the test period was scored once. We analyzed the eleven counties as a separate group, with their own pooled estimates and their own Holm adjustment over 84 tests per period. We repeated the pesticide analysis for these counties, but not the importance or reporting-delay analyses.
+
+\begin{table}[ht]
+\centering
+\caption{SARIMA and SARIMAX orders, $(p,d,q)(P,D,Q)_{12}$, for the eleven additional counties.}
+\label{tab:orders11}
+\small
+\begin{tabular}{llll}
+\toprule
+County & Order & County & Order \\
+\midrule
+Contra Costa & $(1,0,0)(0,0,0)$ & San Joaquin & $(1,0,0)(1,0,0)$ \\
+Merced & $(1,0,1)(0,0,0)$ & Santa Barbara & $(1,0,0)(0,0,1)$ \\
+Monterey & $(1,0,1)(0,0,0)$ & Santa Clara & $(1,0,1)(0,0,0)$ \\
+Riverside & $(2,0,0)(0,0,0)$ & Solano & $(2,0,0)(0,0,0)$ \\
+Sacramento & $(1,0,1)(0,0,0)$ & Stanislaus & $(1,0,2)(0,0,1)$ \\
+San Bernardino & $(1,0,1)(0,0,0)$ &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Environmental data were less complete than in the original counties. Merced had no precipitation, humidity or wind data from May 2024 and no soil temperature from April 2024. PM\textsubscript{10} was missing for 2023--2024 in Santa Clara, for 2024 in Contra Costa and for January--July 2020 in Solano. As in the main analysis, we carried the last earlier value forward for at most three months. Values still missing after that were handled by XGBoost directly, replaced by the training median for ridge regression and the random forest, and set to the training mean for SARIMAX and the LSTM.
+
+Because missing data and very low case counts could affect the pooled estimates, we recomputed them on three subsets: without Merced, Santa Clara and Contra Costa, where environmental data were missing for at least eight test months; without Solano, Sacramento and Santa Clara, which had roughly five or fewer cases a month in 2017--2020; and without all five of these counties. We fixed these subsets before any forecasts for the eleven counties were available. The Holm adjustment was applied within each subset.
+
+\subsection{Software and reproducibility}
+
+Analyses were run in Python 3.13 with scikit-learn 1.9.1, statsmodels 0.15.0, XGBoost 3.4.1 and PyTorch 2.14.1. \citeneeded{software packages} Each run stores its full configuration, software versions and individual forecasts. \todo{repository link and data availability statement}
+% ===== END METHODS =====
+
+\end{document}
