@@ -183,6 +183,6 @@ Why the window changed:
 Consequences:
 - **This is a new study.** SARIMA orders, LSTM settings and random-forest settings must be chosen again on 2017–2020 before the single test run.
 - **Media data:**
-  - The signal is California-wide, so every county gets the same values; media can only explain changes over time.
+  - The signal is one shared series, selected by search term and not limited to California. Every county gets the same values; media can only explain changes over time.
   - 12 months between 2011 and 2017 have no media records. Counts are set to 0 for those months and the other columns carry their last value forward.
 - **Small samples:** REM has 70 inputs against 48 training rows at the first validation forecast, so regularised and tree models are favoured over plain regression.

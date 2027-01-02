@@ -166,7 +166,7 @@ The October study (`env_main_tuned`) used a rolling 120-month window on data fro
 - **Both studies use the same test years.** The unified test is not independent confirmation of October, whose test results were already known when this study was designed.
 - **2021–2024 is unusual.** It includes COVID-era changes in testing and reporting, and very large fire values.
 - **Small samples.** There are 8 counties and 48 target months per horizon.
-- **The media signal is California-wide,** the same for every county, so it cannot explain differences between counties.
+- **The media signal is one shared series,** the same for every county, so it cannot explain differences between counties. Articles and tweets were selected by search term, not by location, so it is not limited to California.
 - **Media are used with no delay.** This assumes news and Twitter data for the forecast month are available when the forecast is made.
 - **Validation skill is mildly optimistic** for the tuned models, because tuning used validation targets.
 - Everything here is predictive, not causal.

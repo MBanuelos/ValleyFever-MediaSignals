@@ -1,0 +1,217 @@
+county,feature_set,model,feature,importance
+Fresno,unified_E,lr,AQI_PM10,-0.0135128308264407
+Fresno,unified_E,lr,AQI_PM25,-0.0042692940000776
+Fresno,unified_E,lr,Avg Rel Hum (%),0.0172471453877045
+Fresno,unified_E,lr,Avg Soil Temp (F),-0.0076271094258906
+Fresno,unified_E,lr,Avg Wind Speed (mph),0.0007400919126549
+Fresno,unified_E,lr,FIRE_Acres_Burned,-0.0059643096019187
+Fresno,unified_E,lr,Precipitation,0.1205741468983656
+Fresno,unified_E,lr,Wind Run (miles),0.0164247862328532
+Fresno,unified_E,lr,windeventcount,-0.0043021743258208
+Fresno,unified_E,lstm,AQI_PM10,0.0478055338377267
+Fresno,unified_E,lstm,AQI_PM25,0.1033889100523204
+Fresno,unified_E,lstm,Avg Rel Hum (%),0.0461579441833326
+Fresno,unified_E,lstm,Avg Soil Temp (F),0.0254651734971511
+Fresno,unified_E,lstm,Avg Wind Speed (mph),0.0171846833412845
+Fresno,unified_E,lstm,FIRE_Acres_Burned,0.0069079937572085
+Fresno,unified_E,lstm,Precipitation,0.3287744864577753
+Fresno,unified_E,lstm,Wind Run (miles),-0.0038094811046982
+Fresno,unified_E,lstm,windeventcount,0.0071736303829087
+Fresno,unified_E,xgboost,AQI_PM10,0.0344893272918159
+Fresno,unified_E,xgboost,AQI_PM25,-0.0043987522288471
+Fresno,unified_E,xgboost,Avg Rel Hum (%),-0.0216896059140731
+Fresno,unified_E,xgboost,Avg Soil Temp (F),0.0227344028504992
+Fresno,unified_E,xgboost,Avg Wind Speed (mph),0.0032674782661803
+Fresno,unified_E,xgboost,FIRE_Acres_Burned,0.1544079515144411
+Fresno,unified_E,xgboost,Precipitation,0.5907404971962715
+Fresno,unified_E,xgboost,Wind Run (miles),0.0034841461036196
+Fresno,unified_E,xgboost,windeventcount,0.002461869979942
+Kern,unified_E,lr,AQI_PM10,0.0328471850666222
+Kern,unified_E,lr,AQI_PM25,0.0372506118900991
+Kern,unified_E,lr,Avg Rel Hum (%),0.0228314850647448
+Kern,unified_E,lr,Avg Soil Temp (F),0.0082123122742069
+Kern,unified_E,lr,Avg Wind Speed (mph),-0.0058874199232432
+Kern,unified_E,lr,FIRE_Acres_Burned,0.0286110322354031
+Kern,unified_E,lr,Precipitation,0.1029044774648142
+Kern,unified_E,lr,Wind Run (miles),0.0022190569638414
+Kern,unified_E,lr,windeventcount,0.001436890733138
+Kern,unified_E,lstm,AQI_PM10,0.0802022728729418
+Kern,unified_E,lstm,AQI_PM25,0.0253857902148554
+Kern,unified_E,lstm,Avg Rel Hum (%),0.0406292830911228
+Kern,unified_E,lstm,Avg Soil Temp (F),0.0060414429274793
+Kern,unified_E,lstm,Avg Wind Speed (mph),-0.0113815466431649
+Kern,unified_E,lstm,FIRE_Acres_Burned,0.0387761490910691
+Kern,unified_E,lstm,Precipitation,0.0001831877857027
+Kern,unified_E,lstm,Wind Run (miles),-0.0007055012691296
+Kern,unified_E,lstm,windeventcount,0.0004734627065621
+Kern,unified_E,xgboost,AQI_PM10,0.160338598083091
+Kern,unified_E,xgboost,AQI_PM25,0.0557703316851617
+Kern,unified_E,xgboost,Avg Rel Hum (%),0.018473251798682
+Kern,unified_E,xgboost,Avg Soil Temp (F),0.0295543967916251
+Kern,unified_E,xgboost,Avg Wind Speed (mph),0.0297348474351878
+Kern,unified_E,xgboost,FIRE_Acres_Burned,-0.0114858259798208
+Kern,unified_E,xgboost,Precipitation,0.0940257683064381
+Kern,unified_E,xgboost,Wind Run (miles),-0.0303358388415901
+Kern,unified_E,xgboost,windeventcount,0.0169628965629102
+Los Angeles,unified_E,lr,AQI_PM10,-0.0033002946273201
+Los Angeles,unified_E,lr,AQI_PM25,0.0049305076011415
+Los Angeles,unified_E,lr,Avg Rel Hum (%),-0.0069728690897928
+Los Angeles,unified_E,lr,Avg Soil Temp (F),-0.0103666802181703
+Los Angeles,unified_E,lr,Avg Wind Speed (mph),0.0624723740458746
+Los Angeles,unified_E,lr,FIRE_Acres_Burned,-0.5481978641879048
+Los Angeles,unified_E,lr,Precipitation,0.0034370070336528
+Los Angeles,unified_E,lr,Wind Run (miles),0.0037931435322241
+Los Angeles,unified_E,lr,windeventcount,0.0015866106675729
+Los Angeles,unified_E,lstm,AQI_PM10,0.0703657813814685
+Los Angeles,unified_E,lstm,AQI_PM25,0.2787466098757823
+Los Angeles,unified_E,lstm,Avg Rel Hum (%),0.0067377260459272
+Los Angeles,unified_E,lstm,Avg Soil Temp (F),0.002776296867855
+Los Angeles,unified_E,lstm,Avg Wind Speed (mph),0.0773153392040981
+Los Angeles,unified_E,lstm,FIRE_Acres_Burned,-0.0073576008412936
+Los Angeles,unified_E,lstm,Precipitation,0.0065916801940237
+Los Angeles,unified_E,lstm,Wind Run (miles),-0.0117611492825571
+Los Angeles,unified_E,lstm,windeventcount,0.0375187575626781
+Los Angeles,unified_E,xgboost,AQI_PM10,-0.0186435430378672
+Los Angeles,unified_E,xgboost,AQI_PM25,0.1655754905513742
+Los Angeles,unified_E,xgboost,Avg Rel Hum (%),0.00254378379829
+Los Angeles,unified_E,xgboost,Avg Soil Temp (F),-0.0241110868809071
+Los Angeles,unified_E,xgboost,Avg Wind Speed (mph),0.0272843689812083
+Los Angeles,unified_E,xgboost,FIRE_Acres_Burned,0.1665718887876931
+Los Angeles,unified_E,xgboost,Precipitation,-0.0273235951581751
+Los Angeles,unified_E,xgboost,Wind Run (miles),0.0008961977758045
+Los Angeles,unified_E,xgboost,windeventcount,-0.0043029823243834
+Orange,unified_E,lr,AQI_PM10,0.0097757851119029
+Orange,unified_E,lr,AQI_PM25,0.0697450698610952
+Orange,unified_E,lr,Avg Rel Hum (%),-0.0026489673609781
+Orange,unified_E,lr,Avg Soil Temp (F),0.0010083596878084
+Orange,unified_E,lr,Avg Wind Speed (mph),0.0175514037165013
+Orange,unified_E,lr,FIRE_Acres_Burned,-0.2072668264428745
+Orange,unified_E,lr,Precipitation,0.0029847864944594
+Orange,unified_E,lr,Wind Run (miles),-0.0008986330147374
+Orange,unified_E,lr,windeventcount,-3.4718121348549977e-06
+Orange,unified_E,lstm,AQI_PM10,0.0644133596007845
+Orange,unified_E,lstm,AQI_PM25,0.1608190827706643
+Orange,unified_E,lstm,Avg Rel Hum (%),0.0094134347038868
+Orange,unified_E,lstm,Avg Soil Temp (F),-0.0055520051070372
+Orange,unified_E,lstm,Avg Wind Speed (mph),0.0706489665480773
+Orange,unified_E,lstm,FIRE_Acres_Burned,-0.0932151003839684
+Orange,unified_E,lstm,Precipitation,0.0049314088336334
+Orange,unified_E,lstm,Wind Run (miles),0.0186493408852904
+Orange,unified_E,lstm,windeventcount,0.0100781239685122
+Orange,unified_E,xgboost,AQI_PM10,0.0449806716085739
+Orange,unified_E,xgboost,AQI_PM25,0.2004491150634484
+Orange,unified_E,xgboost,Avg Rel Hum (%),-0.0023031558129626
+Orange,unified_E,xgboost,Avg Soil Temp (F),-0.0040477669294795
+Orange,unified_E,xgboost,Avg Wind Speed (mph),0.0097819256707717
+Orange,unified_E,xgboost,FIRE_Acres_Burned,-0.0111393262011018
+Orange,unified_E,xgboost,Precipitation,0.0476297286660142
+Orange,unified_E,xgboost,Wind Run (miles),0.0078107882794595
+Orange,unified_E,xgboost,windeventcount,-1.872677153041341e-05
+San Diego,unified_E,lr,AQI_PM10,-0.0670314303954114
+San Diego,unified_E,lr,AQI_PM25,0.0239002427576566
+San Diego,unified_E,lr,Avg Rel Hum (%),0.041760209632288
+San Diego,unified_E,lr,Avg Soil Temp (F),-0.004078362988882
+San Diego,unified_E,lr,Avg Wind Speed (mph),-0.0158908606937498
+San Diego,unified_E,lr,FIRE_Acres_Burned,-0.0262964980879276
+San Diego,unified_E,lr,Precipitation,0.2060894449101094
+San Diego,unified_E,lr,Wind Run (miles),0.1656051296669091
+San Diego,unified_E,lr,windeventcount,-0.0216848669668953
+San Diego,unified_E,lstm,AQI_PM10,0.0381291160797529
+San Diego,unified_E,lstm,AQI_PM25,0.140351518469891
+San Diego,unified_E,lstm,Avg Rel Hum (%),-0.0087693177408113
+San Diego,unified_E,lstm,Avg Soil Temp (F),-0.0017935719592914
+San Diego,unified_E,lstm,Avg Wind Speed (mph),0.000929521804047
+San Diego,unified_E,lstm,FIRE_Acres_Burned,0.0112706776293004
+San Diego,unified_E,lstm,Precipitation,0.0547208415718593
+San Diego,unified_E,lstm,Wind Run (miles),0.1383527403455181
+San Diego,unified_E,lstm,windeventcount,-0.0153735446452412
+San Diego,unified_E,xgboost,AQI_PM10,-0.0125849968628077
+San Diego,unified_E,xgboost,AQI_PM25,0.0095140155248181
+San Diego,unified_E,xgboost,Avg Rel Hum (%),0.0445303584652388
+San Diego,unified_E,xgboost,Avg Soil Temp (F),0.0102145534038887
+San Diego,unified_E,xgboost,Avg Wind Speed (mph),-0.0628646563569117
+San Diego,unified_E,xgboost,FIRE_Acres_Burned,-0.0151416557142161
+San Diego,unified_E,xgboost,Precipitation,0.2054878524208203
+San Diego,unified_E,xgboost,Wind Run (miles),0.1000551572052177
+San Diego,unified_E,xgboost,windeventcount,-0.000705053346982
+San Luis Obispo,unified_E,lr,AQI_PM10,-0.0152561556578653
+San Luis Obispo,unified_E,lr,AQI_PM25,0.036557919600311
+San Luis Obispo,unified_E,lr,Avg Rel Hum (%),0.0066929630332039
+San Luis Obispo,unified_E,lr,Avg Soil Temp (F),0.0208198660983505
+San Luis Obispo,unified_E,lr,Avg Wind Speed (mph),0.0226231963741852
+San Luis Obispo,unified_E,lr,FIRE_Acres_Burned,-0.0565217434525212
+San Luis Obispo,unified_E,lr,Precipitation,0.1223650286635777
+San Luis Obispo,unified_E,lr,Wind Run (miles),-0.0011744558452956
+San Luis Obispo,unified_E,lr,windeventcount,-0.0237270755427773
+San Luis Obispo,unified_E,lstm,AQI_PM10,-0.0113214402038613
+San Luis Obispo,unified_E,lstm,AQI_PM25,0.0873847031999761
+San Luis Obispo,unified_E,lstm,Avg Rel Hum (%),0.0432449051412352
+San Luis Obispo,unified_E,lstm,Avg Soil Temp (F),0.0214496834875527
+San Luis Obispo,unified_E,lstm,Avg Wind Speed (mph),0.0519439737726752
+San Luis Obispo,unified_E,lstm,FIRE_Acres_Burned,0.0158328663172608
+San Luis Obispo,unified_E,lstm,Precipitation,0.0619165930943519
+San Luis Obispo,unified_E,lstm,Wind Run (miles),-0.0287721163724655
+San Luis Obispo,unified_E,lstm,windeventcount,0.0164569576850975
+San Luis Obispo,unified_E,xgboost,AQI_PM10,0.019893049442578
+San Luis Obispo,unified_E,xgboost,AQI_PM25,-0.0246173102432815
+San Luis Obispo,unified_E,xgboost,Avg Rel Hum (%),-0.0036109214203762
+San Luis Obispo,unified_E,xgboost,Avg Soil Temp (F),0.0988576795909189
+San Luis Obispo,unified_E,xgboost,Avg Wind Speed (mph),0.0263436665443183
+San Luis Obispo,unified_E,xgboost,FIRE_Acres_Burned,0.1170643469355549
+San Luis Obispo,unified_E,xgboost,Precipitation,0.3769231996087412
+San Luis Obispo,unified_E,xgboost,Wind Run (miles),0.0230071422548576
+San Luis Obispo,unified_E,xgboost,windeventcount,-0.0149817403774807
+Tulare,unified_E,lr,AQI_PM10,0.0086628824430596
+Tulare,unified_E,lr,AQI_PM25,0.0181458993112378
+Tulare,unified_E,lr,Avg Rel Hum (%),0.0295859869014069
+Tulare,unified_E,lr,Avg Soil Temp (F),0.026816219900015
+Tulare,unified_E,lr,Avg Wind Speed (mph),0.017154155927689
+Tulare,unified_E,lr,FIRE_Acres_Burned,0.0608355469859253
+Tulare,unified_E,lr,Precipitation,0.3893394402441608
+Tulare,unified_E,lr,Wind Run (miles),0.0369258492872858
+Tulare,unified_E,lr,windeventcount,0.0074051089076128
+Tulare,unified_E,lstm,AQI_PM10,0.0505451275650381
+Tulare,unified_E,lstm,AQI_PM25,0.0867928788442315
+Tulare,unified_E,lstm,Avg Rel Hum (%),0.0472157524095982
+Tulare,unified_E,lstm,Avg Soil Temp (F),0.0288552762506599
+Tulare,unified_E,lstm,Avg Wind Speed (mph),0.0445667523058091
+Tulare,unified_E,lstm,FIRE_Acres_Burned,0.0692072280988666
+Tulare,unified_E,lstm,Precipitation,0.2078951936316041
+Tulare,unified_E,lstm,Wind Run (miles),0.0471502916566436
+Tulare,unified_E,lstm,windeventcount,0.009975676405142
+Tulare,unified_E,xgboost,AQI_PM10,0.0235225343241007
+Tulare,unified_E,xgboost,AQI_PM25,0.0535394082332465
+Tulare,unified_E,xgboost,Avg Rel Hum (%),0.0222954867123938
+Tulare,unified_E,xgboost,Avg Soil Temp (F),0.0227307244559401
+Tulare,unified_E,xgboost,Avg Wind Speed (mph),0.0233355149519175
+Tulare,unified_E,xgboost,FIRE_Acres_Burned,0.163181281528835
+Tulare,unified_E,xgboost,Precipitation,0.2338871742355671
+Tulare,unified_E,xgboost,Wind Run (miles),0.0206553363474352
+Tulare,unified_E,xgboost,windeventcount,-1.2335811384723961e-17
+Ventura,unified_E,lr,AQI_PM10,0.012925289340218
+Ventura,unified_E,lr,AQI_PM25,0.0002746426492059
+Ventura,unified_E,lr,Avg Rel Hum (%),0.0287863323075658
+Ventura,unified_E,lr,Avg Soil Temp (F),-0.0071627174974488
+Ventura,unified_E,lr,Avg Wind Speed (mph),0.0076359542074004
+Ventura,unified_E,lr,FIRE_Acres_Burned,-0.5931091474591245
+Ventura,unified_E,lr,Precipitation,0.0813674985097452
+Ventura,unified_E,lr,Wind Run (miles),0.0095554138846126
+Ventura,unified_E,lr,windeventcount,-0.0065192076410443
+Ventura,unified_E,lstm,AQI_PM10,0.0062221432707922
+Ventura,unified_E,lstm,AQI_PM25,-0.0768448468972226
+Ventura,unified_E,lstm,Avg Rel Hum (%),0.0161619104297871
+Ventura,unified_E,lstm,Avg Soil Temp (F),-0.0221552944326321
+Ventura,unified_E,lstm,Avg Wind Speed (mph),-0.0332583116337129
+Ventura,unified_E,lstm,FIRE_Acres_Burned,-0.0269777698778333
+Ventura,unified_E,lstm,Precipitation,0.1099338929091426
+Ventura,unified_E,lstm,Wind Run (miles),0.0195661927008797
+Ventura,unified_E,lstm,windeventcount,-0.0061817180180372
+Ventura,unified_E,xgboost,AQI_PM10,-0.0093874772945652
+Ventura,unified_E,xgboost,AQI_PM25,-0.0002701911983954
+Ventura,unified_E,xgboost,Avg Rel Hum (%),-0.0039448183880066
+Ventura,unified_E,xgboost,Avg Soil Temp (F),0.035305730029435
+Ventura,unified_E,xgboost,Avg Wind Speed (mph),0.0156872084236579
+Ventura,unified_E,xgboost,FIRE_Acres_Burned,-0.0213553918659102
+Ventura,unified_E,xgboost,Precipitation,0.4573517767386257
+Ventura,unified_E,xgboost,Wind Run (miles),-0.0278739988467016
+Ventura,unified_E,xgboost,windeventcount,-0.0004156535236338
